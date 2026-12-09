@@ -1,6 +1,6 @@
 <!-- Replace PASTE_RESUME_LINK, PASTE_LINKEDIN_LINK, PASTE_EMAIL_ADDRESS and PASTE_PORTFOLIO_LINK. Delete a button's <a>...</a> if that link does not exist yet. -->
 <div align="center">
-<picture><img width="100%" alt="Gokul V. AI and Data Science engineer. I build models, the APIs around them, and the apps people use." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/abab676a9adc84e33fe045c0945c3c02981c91cf/assets/hero-light.svg"></picture>
+<picture><img width="100%" alt="Gokul V. AI and Data Science engineer. I build models, the APIs around them, and the apps people use." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/100d256eeddd3532015b3bfe5e7f6bf3f05b894a/assets/hero-light.svg"></picture>
 <p>
 <a href="PASTE_RESUME_LINK"><picture><img height="44" alt="Résumé" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-resume-light.svg"></picture></a>
 <a href="PASTE_LINKEDIN_LINK"><picture><img height="44" alt="LinkedIn" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/073200721ad91cd39345609e3e26450eb84e2ae9/assets/btn-linkedin-light.svg"></picture></a>
