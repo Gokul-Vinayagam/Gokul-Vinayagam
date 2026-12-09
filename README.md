@@ -45,5 +45,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/footer-dark.svg">
-  <img width="100%" alt="Let's talk. Open to AI/ML internships and entry-level roles." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/footer-light.svg">
+  <img width="100%" alt="Open to AI/ML internships and entry-level roles." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/footer-light.svg">
 </picture>
