@@ -24,7 +24,7 @@ jobs:
           output_path: ./dist/light/
           paddle_color: "#0D0D0D"
           ball_color: "#0D0D0D"
-          bricks_colors: "#E3E0DB,#B9B5AE,#7A766F,#0D0D0D"
+          bricks_colors: "#F2F1EE,#E3E0DB,#B9B5AE,#7A766F,#0D0D0D"
 
       - name: Breakout (dark theme)
         uses: cyprieng/github-breakout@v1
@@ -33,7 +33,7 @@ jobs:
           output_path: ./dist/dark/
           paddle_color: "#F4F2EE"
           ball_color: "#F4F2EE"
-          bricks_colors: "#2B2B2B,#5E5B57,#A8A49D,#F4F2EE"
+          bricks_colors: "#161616,#2B2B2B,#5E5B57,#A8A49D,#F4F2EE"
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4

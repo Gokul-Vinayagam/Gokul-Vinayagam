@@ -2,8 +2,8 @@
      If you don't have one yet, delete that button's <a>...</a>. -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/hero-dark.svg">
-  <img width="100%" alt="Gokul V. AI & Data Science engineer. I build models, the APIs around them, and the apps people use." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/hero-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/hero-dark.svg?v=2">
+  <img width="100%" alt="Gokul V. AI & Data Science engineer. I build models, the APIs around them, and the apps people use." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/hero-light.svg?v=2">
 </picture>
 
 <p align="center">
@@ -38,12 +38,12 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/dark/custom.svg">
-  <img width="100%" alt="My contribution graph played as Breakout" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/light/custom.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/dark/custom.svg?v=2">
+  <img width="100%" alt="My contribution graph played as Breakout" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/light/custom.svg?v=2">
 </picture>
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/footer-dark.svg">
-  <img width="100%" alt="Open to AI/ML internships and entry-level roles." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/footer-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/footer-dark.svg?v=2">
+  <img width="100%" alt="Open to AI/ML internships and entry-level roles." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/footer-light.svg?v=2">
 </picture>
