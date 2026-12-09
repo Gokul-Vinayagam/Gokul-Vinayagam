@@ -25,11 +25,11 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#2456D9&color_dots=#E3E8EF,#C6D9FA,#8FB4F5,#4F86E8,#2456D9
+            dist/github-snake-blue.svg?color_snake=#2456D9&color_dots=#E3E8EF,#C6D9FA,#8FB4F5,#4F86E8,#2456D9
             dist/github-snake-dark.svg?color_snake=#EDE9E3&color_dots=#161618,#4A2416,#8A3615,#CC4A17,#FF5A1F
 
       - name: Add decorative food
-        run: python3 scripts/add_snake_food.py dist/github-snake.svg
+        run: python3 scripts/add_snake_food.py dist/github-snake-blue.svg
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
