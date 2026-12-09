@@ -178,8 +178,8 @@ Most AI projects stop at a notebook. I like taking them further: train the model
      If it shows as a broken image, replace  github-readme-activity-graph.vercel.app
      with  github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev  in BOTH URLs below. -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=Gokul-Vinayagam&bg_color=0D1117&color=C9D1D9&title_color=2F81F7&line=2F81F7&point=00C2FF&area=true&area_color=2F81F7&hide_border=true&radius=8&days=30&custom_title=Contribution%20Activity">
-  <img width="100%" alt="Contribution activity graph" src="https://github-readme-activity-graph.vercel.app/graph?username=Gokul-Vinayagam&bg_color=FFFFFF&color=24292F&title_color=2F81F7&line=2F81F7&point=00C2FF&area=true&area_color=2F81F7&hide_border=true&radius=8&days=30&custom_title=Contribution%20Activity">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Gokul-Vinayagam&bg_color=0D1117&color=C9D1D9&title_color=2F81F7&line=2F81F7&point=00C2FF&area=true&area_color=2F81F7&hide_border=true&radius=8&days=30&custom_title=Contribution%20Activity">
+  <img width="100%" alt="Contribution activity graph" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=Gokul-Vinayagam&bg_color=FFFFFF&color=24292F&title_color=2F81F7&line=2F81F7&point=00C2FF&area=true&area_color=2F81F7&hide_border=true&radius=8&days=30&custom_title=Contribution%20Activity">
 </picture>
 
 </div>
