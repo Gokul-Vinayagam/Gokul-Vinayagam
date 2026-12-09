@@ -1,5 +1,5 @@
 # Lives in your profile repo at:  .github/workflows/snake.yml
-# Redraws the contribution snake every 12 hours (black / grey / white) and saves it to the "output" branch.
+# Redraws the contribution snake every 12 hours (ink + signal orange) and saves it to the "output" branch.
 name: Generate contribution snake
 
 on:
@@ -22,8 +22,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#000000&color_dots=#EBEBEB,#C4C4C4,#8A8A8A,#4D4D4D,#1A1A1A
-            dist/github-snake-dark.svg?color_snake=#FFFFFF&color_dots=#161616,#3A3A3A,#6B6B6B,#A3A3A3,#E5E5E5
+            dist/github-snake.svg?color_snake=#141414&color_dots=#ECE8E1,#F6C3AE,#F2936B,#EC6A37,#E8470F
+            dist/github-snake-dark.svg?color_snake=#EDE9E3&color_dots=#161618,#4A2416,#8A3615,#CC4A17,#FF5A1F
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
