@@ -11,5 +11,6 @@
 <picture><img width="100%" alt="Stack: Python, TypeScript, JavaScript, scikit-learn, NumPy, Pandas, Jupyter, FastAPI, PostgreSQL, React Native, Expo, Git, VS Code, Gemini, Claude" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/stack-light.svg"></picture>
 <picture><img width="100%" alt="Selected work: projects are released one at a time, each with a demo, a write-up and the source." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/work-light.svg"></picture>
 <picture><img width="100%" alt="Activity over the last 12 months: contributions, active days, streaks, weekly trend and languages." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/activity-light.svg"></picture>
-<picture><img width="100%" alt="Snake animation of GitHub contributions" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/snake-output/github-snake.svg"></picture>
+<picture><img width="100%" alt="Snake animation of GitHub contributions with decorative orange food" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/snake-output/github-snake.svg?food=1"></picture>
+<sub>Orange food is decorative; the squares show actual contributions.</sub>
 </div>
