@@ -1,4 +1,4 @@
-"""Add orange decorative food along the generated contribution snake's path."""
+"""Add blue decorative food along the generated contribution snake's path."""
 import re
 import sys
 from pathlib import Path
@@ -25,8 +25,17 @@ def add_food(svg):
         for left, right in zip(points, points[1:]):
             if left[0] <= hit <= right[0] and right[0] > left[0]:
                 ratio = (hit - left[0]) / (right[0] - left[0])
-                x = left[1] + ratio * (right[1] - left[1]) + 8
-                y = left[2] + ratio * (right[2] - left[2]) + 8
+                x = left[1] + ratio * (right[1] - left[1])
+                y = left[2] + ratio * (right[2] - left[2])
+                if abs(right[1] - left[1]) >= abs(right[2] - left[2]) and right[1] != left[1]:
+                    x = round(x / 16) * 16
+                    ratio = (x - left[1]) / (right[1] - left[1])
+                elif right[2] != left[2]:
+                    y = round(y / 16) * 16
+                    ratio = (y - left[2]) / (right[2] - left[2])
+                hit = left[0] + ratio * (right[0] - left[0])
+                x += 8
+                y += 8
                 break
         else:
             raise ValueError('Could not find a food position')
@@ -35,7 +44,7 @@ def add_food(svg):
             f'{previous:.2f}%{{visibility:visible}}{hit:.2f}%,100%{{visibility:hidden}}}}'
             f'.food{i}{{animation:food{i} {duration.group(1)}ms steps(1,end) infinite}}'
         )
-        circles.append(f'<circle class="food{i}" cx="{x:.2f}" cy="{y:.2f}" r="4" fill="#EA7900"/>')
+        circles.append(f'<circle class="food{i}" cx="{x:.2f}" cy="{y:.2f}" r="6" fill="#2456D9" stroke="#FFFFFF" stroke-width="1"/>')
         previous = float(hit)
     svg = svg.replace('</style>', ''.join(styles) + '</style>', 1)
     marker = '<rect class="s s0"'
