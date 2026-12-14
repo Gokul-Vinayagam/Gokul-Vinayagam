@@ -17,8 +17,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/capabilities-dark.svg">
-  <img width="100%" alt="01 Executive Focus and Capabilities" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/capabilities-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/pipeline-dark.svg">
+  <img width="100%" alt="01 Systems Architecture and Execution Pipeline" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/pipeline-light.svg">
 </picture>
 
 <br>
