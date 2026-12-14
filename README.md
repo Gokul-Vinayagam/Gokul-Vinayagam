@@ -38,8 +38,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/snake-output/github-snake-dark.svg">
-  <img width="100%" alt="Contribution telemetry graph" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/snake-output/github-snake-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/aquarium-dark.svg">
+  <img width="100%" alt="Executive glass aquarium with two swimming fish" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/aquarium-light.svg">
 </picture>
 
 </div>

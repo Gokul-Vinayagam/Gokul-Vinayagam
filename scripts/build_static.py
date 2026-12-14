@@ -10,6 +10,7 @@ from common import (  # noqa: E402
     THEMES, W, corner_ticks, esc, font_css, mono_text, section_header, svg, text, width, write
 )
 from portrait import render_portrait  # noqa: E402
+from aquarium import aquarium  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets')
@@ -382,6 +383,7 @@ def main():
         write(os.path.join(OUT, 'hero-%s.svg' % mode), hero(t, mode))
         write(os.path.join(OUT, 'pipeline-%s.svg' % mode), pipeline(t, mode))
         write(os.path.join(OUT, 'stack-%s.svg' % mode), stack(t))
+        write(os.path.join(OUT, 'aquarium-%s.svg' % mode), aquarium(t, mode))
         for key, label, icon, primary in BUTTONS:
             write(os.path.join(OUT, 'btn-%s-%s.svg' % (key, mode)), button(t, label, icon, primary))
     print('assets written to', OUT)
