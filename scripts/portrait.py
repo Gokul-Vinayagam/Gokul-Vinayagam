@@ -9,7 +9,7 @@ import os
 from common import esc
 
 
-def render_portrait(root, t, mode, px, py, fs=6.5):
+def render_portrait(root, t, mode, px, py, fs=5.85):
     """Render theme-matched portrait SVG group + CSS animations + scan beam."""
     portrait_path = os.path.join(root, 'scripts', 'data', 'portrait_dual.json')
     with open(portrait_path, 'r', encoding='utf-8') as fh:

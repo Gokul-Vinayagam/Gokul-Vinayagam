@@ -14,24 +14,14 @@
   -->
 </p>
 
+<br>
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/sec-work-dark.svg">
-  <img width="100%" alt="01 Selected Work and Industry Experience" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/sec-work-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/capabilities-dark.svg">
+  <img width="100%" alt="01 Executive Focus and Capabilities" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/capabilities-light.svg">
 </picture>
 
-<p>
-  <a href="https://github.com/Gokul-Vinayagam/syrma-sgs-power-automate"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-syrma-dark.svg"><img width="49%" alt="Syrma SGS Technology — IT Automation Internship" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-syrma-light.svg"></picture></a>
-  <a href="https://github.com/Gokul-Vinayagam/gaiageos-web-deployment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-gaiageos-dark.svg"><img width="49%" alt="Gaia Geo Science — Web and Cloud Deployment Internship" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-gaiageos-light.svg"></picture></a>
-</p>
-
-<p>
-  <a href="https://github.com/Gokul-Vinayagam/PAGEFORGE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-pageforge-dark.svg"><img width="49%" alt="PageForge Browser Workspace v0.5.0" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-pageforge-light.svg"></picture></a>
-  <a href="https://github.com/Gokul-Vinayagam/inventpro"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-inventpro-dark.svg"><img width="49%" alt="InventPro Offline-First POS and Inventory" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-inventpro-light.svg"></picture></a>
-</p>
-
-<sub>Additional shipped software: <a href="https://github.com/Gokul-Vinayagam/opendesk">OpenDesk</a> (Local-First PDF &amp; OCR Studio) · <a href="https://github.com/Gokul-Vinayagam/bomb-buddies">Bomb Buddies</a> (Godot 4.3 Multiplayer)</sub>
-
-<br><br>
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/stack-dark.svg">

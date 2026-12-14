@@ -26,38 +26,29 @@ FACTS = [
     ('Education', 'B.Tech AI & Data Science · Crescent Institute, Chennai'),
 ]
 
-WORK_CARDS = [
+CAPABILITY_LEAD = (
+    'Engineering intelligent software products and automated operational workflows end-to-end — '
+    'from data modeling and system architecture to production deployment.'
+)
+
+CAPABILITIES = [
     (
-        'syrma',
         '01',
-        'INTERNSHIP · ENTERPRISE AUTOMATION',
-        'Syrma SGS Technology',
-        'Automated QSP review, calibration, supplier scorecards & training digests across Microsoft 365.',
-        ['Power Automate', 'Excel Online', 'Python'],
+        'Applied AI & Data Science',
+        'Predictive modeling, exploratory analysis, and structured evaluation pipelines designed for production decision workflows.',
+        'ML PIPELINES · ANALYTICS · MODELING',
     ),
     (
-        'gaiageos',
         '02',
-        'INTERNSHIP · LIVE PRODUCTION',
-        'Gaia Geo Science',
-        'Designed & deployed Three.js + GSAP corporate web architecture via Firebase Hosting & GoDaddy DNS.',
-        ['Three.js', 'GSAP', 'Firebase Hosting'],
+        'Software & Product Systems',
+        'Local-first desktop, browser, and web applications built with strict privacy guarantees, typed architecture, and clean UX.',
+        'LOCAL-FIRST APPS · BROWSER TOOLS · APIS',
     ),
     (
-        'pageforge',
         '03',
-        'SHIPPED PRODUCT · v0.5.0',
-        'PageForge Workspace',
-        'Privacy-first Chrome & Edge MV3 workspace with multi-segment OPFS downloads, DNR privacy & scripting.',
-        ['TypeScript', 'React', 'Manifest V3'],
-    ),
-    (
-        'inventpro',
-        '04',
-        'SHIPPED PRODUCT · LIVE RELEASE',
-        'InventPro POS & Inventory',
-        'Offline-first retail inventory, barcode POS billing, lending ledger & ECharts analytics packaged for Windows.',
-        ['Python', 'Flask', 'SQLite'],
+        'Enterprise Automation & Cloud',
+        'Automated Microsoft 365 reporting workflows, edge web deployments, DNS/SSL operations, and CI verification.',
+        'WORKFLOW OPS · EDGE HOSTING · QA CI',
     ),
 ]
 
@@ -79,18 +70,18 @@ BUTTONS = [
 
 def hero(t, mode):
     H = 604
-    # Portrait geometry on right side (122 cols x 83 rows from portrait_dual.json)
-    fs = 6.5
+    # Portrait geometry on right side (132 cols x 95 rows from portrait_dual.json)
+    fs = 5.85
     cw = fs * 0.6
-    px = W - (122 * cw) - 20
-    py = 34
+    px = W - (132 * cw) - 22
+    py = 26
     portrait_rows, portrait_css, pw, ph = render_portrait(ROOT, t, mode, px, py, fs=fs)
 
     defs = (
         '<clipPath id="pc"><rect x="%.1f" y="%d" width="%.1f" height="%.1f"/></clipPath>'
         '<linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">'
         '<stop offset="0" stop-color="%s" stop-opacity="0"/>'
-        '<stop offset="1" stop-color="%s" stop-opacity=".34"/>'
+        '<stop offset="1" stop-color="%s" stop-opacity=".32"/>'
         '</linearGradient>'
         % (px - 10, py - 10, pw + 20, ph + 16, t['accent'], t['accent'])
     )
@@ -107,7 +98,6 @@ def hero(t, mode):
     )
 
     b = []
-    # Crisp bottom framing hairline separating Hero from CTA bar / sections
     b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:380ms"/>' % (W, H - 1, H - 1, t['hairline']))
 
     # Status pill
@@ -125,7 +115,7 @@ def hero(t, mode):
     b.append(text(0, 246, ROLE, 27, t['ink2'], 500, extra=' class="rise" style="animation-delay:230ms;letter-spacing:-0.4px"'))
     b.append(text(0, 282, TAGLINE, 18, t['muted'], 400, extra=' class="rise" style="animation-delay:280ms"'))
 
-    # 3 crisp executive facts with animated rules
+    # 3 crisp executive facts
     y = 352
     for i, (label, val) in enumerate(FACTS):
         d_rule = 310 + i * 70
@@ -136,14 +126,14 @@ def hero(t, mode):
         y += 62
     b.append('<line x1="0" x2="600" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:540ms"/>' % (y, y, t['line']))
 
-    # Portrait viewport brackets & subtle theme-tag
-    vx, vy, vw, vh = px - 12, py - 12, pw + 24, ph + 18
+    # Portrait viewport brackets
+    vx, vy, vw, vh = px - 12, py - 10, pw + 24, ph + 16
     b.append('<g class="rise" style="animation-delay:180ms">')
     b.append(corner_ticks(vx, vy, vw, vh, t['line'], size=12, sw=1.3, opacity=0.85))
     b.append(mono_text(vx + vw - 2, vy - 7, 'CODE.PORTRAIT // %s' % ('WHITE_ON_DARK' if mode == 'dark' else 'BLACK_ON_LIGHT'), 10, t['muted'], 'end', extra=' style="letter-spacing:0.9px;opacity:0.78"'))
     b.append('</g>')
 
-    # Portrait + synchronized biometric scan beam + subtle ambient loop
+    # Portrait + scan beam
     b.append('<g clip-path="url(#pc)">')
     b.append('<g class="p">%s</g>' % portrait_rows)
     b.append(
@@ -189,38 +179,44 @@ def button(t, label, icon, primary):
     return svg(bh, label, body, font_css((500,)), width_px=bw, gap=0)
 
 
-def sec_work(t):
-    H = 56
-    body = section_header(t, '01', 'Selected Work & Industry Experience', 'Click any engagement to inspect repository')
-    return svg(H, '01 Selected Work and Industry Experience', body, font_css((400, 600), mono=True), gap=0)
+def capabilities(t):
+    lead_lines = wrap(CAPABILITY_LEAD, 17.5, 960, 400)
+    y_lead = 88
+    y_rule = y_lead + len(lead_lines) * 26 + 10
+    col_top = y_rule + 26
+    H = col_top + 152
 
-
-def work_card(t, idx, badge, title, summary, tags):
-    CW, CH = 590, 188
     css = (
         font_css((400, 500, 600), mono=True)
-        + '.cr{animation:cr .55s cubic-bezier(.16,1,.3,1) %dms backwards}' % (60 + int(idx) * 70)
-        + '@keyframes cr{0%{opacity:.85;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}'
+        + '.cp{animation:cp .5s cubic-bezier(.16,1,.3,1) backwards}'
+        + '@keyframes cp{0%{opacity:.88;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}'
     )
-    b = ['<g class="cr">']
-    b.append('<rect x="0.5" y="0.5" width="%d" height="%d" rx="12" fill="%s" stroke="%s"/>' % (CW - 1, CH - 1, t['surface'], t['line']))
-    # Crisp 2px top-left accent marker
-    b.append('<rect x="24" y="22" width="18" height="2.5" rx="1.25" fill="%s"/>' % t['accent'])
-    b.append(mono_text(50, 27, '%s // %s' % (idx, badge), 11, t['accent'], extra=' style="letter-spacing:0.6px"'))
-    b.append(mono_text(CW - 24, 27, 'OPEN ↗', 11, t['muted'], 'end'))
 
-    b.append(text(24, 62, title, 20, t['ink'], 600, extra=' letter-spacing="-0.3"'))
-    for j, ln in enumerate(wrap(summary, 14.5, CW - 48)[:2]):
-        b.append(text(24, 89 + j * 21, ln, 14.5, t['ink2'], 400))
+    b = [section_header(t, '01', 'Executive Focus & Capabilities', 'Systems · Applied AI · Automation')]
+    for i, ln in enumerate(lead_lines):
+        b.append(text(0, y_lead + i * 26, ln, 17.5, t['ink2'], 400))
 
-    x = 24
-    for tg in tags:
-        pw = width(tg, 12.5, 500) + 22
-        b.append('<rect x="%.1f" y="138" width="%.1f" height="26" rx="6" fill="%s" stroke="%s" stroke-width="0.8"/>' % (x, pw, t['soft'], t['line']))
-        b.append(text(x + 11, 155.5, tg, 12.5, t['ink2'], 500))
-        x += pw + 8
-    b.append('</g>')
-    return svg(CH, '%s. %s. %s' % (title, badge, summary), ''.join(b), css, width_px=CW, gap=0)
+    b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, y_rule, y_rule, t['hairline']))
+
+    gap_x = 44
+    colw = (W - 2 * gap_x) / 3.0
+    for i, (num, title, desc, meta) in enumerate(CAPABILITIES):
+        x = i * (colw + gap_x)
+        if i:
+            b.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s"/>' % (x - gap_x / 2, x - gap_x / 2, col_top, H - 14, t['hairline']))
+        b.append('<g class="cp" style="animation-delay:%dms">' % (80 + i * 70))
+        b.append('<rect x="%.1f" y="%d" width="22" height="2.5" rx="1.25" fill="%s"/>' % (x, col_top + 2, t['accent']))
+        b.append(mono_text(x + 30, col_top + 7, num, 11, t['muted'], extra=' style="letter-spacing:0.8px"'))
+        b.append(text(x, col_top + 36, title, 18.5, t['ink'], 600, extra=' letter-spacing="-0.2"'))
+        d_lines = wrap(desc, 14.2, colw - 6, 400)
+        for j, ln in enumerate(d_lines):
+            b.append(text(x, col_top + 64 + j * 21, ln, 14.2, t['ink2'], 400))
+        b.append(mono_text(x, col_top + 132, meta, 10.5, t['accent'], extra=' style="letter-spacing:0.7px;opacity:0.9"'))
+        b.append('</g>')
+
+    b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, H - 1, H - 1, t['line']))
+    label = '01 Executive Focus and Capabilities: %s' % CAPABILITY_LEAD
+    return svg(H, label, ''.join(b), css, gap=0)
 
 
 def stack(t):
@@ -255,10 +251,8 @@ def stack(t):
 def main():
     for mode, t in THEMES.items():
         write(os.path.join(OUT, 'hero-%s.svg' % mode), hero(t, mode))
-        write(os.path.join(OUT, 'sec-work-%s.svg' % mode), sec_work(t))
+        write(os.path.join(OUT, 'capabilities-%s.svg' % mode), capabilities(t))
         write(os.path.join(OUT, 'stack-%s.svg' % mode), stack(t))
-        for slug, idx, badge, title, summary, tags in WORK_CARDS:
-            write(os.path.join(OUT, 'card-%s-%s.svg' % (slug, mode)), work_card(t, idx, badge, title, summary, tags))
         for key, label, icon, primary in BUTTONS:
             write(os.path.join(OUT, 'btn-%s-%s.svg' % (key, mode)), button(t, label, icon, primary))
     print('assets written to', OUT)
