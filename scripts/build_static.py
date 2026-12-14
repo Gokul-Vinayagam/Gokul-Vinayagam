@@ -1,119 +1,165 @@
-"""Builds the static cards in assets/: hero, buttons, about, stack, work, contact.
+"""Builds all static executive theme-paired SVGs in assets/.
 
-Run from the repo root:  python3 scripts/build_static.py
-Standard library only. Edit the CONTENT block and re-run to change any text.
+Run from repo root: python3 scripts/build_static.py
 """
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (PAD, THEMES, W, card, esc, font_css, heading, svg, text,
-                    width, wrap, write)
+from common import (  # noqa: E402
+    THEMES, W, corner_ticks, esc, font_css, mono_text, section_header, svg, text, width, wrap, write
+)
+from portrait import render_portrait  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets')
 
-# ---- CONTENT ---------------------------------------------------------------
+# ---- PROFILE CONTENT -------------------------------------------------------
 NAME = 'Gokul V'
-ROLE = 'AI & Data Science engineer'
-STATEMENT = ['I build models, the APIs around them,', 'and the apps people use.']
-STATUS = 'Open to AI/ML roles'
+ROLE = 'AI & Software Systems Engineer'
+TAGLINE = 'Full-stack products, automation systems & applied ML.'
+STATUS = 'Available · Engineering & Applied AI'
+
 FACTS = [
-    ('Focus', ['Applied machine learning, end to end']),
-    ('Education', ['B.Tech AI & Data Science, final year',
-                   'B.S. Abdur Rahman Crescent Institute']),
-    ('Location', ['Chennai, India']),
+    ('Focus', 'Applied AI · Local-First Software · Automation'),
+    ('Experience', 'Syrma SGS Technology · Gaia Geo Science India'),
+    ('Education', 'B.Tech AI & Data Science · Crescent Institute, Chennai'),
 ]
-ABOUT = ('Final-year B.Tech student in AI & Data Science at B.S. Abdur Rahman '
-         'Crescent Institute, Chennai. I care about the part after the notebook: '
-         'the API, the app, and the person who ends up using it.')
-CAPABILITIES = [
-    ('Models', 'Classical ML and deep learning, from raw data to a measured result.',
-     'scikit-learn, NumPy, Pandas'),
-    ('APIs', 'Models served behind typed, documented endpoints.',
-     'FastAPI, PostgreSQL'),
-    ('Apps', 'Mobile front ends that put the model in someone’s hand.',
-     'React Native, Expo, TypeScript'),
+
+WORK_CARDS = [
+    (
+        'syrma',
+        '01',
+        'INTERNSHIP · ENTERPRISE AUTOMATION',
+        'Syrma SGS Technology',
+        'Automated QSP review, calibration, supplier scorecards & training digests across Microsoft 365.',
+        ['Power Automate', 'Excel Online', 'Python'],
+    ),
+    (
+        'gaiageos',
+        '02',
+        'INTERNSHIP · LIVE PRODUCTION',
+        'Gaia Geo Science',
+        'Designed & deployed Three.js + GSAP corporate web architecture via Firebase Hosting & GoDaddy DNS.',
+        ['Three.js', 'GSAP', 'Firebase Hosting'],
+    ),
+    (
+        'pageforge',
+        '03',
+        'SHIPPED PRODUCT · v0.5.0',
+        'PageForge Workspace',
+        'Privacy-first Chrome & Edge MV3 workspace with multi-segment OPFS downloads, DNR privacy & scripting.',
+        ['TypeScript', 'React', 'Manifest V3'],
+    ),
+    (
+        'inventpro',
+        '04',
+        'SHIPPED PRODUCT · LIVE RELEASE',
+        'InventPro POS & Inventory',
+        'Offline-first retail inventory, barcode POS billing, lending ledger & ECharts analytics packaged for Windows.',
+        ['Python', 'Flask', 'SQLite'],
+    ),
 ]
+
 STACK = [
-    ('Languages', ['Python', 'TypeScript', 'JavaScript']),
-    ('Machine learning', ['scikit-learn', 'NumPy', 'Pandas', 'Jupyter']),
-    ('Backend', ['FastAPI', 'PostgreSQL']),
-    ('Mobile', ['React Native', 'Expo']),
-    ('Tools', ['Git', 'VS Code', 'Gemini', 'Claude']),
+    ('AI & Data', ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Jupyter']),
+    ('Product & Web', ['TypeScript', 'React', 'Three.js', 'GSAP', 'Manifest V3']),
+    ('Backend & Cloud', ['Flask', 'SQLite', 'Firebase Hosting', 'REST APIs']),
+    ('Automation & QA', ['Power Automate', 'PowerShell', 'Git & Actions', 'Playwright']),
 ]
-WORK_LEAD = 'Projects are released one at a time.'
-WORK_SUB = 'Each one lands here with a demo, a write-up and the source.'
-WORK_NOTE = 'ML internship completed.'
-CONTACT_HEAD = 'Let’s talk.'
-CONTACT_SUB = 'Open to AI/ML internships and entry-level roles.'
-BUTTONS = [('resume', 'Résumé', 'doc'), ('linkedin', 'LinkedIn', 'in'),
-           ('email', 'Email', 'mail'), ('portfolio', 'Portfolio', 'globe')]
-# ---------------------------------------------------------------------------
+
+BUTTONS = [
+    ('linkedin', 'LinkedIn', 'in', True),
+    ('email', 'gokulvinayagam123@gmail.com', 'mail', False),
+    ('portfolio', 'Portfolio', 'globe', False),
+    ('resume', 'Résumé', 'doc', False),
+]
+# ----------------------------------------------------------------------------
 
 
 def hero(t, mode):
-    H = 640
-    p = json.load(open(os.path.join(ROOT, 'scripts', 'data', 'portrait.json')))
-    fs = 7.85
+    H = 604
+    # Portrait geometry on right side
+    fs = 7.25
     cw = fs * 0.6
-    pw = p['cols'] * cw
-    px = W - PAD - pw + 20
-    py = 26
-    levels = [0.30, 0.50, 0.74, 1.0]
-    rows = []
-    for r, line in enumerate(p['grid']):
-        runs, cur, start = [], None, 0
-        for c, (ch, lv) in enumerate(line + [[' ', -1]]):
-            key = -1 if ch == ' ' else lv
-            if key != cur:
-                if cur is not None and cur >= 0:
-                    runs.append((start, cur, ''.join(x[0] for x in line[start:c])))
-                cur, start = key, c
-        if not runs:
-            continue
-        y = py + (r + 0.82) * fs
-        spans = ''.join('<tspan x="%.1f" class="l%d">%s</tspan>' % (px + s * cw, lv, esc(txt))
-                        for s, lv, txt in runs)
-        rows.append('<text y="%.1f" class="r" style="animation-delay:%dms">%s</text>'
-                    % (y, 120 + r * 22, spans))
-    scan_end = p['rows'] * fs
-    css = font_css((400, 500, 600), mono=True) + (
-        '.p text{font-family:\'PlexMono\',\'IBM Plex Mono\',Menlo,Consolas,monospace;font-size:%spx;font-weight:500;fill:%s;white-space:pre}'
-        % (fs, t['ink']) +
-        ''.join('.l%d{fill-opacity:%s}' % (i, v) for i, v in enumerate(levels)) +
-        '.r{animation:in .45s ease-out backwards}@keyframes in{from{opacity:0}}'
-        '.scan{animation:scan %.2fs cubic-bezier(.4,0,.6,1) .12s both}'
-        '@keyframes scan{0%%{transform:translateY(0);opacity:0}6%%{opacity:1}92%%{opacity:1}100%%{transform:translateY(%.1fpx);opacity:0}}'
-        % (120 / 1000 + p['rows'] * 0.022 + 0.3, scan_end))
-    defs = ('<clipPath id="c"><rect x="0" y="0" width="%d" height="%d" rx="20"/></clipPath>'
-            '<linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="%s" stop-opacity="0"/>'
-            '<stop offset="1" stop-color="%s" stop-opacity=".35"/></linearGradient>' % (W, H, t['accent'], t['accent']))
-    b = [card(t, H)]
-    # status pill
-    sw = width(STATUS, 15, 500) + 46
-    b.append('<rect x="%d" y="52" width="%.0f" height="34" rx="17" fill="none" stroke="%s"/>' % (PAD, sw, t['line']))
-    b.append('<circle cx="%d" cy="69" r="4.5" fill="%s"/>' % (PAD + 20, t['amber']))
-    b.append(text(PAD + 33, 74.5, STATUS, 15, t['ink2'], 500))
-    b.append(text(PAD - 4, 206, NAME, 92, t['ink'], 600, extra=' letter-spacing="-3"'))
-    b.append(text(PAD, 256, ROLE, 30, t['ink'], 500, extra=' letter-spacing="-0.4"'))
-    for i, ln in enumerate(STATEMENT):
-        b.append(text(PAD, 300 + i * 30, ln, 20, t['muted']))
-    y = 396
-    for label, vals in FACTS:
-        b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (PAD, PAD + 520, y, y, t['line']))
-        b.append(text(PAD, y + 30, label, 14, t['muted'], 500))
-        for j, v in enumerate(vals):
-            b.append(text(PAD + 130, y + 30 + j * 25, v, 17, t['ink']))
-        y += 22 + 25 * len(vals) + 16
-    b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (PAD, PAD + 520, y, y, t['line']))
-    b.append('<g clip-path="url(#c)"><g class="p">%s</g>'
-             '<g class="scan"><rect x="%.1f" y="%d" width="%.1f" height="44" fill="url(#g)"/>'
-             '<rect x="%.1f" y="%d" width="%.1f" height="1.5" fill="%s"/></g></g>'
-             % (''.join(rows), px - 6, py - 44, pw + 12, px - 6, py, pw + 12, t['accent']))
-    label = '%s. %s. %s' % (NAME, ROLE, ' '.join(STATEMENT))
-    return svg(H, label, ''.join(b), css, defs)
+    px = W - (110 * cw) - 18
+    py = 30
+    portrait_rows, portrait_css, pw, ph = render_portrait(ROOT, t, mode, px, py, fs=fs)
+
+    defs = (
+        '<clipPath id="pc"><rect x="%.1f" y="%d" width="%.1f" height="%.1f"/></clipPath>'
+        '<linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">'
+        '<stop offset="0" stop-color="%s" stop-opacity="0"/>'
+        '<stop offset="1" stop-color="%s" stop-opacity=".34"/>'
+        '</linearGradient>'
+        % (px - 10, py - 10, pw + 20, ph + 16, t['accent'], t['accent'])
+    )
+
+    css = (
+        font_css((400, 500, 600), mono=True)
+        + portrait_css
+        + '.rise{animation:rise .65s cubic-bezier(.16,1,.3,1) backwards}'
+        + '@keyframes rise{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}'
+        + '.rule{transform-box:fill-box;transform-origin:left center;animation:rule .75s cubic-bezier(.16,1,.3,1) backwards}'
+        + '@keyframes rule{0%{transform:scaleX(0);opacity:0}100%{transform:scaleX(1);opacity:1}}'
+        + '.beacon{transform-box:fill-box;transform-origin:center;animation:beacon 3.2s ease-out infinite}'
+        + '@keyframes beacon{0%{transform:scale(.9);opacity:.75}70%,100%{transform:scale(2.3);opacity:0}}'
+    )
+
+    b = []
+    # Crisp bottom framing hairline separating Hero from CTA bar / sections
+    b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:380ms"/>' % (W, H - 1, H - 1, t['hairline']))
+
+    # Status pill
+    sw = width(STATUS, 13.5, 500) + 46
+    b.append('<g class="rise" style="animation-delay:60ms">')
+    b.append('<rect x="0.5" y="38" width="%.0f" height="32" rx="16" fill="%s" stroke="%s"/>' % (sw, t['surface'], t['line']))
+    b.append('<circle cx="20" cy="54" r="4" fill="%s" class="beacon"/>' % t['emerald'])
+    b.append('<circle cx="20" cy="54" r="4" fill="%s"/>' % t['emerald'])
+    b.append(text(34, 58.8, STATUS, 13.5, t['ink2'], 500))
+    b.append('</g>')
+
+    # Executive identity
+    b.append(mono_text(2, 118, 'EXECUTIVE BRIEF // 00', 11.5, t['accent'], cls='rise', extra=' style="animation-delay:120ms;letter-spacing:1.2px"'))
+    b.append(text(-3, 198, NAME, 84, t['ink'], 600, extra=' class="rise" style="animation-delay:170ms;letter-spacing:-2.8px"'))
+    b.append(text(0, 246, ROLE, 27, t['ink2'], 500, extra=' class="rise" style="animation-delay:230ms;letter-spacing:-0.4px"'))
+    b.append(text(0, 282, TAGLINE, 18, t['muted'], 400, extra=' class="rise" style="animation-delay:280ms"'))
+
+    # 3 crisp executive facts with animated rules
+    y = 352
+    for i, (label, val) in enumerate(FACTS):
+        d_rule = 310 + i * 70
+        d_txt = 340 + i * 70
+        b.append('<line x1="0" x2="600" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:%dms"/>' % (y, y, t['line'], d_rule))
+        b.append(mono_text(0, y + 36, label.upper(), 11.5, t['muted'], cls='rise', extra=' style="animation-delay:%dms;letter-spacing:0.9px"' % d_txt))
+        b.append(text(124, y + 36, val, 16.5, t['ink'], 400, extra=' class="rise" style="animation-delay:%dms"' % (d_txt + 20)))
+        y += 62
+    b.append('<line x1="0" x2="600" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:540ms"/>' % (y, y, t['line']))
+
+    # Portrait viewport brackets & subtle theme-tag
+    vx, vy, vw, vh = px - 12, py - 12, pw + 24, ph + 18
+    b.append('<g class="rise" style="animation-delay:180ms">')
+    b.append(corner_ticks(vx, vy, vw, vh, t['line'], size=12, sw=1.3, opacity=0.85))
+    b.append(mono_text(vx + vw - 2, vy - 7, 'CODE.PORTRAIT // %s' % ('WHITE_ON_DARK' if mode == 'dark' else 'BLACK_ON_LIGHT'), 10, t['muted'], 'end', extra=' style="letter-spacing:0.9px;opacity:0.78"'))
+    b.append('</g>')
+
+    # Portrait + synchronized biometric scan beam + subtle ambient loop
+    b.append('<g clip-path="url(#pc)">')
+    b.append('<g class="p">%s</g>' % portrait_rows)
+    b.append(
+        '<g class="scan"><rect x="%.1f" y="%d" width="%.1f" height="42" fill="url(#sg)"/>'
+        '<rect x="%.1f" y="%d" width="%.1f" height="1.5" fill="%s"/></g>'
+        % (px - 6, py - 42, pw + 12, px - 6, py, pw + 12, t['accent'])
+    )
+    b.append(
+        '<g class="scan-amb"><rect x="%.1f" y="%d" width="%.1f" height="34" fill="url(#sg)"/>'
+        '<rect x="%.1f" y="%d" width="%.1f" height="1" fill="%s"/></g>'
+        % (px - 6, py - 34, pw + 12, px - 6, py, pw + 12, t['accent'])
+    )
+    b.append('</g>')
+
+    label = '%s. %s. %s' % (NAME, ROLE, TAGLINE)
+    return svg(H, label, ''.join(b), css, defs, gap=0)
 
 
 ICONS = {
@@ -125,103 +171,96 @@ ICONS = {
 
 
 def button(t, label, icon, primary):
-    bw, bh = 186, 48
-    fill = t['accent'] if primary else 'none'
-    ink = t['on_accent'] if primary else t['ink']
-    stroke = t['accent'] if primary else t['line']
-    tw = width(label, 16, 500)
-    gx = (bw - (20 + 10 + tw)) / 2
-    body = ('<rect x="0.75" y="0.75" width="%.1f" height="%.1f" rx="24" fill="%s" stroke="%s" stroke-width="1.5"/>'
-            '<g transform="translate(%.1f 14)"><path d="%s" fill="none" stroke="%s" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
-            '<text x="%.1f" y="30" font-size="16" font-weight="500" fill="%s">%s</text>'
-            % (bw - 1.5, bh - 1.5, fill, stroke, gx, ICONS[icon], ink, gx + 30, ink, esc(label)))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="%s">'
-            '<title>%s</title><style>%s</style>%s</svg>'
-            % (bw, bh, bw, bh, esc(label), esc(label), font_css((500,)), body))
+    tw = width(label, 14.5, 500)
+    bw = max(164, int(round(tw + 76)))
+    bh = 42
+    fill = t['btn_primary_bg'] if primary else t['surface']
+    ink = t['btn_primary_ink'] if primary else t['ink']
+    stroke = t['btn_primary_bg'] if primary else t['line']
+    gx = (bw - (18 + 10 + tw + 16)) / 2
+    ax = gx + 18 + 10 + tw + 7
+    body = (
+        '<rect x="0.5" y="0.5" width="%.1f" height="%.1f" rx="21" fill="%s" stroke="%s"/>'
+        '<g transform="translate(%.1f 11)"><path d="%s" fill="none" stroke="%s" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        '<text x="%.1f" y="26" font-size="14.5" font-weight="500" fill="%s">%s</text>'
+        '<text x="%.1f" y="25.5" font-size="13" font-weight="500" fill="%s" fill-opacity="0.72">↗</text>'
+        % (bw - 1, bh - 1, fill, stroke, gx, ICONS[icon], ink, gx + 28, ink, esc(label), ax, ink)
+    )
+    return svg(bh, label, body, font_css((500,)), width_px=bw, gap=0)
 
 
-def about(t, mode):
-    lines = wrap(ABOUT, 21, 820)
-    H = 124 + len(lines) * 33 + 10 + 170
-    b = [card(t, H), heading(t, 'About')]
-    y = 124
-    for ln in lines:
-        b.append(text(PAD, y, ln, 21, t['ink2']))
-        y += 33
-    y += 6
-    b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (PAD, W - PAD, y, y, t['line']))
-    colw = (W - 2 * PAD - 2 * 40) / 3
-    for i, (title, desc, tools) in enumerate(CAPABILITIES):
-        x = PAD + i * (colw + 40)
-        if i:
-            b.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s"/>' % (x - 20, x - 20, y + 28, y + 130, t['line']))
-        b.append('<rect x="%.1f" y="%d" width="22" height="3" rx="1.5" fill="%s"/>' % (x, y + 30, t['accent']))
-        b.append(text(x, y + 64, title, 19, t['ink'], 600))
-        for j, ln in enumerate(wrap(desc, 15, colw - 10)):
-            b.append(text(x, y + 92 + j * 23, ln, 15, t['muted']))
-        b.append(text(x, y + 92 + len(wrap(desc, 15, colw - 10)) * 23 + 8, tools, 14, t['ink2'], 500))
-    return svg(H, 'About. ' + ABOUT, ''.join(b), font_css())
+def sec_work(t):
+    H = 56
+    body = section_header(t, '01', 'Selected Work & Industry Experience', 'Click any engagement to inspect repository')
+    return svg(H, '01 Selected Work and Industry Experience', body, font_css((400, 600), mono=True), gap=0)
 
 
-def stack(t, mode):
-    n = sum(len(v) for _, v in STACK)
-    rowh = 58
-    H = 104 + rowh * len(STACK) + 28
-    b = [card(t, H), heading(t, 'Stack', '%d tools' % n)]
-    y = 104
-    for label, items in STACK:
-        b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (PAD, W - PAD, y, y, t['line']))
-        b.append(text(PAD, y + 36, label, 15, t['muted'], 500))
-        x = PAD + 230
-        for it in items:
-            cw = width(it, 15, 500) + 32
-            b.append('<rect x="%.1f" y="%d" width="%.1f" height="34" rx="9" fill="%s"/>' % (x, y + 12, cw, t['soft']))
-            b.append(text(x + 16, y + 34, it, 15, t['ink'], 500))
-            x += cw + 10
-        y += rowh
-    label = 'Stack: ' + '; '.join('%s: %s' % (k, ', '.join(v)) for k, v in STACK)
-    return svg(H, label, ''.join(b), font_css((400, 500, 600)))
+def work_card(t, idx, badge, title, summary, tags):
+    CW, CH = 590, 188
+    css = (
+        font_css((400, 500, 600), mono=True)
+        + '.cr{animation:cr .55s cubic-bezier(.16,1,.3,1) %dms backwards}' % (60 + int(idx) * 70)
+        + '@keyframes cr{0%{opacity:.85;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}'
+    )
+    b = ['<g class="cr">']
+    b.append('<rect x="0.5" y="0.5" width="%d" height="%d" rx="12" fill="%s" stroke="%s"/>' % (CW - 1, CH - 1, t['surface'], t['line']))
+    # Crisp 2px top-left accent marker
+    b.append('<rect x="24" y="22" width="18" height="2.5" rx="1.25" fill="%s"/>' % t['accent'])
+    b.append(mono_text(50, 27, '%s // %s' % (idx, badge), 11, t['accent'], extra=' style="letter-spacing:0.6px"'))
+    b.append(mono_text(CW - 24, 27, 'OPEN ↗', 11, t['muted'], 'end'))
 
+    b.append(text(24, 62, title, 20, t['ink'], 600, extra=' letter-spacing="-0.3"'))
+    for j, ln in enumerate(wrap(summary, 14.5, CW - 48)[:2]):
+        b.append(text(24, 89 + j * 21, ln, 14.5, t['ink2'], 400))
 
-def work(t, mode):
-    H = 250
-    b = [card(t, H), heading(t, 'Selected work', WORK_NOTE)]
-    b.append(text(PAD, 136, WORK_LEAD, 24, t['ink'], 500, extra=' letter-spacing="-0.3"'))
-    b.append(text(PAD, 170, WORK_SUB, 17, t['muted']))
-    # the empty slot the first release will occupy
-    sx, sw = 760, W - PAD - 760
-    b.append('<rect x="%d" y="100" width="%d" height="104" rx="14" fill="none" stroke="%s" stroke-width="1.5" stroke-dasharray="6 6"/>'
-             % (sx, sw, t['line']))
-    b.append(text(sx + 24, 140, 'Release 01', 17, t['ink'], 600))
-    b.append(text(sx + sw - 24, 140, 'In progress', 14, t['amber'], 500, 'end'))
-    x = sx + 24
-    for part in ('Demo', 'Write-up', 'Source'):
-        pw = width(part, 14, 500) + 28
-        b.append('<rect x="%.1f" y="160" width="%.1f" height="28" rx="8" fill="%s"/>' % (x, pw, t['soft']))
-        b.append(text(x + 14, 179, part, 14, t['ink2'], 500))
+    x = 24
+    for tg in tags:
+        pw = width(tg, 12.5, 500) + 22
+        b.append('<rect x="%.1f" y="138" width="%.1f" height="26" rx="6" fill="%s" stroke="%s" stroke-width="0.8"/>' % (x, pw, t['soft'], t['line']))
+        b.append(text(x + 11, 155.5, tg, 12.5, t['ink2'], 500))
         x += pw + 8
-    return svg(H, 'Selected work. %s %s %s' % (WORK_NOTE, WORK_LEAD, WORK_SUB), ''.join(b), font_css())
+    b.append('</g>')
+    return svg(CH, '%s. %s. %s' % (title, badge, summary), ''.join(b), css, width_px=CW, gap=0)
 
 
-def contact(t, mode):
-    H = 210
-    b = [card(t, H)]
-    b.append(text(PAD - 2, 112, CONTACT_HEAD, 52, t['ink'], 600, extra=' letter-spacing="-1.5"'))
-    b.append(text(PAD, 154, CONTACT_SUB, 18, t['muted']))
-    b.append(text(W - PAD, 112, 'Chennai, India', 16, t['ink2'], 500, 'end'))
-    b.append(text(W - PAD, 154, '© 2026 Gokul V', 15, t['muted'], 400, 'end'))
-    return svg(H, '%s %s' % (CONTACT_HEAD, CONTACT_SUB), ''.join(b), font_css())
+def stack(t):
+    rowh = 56
+    H = 66 + rowh * len(STACK) + 8
+    n = sum(len(v) for _, v in STACK)
+    css = (
+        font_css((400, 500, 600), mono=True)
+        + '.sr{animation:sr .5s cubic-bezier(.16,1,.3,1) backwards}'
+        + '@keyframes sr{0%{opacity:.88;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}'
+    )
+    b = [section_header(t, '02', 'Core Engineering Stack', '%d verified tools' % n)]
+    y = 66
+    for i, (label, items) in enumerate(STACK):
+        b.append('<g class="sr" style="animation-delay:%dms">' % (80 + i * 70))
+        if i:
+            b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, y, y, t['hairline']))
+        b.append(mono_text(0, y + 34, label.upper(), 12, t['muted'], extra=' style="letter-spacing:0.8px"'))
+        x = 230
+        for it in items:
+            pw = width(it, 14, 500) + 30
+            b.append('<rect x="%.1f" y="%d" width="%.1f" height="32" rx="7" fill="%s" stroke="%s" stroke-width="0.9"/>' % (x, y + 12, pw, t['surface'], t['line']))
+            b.append(text(x + 15, y + 32.5, it, 14, t['ink'], 500))
+            x += pw + 10
+        b.append('</g>')
+        y += rowh
+    b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, y, y, t['line']))
+    label = 'Core Engineering Stack: ' + '; '.join('%s: %s' % (k, ', '.join(v)) for k, v in STACK)
+    return svg(H, label, ''.join(b), css, gap=0)
 
 
 def main():
     for mode, t in THEMES.items():
         write(os.path.join(OUT, 'hero-%s.svg' % mode), hero(t, mode))
-        write(os.path.join(OUT, 'about-%s.svg' % mode), about(t, mode))
-        write(os.path.join(OUT, 'stack-%s.svg' % mode), stack(t, mode))
-        write(os.path.join(OUT, 'work-%s.svg' % mode), work(t, mode))
-        write(os.path.join(OUT, 'contact-%s.svg' % mode), contact(t, mode))
-        for i, (key, label, icon) in enumerate(BUTTONS):
-            write(os.path.join(OUT, 'btn-%s-%s.svg' % (key, mode)), button(t, label, icon, i == 0))
+        write(os.path.join(OUT, 'sec-work-%s.svg' % mode), sec_work(t))
+        write(os.path.join(OUT, 'stack-%s.svg' % mode), stack(t))
+        for slug, idx, badge, title, summary, tags in WORK_CARDS:
+            write(os.path.join(OUT, 'card-%s-%s.svg' % (slug, mode)), work_card(t, idx, badge, title, summary, tags))
+        for key, label, icon, primary in BUTTONS:
+            write(os.path.join(OUT, 'btn-%s-%s.svg' % (key, mode)), button(t, label, icon, primary))
     print('assets written to', OUT)
 
 

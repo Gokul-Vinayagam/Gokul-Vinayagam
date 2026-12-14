@@ -1,5 +1,4 @@
-# Lives in your profile repo at:  .github/workflows/snake.yml
-# Redraws the contribution snake every 12 hours (ink + signal orange) and saves it to the "snake-output" branch.
+# Redraws the theme-matched executive contribution snake every 12 hours to the `snake-output` branch.
 name: Generate contribution snake
 
 on:
@@ -8,33 +7,33 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths: [".github/workflows/snake.yml"]
 
 permissions:
   contents: write
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: true
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out profile scripts
-        uses: actions/checkout@v4
-
-      - name: Generate snake SVGs
+      - name: Generate theme-matched snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake-blue.svg?color_snake=#2456D9&color_dots=#E3E8EF,#C6D9FA,#8FB4F5,#4F86E8,#2456D9
-            dist/github-snake-dark.svg?color_snake=#EDE9E3&color_dots=#161618,#4A2416,#8A3615,#CC4A17,#FF5A1F
+            dist/github-snake-dark.svg?color_snake=#F0F6FC&color_dots=#161B22,#172B4D,#1F498A,#3B7DDD,#58A6FF
+            dist/github-snake-light.svg?color_snake=#0D1117&color_dots=#EBEDF0,#D4E4FF,#8CB8FF,#3B7DDD,#0969DA
 
-      - name: Add decorative food
-        run: python3 scripts/add_snake_food.py dist/github-snake-blue.svg
-
-      - name: Push to output branch
+      - name: Push to snake-output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: snake-output
           build_dir: dist
+          commit_message: "Update theme-matched contribution snake"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

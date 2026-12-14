@@ -1,16 +1,55 @@
-<!-- Replace PASTE_RESUME_LINK, PASTE_LINKEDIN_LINK, PASTE_EMAIL_ADDRESS and PASTE_PORTFOLIO_LINK. Delete a button's <a>...</a> if that link does not exist yet. -->
 <div align="center">
-<picture><img width="100%" alt="Gokul V. AI and Data Science engineer. I build models, the APIs around them, and the apps people use." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/8fbfc4632b15a3fa2a1ef4f0e41703b968b8fd82/assets/hero-light.svg"></picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/hero-dark.svg">
+  <img width="100%" alt="Gokul V — AI & Software Systems Engineer. Full-stack products, automation systems and applied ML." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/hero-light.svg">
+</picture>
+
 <p>
-<a href="PASTE_RESUME_LINK"><picture><img height="44" alt="Résumé" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-resume-light.svg"></picture></a>
-<a href="PASTE_LINKEDIN_LINK"><picture><img height="44" alt="LinkedIn" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/073200721ad91cd39345609e3e26450eb84e2ae9/assets/btn-linkedin-light.svg"></picture></a>
-<a href="mailto:PASTE_EMAIL_ADDRESS"><picture><img height="44" alt="Email" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/073200721ad91cd39345609e3e26450eb84e2ae9/assets/btn-email-light.svg"></picture></a>
-<a href="PASTE_PORTFOLIO_LINK"><picture><img height="44" alt="Portfolio" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/073200721ad91cd39345609e3e26450eb84e2ae9/assets/btn-portfolio-light.svg"></picture></a>
+  <a href="https://www.linkedin.com/in/gokul-vinayagam-44848236b/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-linkedin-dark.svg"><img height="42" alt="LinkedIn" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-linkedin-light.svg"></picture></a>
+  <a href="mailto:gokulvinayagam123@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-email-dark.svg"><img height="42" alt="Email gokulvinayagam123@gmail.com" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-email-light.svg"></picture></a>
+  <!-- Add Portfolio or Résumé later by replacing the URL and removing the comment markers:
+  <a href="YOUR_PORTFOLIO_URL"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-portfolio-dark.svg"><img height="42" alt="Portfolio" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-portfolio-light.svg"></picture></a>
+  <a href="YOUR_RESUME_URL"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-resume-dark.svg"><img height="42" alt="Résumé" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/btn-resume-light.svg"></picture></a>
+  -->
 </p>
-<picture><img width="100%" alt="About: final-year B.Tech student in AI and Data Science at B.S. Abdur Rahman Crescent Institute, Chennai. Builds models, APIs and apps." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/d4d13fa5bba5a6a98d478836e1358d95ab7fbca7/assets/about-light.svg"></picture>
-<picture><img width="100%" alt="Stack: Python, TypeScript, JavaScript, scikit-learn, NumPy, Pandas, Jupyter, FastAPI, PostgreSQL, React Native, Expo, Git, VS Code, Gemini, Claude" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/d4d13fa5bba5a6a98d478836e1358d95ab7fbca7/assets/stack-light.svg"></picture>
-<picture><img width="100%" alt="Selected work: projects are released one at a time, each with a demo, a write-up and the source." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/d4d13fa5bba5a6a98d478836e1358d95ab7fbca7/assets/work-light.svg"></picture>
-<picture><img width="100%" alt="Activity over the last 12 months: contributions, active days, streaks, weekly trend and languages." src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/activity-light.svg"></picture>
-<picture><img width="100%" alt="Snake animation of GitHub contributions with decorative blue food" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/snake-output/github-snake-blue.svg"></picture>
-<sub>Blue circles are decorative food; the squares show actual contributions.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/sec-work-dark.svg">
+  <img width="100%" alt="01 Selected Work and Industry Experience" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/sec-work-light.svg">
+</picture>
+
+<p>
+  <a href="https://github.com/Gokul-Vinayagam/syrma-sgs-power-automate"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-syrma-dark.svg"><img width="49%" alt="Syrma SGS Technology — IT Automation Internship" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-syrma-light.svg"></picture></a>
+  <a href="https://github.com/Gokul-Vinayagam/gaiageos-web-deployment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-gaiageos-dark.svg"><img width="49%" alt="Gaia Geo Science — Web and Cloud Deployment Internship" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-gaiageos-light.svg"></picture></a>
+</p>
+
+<p>
+  <a href="https://github.com/Gokul-Vinayagam/PAGEFORGE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-pageforge-dark.svg"><img width="49%" alt="PageForge Browser Workspace v0.5.0" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-pageforge-light.svg"></picture></a>
+  <a href="https://github.com/Gokul-Vinayagam/inventpro"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-inventpro-dark.svg"><img width="49%" alt="InventPro Offline-First POS and Inventory" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/card-inventpro-light.svg"></picture></a>
+</p>
+
+<sub>Additional shipped software: <a href="https://github.com/Gokul-Vinayagam/opendesk">OpenDesk</a> (Local-First PDF &amp; OCR Studio) · <a href="https://github.com/Gokul-Vinayagam/bomb-buddies">Bomb Buddies</a> (Godot 4.3 Multiplayer)</sub>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/stack-dark.svg">
+  <img width="100%" alt="02 Core Engineering Stack" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/stack-light.svg">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/activity-dark.svg">
+  <img width="100%" alt="03 Engineering Telemetry — 12-month live GitHub activity" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/output/activity-light.svg">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/snake-output/github-snake-dark.svg">
+  <img width="100%" alt="Contribution telemetry graph" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/snake-output/github-snake-light.svg">
+</picture>
+
 </div>
