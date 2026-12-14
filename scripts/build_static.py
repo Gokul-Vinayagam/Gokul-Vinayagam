@@ -79,11 +79,11 @@ BUTTONS = [
 
 def hero(t, mode):
     H = 604
-    # Portrait geometry on right side
-    fs = 7.25
+    # Portrait geometry on right side (122 cols x 83 rows from portrait_dual.json)
+    fs = 6.5
     cw = fs * 0.6
-    px = W - (110 * cw) - 18
-    py = 30
+    px = W - (122 * cw) - 20
+    py = 34
     portrait_rows, portrait_css, pw, ph = render_portrait(ROOT, t, mode, px, py, fs=fs)
 
     defs = (

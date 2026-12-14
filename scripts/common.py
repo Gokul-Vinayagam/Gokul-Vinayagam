@@ -27,7 +27,7 @@ THEMES = {
         'emerald': '#3FB950',
         'amber': '#D29922',
         'heat': ['#161B22', '#172B4D', '#1F498A', '#3B7DDD', '#79B8FF'],
-        'portrait_opacity': (0.18, 0.42, 0.74, 1.0),
+        'portrait_opacity': (0.20, 0.46, 0.76, 1.0),
     },
     'light': {
         'bg': '#FFFFFF',
@@ -46,7 +46,7 @@ THEMES = {
         'emerald': '#1A7F37',
         'amber': '#9A6700',
         'heat': ['#EBEDF0', '#D4E4FF', '#8CB8FF', '#3B7DDD', '#0969DA'],
-        'portrait_opacity': (0.38, 0.62, 0.84, 1.0),
+        'portrait_opacity': (0.34, 0.58, 0.82, 1.0),
     },
 }
 
