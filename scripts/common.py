@@ -154,15 +154,18 @@ def corner_ticks(x, y, w, h, color, size=10, sw=1.2, opacity=0.55):
 
 
 def section_header(t, index, title, note=None, y=34):
-    """Minimal editorial section header etched natively onto the GitHub canvas."""
-    idx_txt = '%s //' % index
+    """Luxury framed architectural section header etched natively onto the GitHub canvas."""
+    bw, bh = 36, 22
+    by = y - 16
     out = [
-        mono_text(0, y, idx_txt, 13, t['accent'], extra=' style="letter-spacing:0.8px"'),
-        text(48, y, title, 18, t['ink'], 600, extra=' letter-spacing="-0.2"'),
+        '<rect x="0.5" y="%.1f" width="%d" height="%d" rx="6" fill="%s" stroke="%s"/>' % (by, bw, bh, t['surface'], t['line']),
+        '<rect x="0.5" y="%.1f" width="3" height="%d" rx="1.5" fill="%s"/>' % (by + 4, bh - 8, t['accent']),
+        mono_text(20, y - 0.5, index, 12, t['accent'], 'middle', extra=' style="letter-spacing:0.6px"'),
+        text(50, y, title, 18.5, t['ink'], 600, extra=' letter-spacing="-0.25"'),
     ]
     if note:
         out.append(text(W, y, note, 13.5, t['muted'], 400, 'end'))
-    out.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, y + 16, y + 16, t['line']))
+    out.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, y + 17, y + 17, t['line']))
     return ''.join(out)
 
 

@@ -2,7 +2,6 @@
 
 Run from repo root: python3 scripts/build_static.py
 """
-import math
 import os
 import sys
 
@@ -28,16 +27,16 @@ FACTS = [
 ]
 
 PIPELINE_NODES = [
-    ('01', 'Data & Signal Ingest', 'Structured tables · Local storage', 'PYTHON · PANDAS · SQLITE'),
-    ('02', 'Applied AI & Modeling', 'Inference pipelines · Scoring logic', 'SCIKIT-LEARN · ML · RULES'),
-    ('03', 'Software & API Core', 'Typed endpoints · Local-first runtime', 'TYPESCRIPT · FLASK · REACT'),
-    ('04', 'Delivery & Automation', 'Cloud rollouts · Scheduled workflows', 'POWER AUTOMATE · FIREBASE'),
+    ('01', 'Data & Problem Framing', 'Clean datasets & structured schema', 'PYTHON · PANDAS · SQLITE'),
+    ('02', 'Applied ML & Modeling', 'Training, evaluation & decision logic', 'SCIKIT-LEARN · JUPYTER · ML'),
+    ('03', 'Local-First Software', 'Privacy-first apps & typed interfaces', 'TYPESCRIPT · REACT · FLASK'),
+    ('04', 'Automation & Cloud', 'Scheduled workflows & CI delivery', 'POWER AUTOMATE · FIREBASE'),
 ]
 
 PRINCIPLES = [
     ('PRIVACY', 'Local-first architecture by default'),
-    ('RELIABILITY', 'Deterministic flows & automated QA'),
-    ('DELIVERY', 'Model → API → Production system'),
+    ('RELIABILITY', 'Tested flows & deterministic automation'),
+    ('OWNERSHIP', 'Model → API → Production system'),
 ]
 
 STACK = [
@@ -64,17 +63,8 @@ def hero(t, mode):
     py = 26
     portrait_rows, portrait_css, pw, ph = render_portrait(ROOT, t, mode, px, py, fs=fs)
 
-    # Expand portrait clip area across the right half so incoming 360-degree swarm clusters are clearly visible in flight
     clip_x = 585
-    defs = (
-        '<clipPath id="pc"><rect x="%d" y="22" width="%d" height="%d"/></clipPath>'
-        '<clipPath id="pscan"><rect x="%.1f" y="%d" width="%.1f" height="%.1f"/></clipPath>'
-        '<linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0"/>'
-        '<stop offset="1" stop-color="%s" stop-opacity=".34"/>'
-        '</linearGradient>'
-        % (clip_x, W - clip_x, H - 24, px - 8, py - 4, pw + 16, ph + 8, t['accent'], t['accent'])
-    )
+    defs = '<clipPath id="pc"><rect x="%d" y="16" width="%d" height="%d"/></clipPath>' % (clip_x, W - clip_x, H - 18)
 
     css = (
         font_css((400, 500, 600), mono=True)
@@ -90,6 +80,7 @@ def hero(t, mode):
     b = []
     b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:380ms"/>' % (W, H - 1, H - 1, t['hairline']))
 
+    # Top bar: live status pill + refined executive dossier badge (no clunky "// 00")
     sw = width(STATUS, 13.5, 500) + 46
     b.append('<g class="rise" style="animation-delay:60ms">')
     b.append('<rect x="0.5" y="38" width="%.0f" height="32" rx="16" fill="%s" stroke="%s"/>' % (sw, t['surface'], t['line']))
@@ -98,7 +89,14 @@ def hero(t, mode):
     b.append(text(34, 58.8, STATUS, 13.5, t['ink2'], 500))
     b.append('</g>')
 
-    b.append(mono_text(2, 118, 'EXECUTIVE BRIEF // 00', 11.5, t['accent'], cls='rise', extra=' style="animation-delay:120ms;letter-spacing:1.2px"'))
+    # Refined executive eyebrow bar above name
+    b.append('<g class="rise" style="animation-delay:110ms">')
+    b.append('<rect x="0" y="101" width="3" height="16" rx="1.5" fill="%s"/>' % t['accent'])
+    b.append(mono_text(13, 113, 'ENGINEERING DOSSIER', 11.5, t['ink2'], extra=' style="letter-spacing:1.8px"'))
+    b.append('<circle cx="198" cy="109" r="1.8" fill="%s"/>' % t['accent'])
+    b.append(mono_text(208, 113, 'CHENNAI · IN', 11, t['muted'], extra=' style="letter-spacing:1.2px"'))
+    b.append('</g>')
+
     b.append(text(-3, 198, NAME, 84, t['ink'], 600, extra=' class="rise" style="animation-delay:170ms;letter-spacing:-2.8px"'))
     b.append(text(0, 246, ROLE, 27, t['ink2'], 500, extra=' class="rise" style="animation-delay:230ms;letter-spacing:-0.4px"'))
     b.append(text(0, 282, TAGLINE, 18, t['muted'], 400, extra=' class="rise" style="animation-delay:280ms"'))
@@ -113,24 +111,13 @@ def hero(t, mode):
         y += 62
     b.append('<line x1="0" x2="575" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:540ms"/>' % (y, y, t['line']))
 
+    # Clean architectural corner framing around portrait (no noisy underscore tag, no scanner beam)
     vx, vy, vw, vh = px - 12, py - 10, pw + 24, ph + 16
     b.append('<g class="rise" style="animation-delay:180ms">')
     b.append(corner_ticks(vx, vy, vw, vh, t['line'], size=12, sw=1.3, opacity=0.85))
-    b.append(mono_text(vx + vw - 2, vy - 7, 'CODE.PORTRAIT // %s' % ('WHITE_ON_DARK' if mode == 'dark' else 'BLACK_ON_LIGHT'), 10, t['muted'], 'end', extra=' style="letter-spacing:0.9px;opacity:0.78"'))
     b.append('</g>')
 
-    # 360-degree swarm portrait inside wide right-half clip, scan beam strictly inside portrait frame
     b.append('<g clip-path="url(#pc)"><g class="p">%s</g></g>' % portrait_rows)
-    b.append(
-        '<g clip-path="url(#pscan)">'
-        '<g class="scan"><rect x="%.1f" y="%d" width="%.1f" height="44" fill="url(#sg)"/>'
-        '<rect x="%.1f" y="%d" width="%.1f" height="1.5" fill="%s"/></g>'
-        '<g class="scan-amb"><rect x="%.1f" y="%d" width="%.1f" height="34" fill="url(#sg)"/>'
-        '<rect x="%.1f" y="%d" width="%.1f" height="1" fill="%s"/></g>'
-        '</g>'
-        % (px - 6, py - 44, pw + 12, px - 6, py, pw + 12, t['accent'],
-           px - 6, py - 34, pw + 12, px - 6, py, pw + 12, t['accent'])
-    )
 
     label = '%s. %s. %s' % (NAME, ROLE, TAGLINE)
     return svg(H, label, ''.join(b), css, defs, gap=0)
@@ -164,7 +151,7 @@ def button(t, label, icon, primary):
 
 
 def pipeline(t, mode):
-    """Animated Systems Architecture & Neural Execution Pipeline (continuous 8s cycle)."""
+    """Humanized Engineering Workflow SVG (Data -> Model -> Product -> Automation) with sequential 8s motion."""
     H = 398
     nw, nh = 250, 198
     gap = 66.6
@@ -187,59 +174,49 @@ def pipeline(t, mode):
 
     css_parts = [
         font_css((400, 500, 600), mono=True),
-        # Live header pulse
         '.live-dot{transform-box:fill-box;transform-origin:center;animation:liveDot 2.4s ease-out infinite}'
         '@keyframes liveDot{0%{transform:scale(.9);opacity:.85}75%,100%{transform:scale(2.4);opacity:0}}',
-        # Equalizer tensor bars in Node 01 (always gracefully oscillating)
-        '.eq{transform-box:fill-box;transform-origin:bottom center}',
-        '@keyframes eqA{0%,100%{transform:scaleY(.35);opacity:.45}50%{transform:scaleY(1);opacity:.95}}',
-        '@keyframes eqB{0%,100%{transform:scaleY(.92);opacity:.9}50%{transform:scaleY(.32);opacity:.45}}',
-        '@keyframes eqC{0%,100%{transform:scaleY(.55);opacity:.65}35%{transform:scaleY(1);opacity:1}70%{transform:scaleY(.28);opacity:.4}}',
-        '.eq0{animation:eqA 2.2s ease-in-out infinite}.eq1{animation:eqB 2.5s ease-in-out infinite}.eq2{animation:eqC 2.8s ease-in-out infinite}',
-        # Neural network pulses in Node 02
-        '.nn-in{animation:nnIn 8s ease-in-out infinite}@keyframes nnIn{0%,18%{opacity:.35}26%,38%{opacity:1}48%,100%{opacity:.35}}',
-        '.nn-mid{animation:nnMid 8s ease-in-out infinite}@keyframes nnMid{0%,22%{opacity:.3}31%,44%{opacity:1}54%,100%{opacity:.3}}',
-        '.nn-out{animation:nnOut 8s ease-in-out infinite}@keyframes nnOut{0%,27%{opacity:.35}36%,48%{opacity:1}58%,100%{opacity:.35}}',
-        '.syn{animation:syn 8s ease-in-out infinite}@keyframes syn{0%,20%{stroke-opacity:.18}30%,44%{stroke-opacity:.85}56%,100%{stroke-opacity:.18}}',
-        # Local-first core rotating telemetry rings in Node 03
-        '.rot-cw{transform-box:fill-box;transform-origin:center;animation:rotCW 10s linear infinite}@keyframes rotCW{to{transform:rotate(360deg)}}',
-        '.rot-ccw{transform-box:fill-box;transform-origin:center;animation:rotCCW 14s linear infinite}@keyframes rotCCW{to{transform:rotate(-360deg)}}',
-        '.core-pulse{transform-box:fill-box;transform-origin:center;animation:coreP 8s ease-in-out infinite}@keyframes coreP{0%,45%{transform:scale(1);opacity:.65}56%,68%{transform:scale(1.35);opacity:1}78%,100%{transform:scale(1);opacity:.65}}',
-        # Live SLA oscilloscope wave in Node 04
-        '.wave-flow{stroke-dasharray:88 100;animation:wf 2.8s linear infinite}@keyframes wf{0%{stroke-dashoffset:188}100%{stroke-dashoffset:0}}',
-        '.sla-ok{animation:sla 8s ease-in-out infinite}@keyframes sla{0%,68%{opacity:.45}76%,90%{opacity:1}98%,100%{opacity:.45}}',
-        # Active stage bar illumination synchronized across 8s cycle
+        # Stage 01: Structured data row validation sweep (clean human-readable data framing)
+        '.r-hi{animation:rHi 8s ease-in-out infinite}@keyframes rHi{0%,2%{transform:translateY(0);opacity:1}8%{transform:translateY(17px);opacity:1}15%{transform:translateY(34px);opacity:1}24%,94%{transform:translateY(34px);opacity:.35}100%{transform:translateY(0);opacity:1}}',
+        '.row-ok1{animation:ro1 8s ease-in-out infinite}@keyframes ro1{0%,3%{opacity:.35}7%,26%{opacity:1}32%,100%{opacity:.35}}',
+        '.row-ok2{animation:ro2 8s ease-in-out infinite}@keyframes ro2{0%,10%{opacity:.35}14%,26%{opacity:1}32%,100%{opacity:.35}}',
+        '.row-ok3{animation:ro3 8s ease-in-out infinite}@keyframes ro3{0%,17%{opacity:.35}21%,26%{opacity:1}32%,100%{opacity:.35}}',
+        # Stage 02: Smooth ML fitting curve draw + optimal convergence dot
+        '.fit-curve{stroke-dasharray:190;animation:fc 8s ease-in-out infinite}@keyframes fc{0%,20%{stroke-dashoffset:190;opacity:.3}34%,52%{stroke-dashoffset:0;opacity:1}60%,100%{stroke-dashoffset:0;opacity:.45}}',
+        '.fit-pt{transform-box:fill-box;transform-origin:center;animation:fp 8s ease-in-out infinite}@keyframes fp{0%,28%{transform:scale(.6);opacity:.3}36%,48%{transform:scale(1.25);opacity:1}58%,100%{transform:scale(.9);opacity:.45}}',
+        # Stage 03: Product UI wireframe window progressive build
+        '.ui-b1{transform-box:fill-box;transform-origin:left center;animation:ub1 8s ease-in-out infinite}@keyframes ub1{0%,44%{transform:scaleX(.35);opacity:.4}52%,72%{transform:scaleX(1);opacity:1}80%,100%{transform:scaleX(.7);opacity:.5}}',
+        '.ui-b2{transform-box:fill-box;transform-origin:left center;animation:ub2 8s ease-in-out infinite}@keyframes ub2{0%,48%{transform:scaleX(.25);opacity:.35}56%,72%{transform:scaleX(1);opacity:1}80%,100%{transform:scaleX(.6);opacity:.45}}',
+        '.ui-card{animation:uc 8s ease-in-out infinite}@keyframes uc{0%,50%{opacity:.35}58%,72%{opacity:1}80%,100%{opacity:.45}}',
+        # Stage 04: Sequential automated workflow pipeline (Trigger -> Validate -> Live)
+        '.auto1{animation:au1 8s ease-in-out infinite}@keyframes au1{0%,66%{opacity:.35}71%,95%{opacity:1}99%,100%{opacity:.35}}',
+        '.auto2{animation:au2 8s ease-in-out infinite}@keyframes au2{0%,72%{opacity:.35}77%,95%{opacity:1}99%,100%{opacity:.35}}',
+        '.auto3{animation:au3 8s ease-in-out infinite}@keyframes au3{0%,78%{opacity:.35}83%,95%{opacity:1}99%,100%{opacity:.35}}',
+        # Stage indicator illumination
         '.st0{animation:st0 8s ease-in-out infinite}@keyframes st0{0%,22%{opacity:1}32%,92%{opacity:.35}100%{opacity:1}}',
         '.st1{animation:st1 8s ease-in-out infinite}@keyframes st1{0%,18%{opacity:.35}24%,46%{opacity:1}56%,100%{opacity:.35}}',
         '.st2{animation:st2 8s ease-in-out infinite}@keyframes st2{0%,44%{opacity:.35}50%,70%{opacity:1}80%,100%{opacity:.35}}',
         '.st3{animation:st3 8s ease-in-out infinite}@keyframes st3{0%,68%{opacity:.35}74%,94%{opacity:1}100%{opacity:.35}}',
         # Traveling signal packets between stages
-        '.pkt1{animation:pkt1 8s linear infinite}@keyframes pkt1{0%,14%{opacity:0;transform:translateX(0)}17%{opacity:1}24%{opacity:1;transform:translateX(62px)}27%,100%{opacity:0;transform:translateX(62px)}}',
-        '.pkt2{animation:pkt2 8s linear infinite}@keyframes pkt2{0%,40%{opacity:0;transform:translateX(0)}43%{opacity:1}50%{opacity:1;transform:translateX(62px)}53%,100%{opacity:0;transform:translateX(62px)}}',
-        '.pkt3{animation:pkt3 8s linear infinite}@keyframes pkt3{0%,64%{opacity:0;transform:translateX(0)}67%{opacity:1}74%{opacity:1;transform:translateX(62px)}77%,100%{opacity:0;transform:translateX(62px)}}',
-        # Returning evaluation feedback packet along bottom telemetry bus
-        '.fb-pkt{animation:fbPkt 8s ease-in-out infinite}@keyframes fbPkt{0%,74%{opacity:0;transform:translateX(0)}78%{opacity:1}94%{opacity:1;transform:translateX(-930px)}99%,100%{opacity:0;transform:translateX(-930px)}}',
-        # Moving dashes on bus lines
+        '.pkt1{animation:pkt1 8s linear infinite}@keyframes pkt1{0%,16%{opacity:0;transform:translateX(0)}19%{opacity:1}25%{opacity:1;transform:translateX(62px)}28%,100%{opacity:0;transform:translateX(62px)}}',
+        '.pkt2{animation:pkt2 8s linear infinite}@keyframes pkt2{0%,42%{opacity:0;transform:translateX(0)}45%{opacity:1}51%{opacity:1;transform:translateX(62px)}54%,100%{opacity:0;transform:translateX(62px)}}',
+        '.pkt3{animation:pkt3 8s linear infinite}@keyframes pkt3{0%,66%{opacity:0;transform:translateX(0)}69%{opacity:1}75%{opacity:1;transform:translateX(62px)}78%,100%{opacity:0;transform:translateX(62px)}}',
+        '.fb-pkt{animation:fbPkt 8s ease-in-out infinite}@keyframes fbPkt{0%,78%{opacity:0;transform:translateX(0)}81%{opacity:1}95%{opacity:1;transform:translateX(-930px)}99%,100%{opacity:0;transform:translateX(-930px)}}',
         '.bus-dash{stroke-dasharray:6 10;animation:bd 1.8s linear infinite}@keyframes bd{to{stroke-dashoffset:-32}}',
     ]
 
-    b = [section_header(t, '01', 'Systems Architecture & Execution', 'END-TO-END RUNTIME')]
-    # Subtle live green badge near right note
-    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s" class="live-dot"/>' % (W - 178, t['emerald']))
-    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s"/>' % (W - 178, t['emerald']))
+    b = [section_header(t, '01', 'Engineering Workflow & Delivery', 'END-TO-END OWNERSHIP')]
+    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s" class="live-dot"/>' % (W - 186, t['emerald']))
+    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s"/>' % (W - 186, t['emerald']))
 
-    # Inter-node circuit bus lines + traveling signal packets
+    # Inter-stage bus traces + packets
     for i in range(3):
         bx0 = i * (nw + gap) + nw
         bx1 = bx0 + gap
-        b.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.45"/>' % (bx0, bx1, bus_y - 10, bus_y - 10, t['line']))
         b.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s" stroke-width="1.3"/>' % (bx0, bx1, bus_y, bus_y, t['line']))
         b.append('<line class="bus-dash" x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.55"/>' % (bx0, bx1, bus_y, bus_y, t['accent']))
-        b.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.45"/>' % (bx0, bx1, bus_y + 10, bus_y + 10, t['line']))
-        # Connector dots on panel edges
         b.append('<circle cx="%.1f" cy="%d" r="2.5" fill="%s"/>' % (bx0, bus_y, t['accent']))
         b.append('<circle cx="%.1f" cy="%d" r="2.5" fill="%s"/>' % (bx1, bus_y, t['accent']))
-        # Animated traveling signal pulse
         cls_p = 'pkt%d' % (i + 1)
         b.append(
             '<g class="%s"><rect x="%.1f" y="%d" width="22" height="3" rx="1.5" fill="url(#pg)"/>'
@@ -247,7 +224,7 @@ def pipeline(t, mode):
             % (cls_p, bx0 - 16, bus_y - 1.5, bx0 + 6, bus_y, t['ink'])
         )
 
-    # Bottom feedback telemetry bus connecting Stage 04 back to Stage 01
+    # Bottom feedback loop
     x_node1_mid = nw * 0.5
     x_node4_mid = 3 * (nw + gap) + nw * 0.5
     fb_y = ny + nh + 24
@@ -260,91 +237,84 @@ def pipeline(t, mode):
         % (x_node4_mid, fb_y, x_node1_mid, fb_y, t['emerald'])
     )
     b.append('<polygon points="%.1f,%d %.1f,%d %.1f,%d" fill="%s"/>' % (x_node1_mid, ny + nh + 2, x_node1_mid - 4, ny + nh + 9, x_node1_mid + 4, ny + nh + 9, t['emerald']))
-    # Centered pill on feedback bus
-    fb_lbl = 'EVALUATION & TELEMETRY FEEDBACK LOOP'
+    fb_lbl = 'ITERATE · MEASURE · IMPROVE'
     fb_w = width(fb_lbl, 9.5, 500, tracking=0.8) + 28
     b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="18" rx="9" fill="%s" stroke="%s" stroke-width="0.9"/>' % (W / 2 - fb_w / 2, fb_y - 9, fb_w, t['bg'], t['line']))
     b.append(mono_text(W / 2, fb_y + 3.5, fb_lbl, 9.5, t['muted'], 'middle', extra=' style="letter-spacing:0.8px"'))
-    # Returning feedback packet
     b.append(
         '<g class="fb-pkt"><rect x="%.1f" y="%.1f" width="28" height="2.5" rx="1.25" fill="url(#pgRev)"/>'
         '<circle cx="%.1f" cy="%.1f" r="2.8" fill="%s"/></g>'
         % (x_node4_mid - 14, fb_y - 1.25, x_node4_mid - 14, fb_y, t['emerald'])
     )
 
-    # Render each of the 4 Pipeline Nodes + dedicated internal live SVG visualization
+    # Render each stage with authentic, humanized engineering micro-UI
     for i, (num, title, sub, tag) in enumerate(PIPELINE_NODES):
         nx = i * (nw + gap)
         b.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="10" fill="%s" stroke="%s"/>' % (nx + 0.5, ny + 0.5, nw - 1, nh - 1, t['surface'], t['line']))
         b.append(corner_ticks(nx + 8, ny + 8, nw - 16, nh - 16, t['line'], size=6, sw=1.0, opacity=0.6))
-        # Synchronized active indicator bar
         b.append('<rect class="st%d" x="%.1f" y="%d" width="26" height="2.5" rx="1.25" fill="%s"/>' % (i, nx + 20, ny + 18, t['accent']))
         b.append(mono_text(nx + 54, ny + 22.5, 'STAGE %s' % num, 10.5, t['muted'], extra=' style="letter-spacing:0.8px"'))
 
-        # Graphic viewport inside node: y = ny + 34 .. ny + 106 (72px tall)
         gx0, gy0, gw, gh = nx + 20, ny + 36, nw - 40, 66
         b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s"/>' % (gx0, gx0 + gw, gy0 + gh + 8, gy0 + gh + 8, t['hairline']))
 
         if i == 0:
-            # Stage 01: Animated Multi-Channel Signal Equalizer / Tensor Bars
-            heights = [26, 42, 34, 52, 40, 56, 32, 48, 54, 36, 46, 28]
-            bw = 9
-            bgap = (gw - len(heights) * bw) / (len(heights) - 1)
-            for k, bh_val in enumerate(heights):
-                bx = gx0 + k * (bw + bgap)
-                by = gy0 + gh - 6 - bh_val
-                cls_e = 'eq eq%d' % (k % 3)
-                col_e = t['accent'] if k in (3, 5, 8) else t['ink2']
-                b.append('<rect class="%s" x="%.1f" y="%.1f" width="%d" height="%d" rx="2" fill="%s" style="animation-delay:%dms"/>' % (cls_e, bx, by, bw, bh_val, col_e, k * 140))
+            # Stage 01: Structured Data Schema Rows + Validation Sweep
+            b.append('<rect class="r-hi" x="%.1f" y="%.1f" width="%.1f" height="15" rx="3" fill="%s" fill-opacity="0.14"/>' % (gx0, gy0 + 6, gw, t['accent']))
+            rows_meta = [('01', 'signals.raw', 'PARSED'), ('02', 'features.tbl', 'CLEAN'), ('03', 'records.db', 'READY')]
+            for r_i, (rk, rv, rs) in enumerate(rows_meta):
+                ry = gy0 + 17 + r_i * 17
+                b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-opacity="0.5"/>' % (gx0, gx0 + gw, ry + 4, ry + 4, t['hairline']))
+                b.append(mono_text(gx0 + 6, ry, rk, 9.5, t['muted']))
+                b.append(mono_text(gx0 + 28, ry, rv, 10, t['ink2']))
+                b.append(mono_text(gx0 + gw - 6, ry, rs, 9.5, t['emerald'], 'end', cls='row-ok%d' % (r_i + 1)))
 
         elif i == 1:
-            # Stage 02: Animated 3-Layer Neural Inference Mesh (3 -> 4 -> 2)
-            l_in = [(gx0 + 26, gy0 + 14), (gx0 + 26, gy0 + 33), (gx0 + 26, gy0 + 52)]
-            l_hid = [(gx0 + gw * 0.5, gy0 + 8), (gx0 + gw * 0.5, gy0 + 25), (gx0 + gw * 0.5, gy0 + 42), (gx0 + gw * 0.5, gy0 + 58)]
-            l_out = [(gx0 + gw - 26, gy0 + 22), (gx0 + gw - 26, gy0 + 44)]
-            for x1, y1 in l_in:
-                for x2, y2 in l_hid:
-                    b.append('<line class="syn" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' % (x1, y1, x2, y2, t['accent']))
-            for x1, y1 in l_hid:
-                for x2, y2 in l_out:
-                    b.append('<line class="syn" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' % (x1, y1, x2, y2, t['accent']))
-            for x1, y1 in l_in:
-                b.append('<circle class="nn-in" cx="%.1f" cy="%.1f" r="4" fill="%s"/>' % (x1, y1, t['ink']))
-            for x1, y1 in l_hid:
-                b.append('<circle class="nn-mid" cx="%.1f" cy="%.1f" r="4.2" fill="%s"/>' % (x1, y1, t['accent']))
-            for x1, y1 in l_out:
-                b.append('<circle class="nn-out" cx="%.1f" cy="%.1f" r="4.5" fill="%s"/>' % (x1, y1, t['emerald']))
+            # Stage 02: Smooth ML Curve Fitting & Validation Convergence
+            # Axes
+            b.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" fill="none" stroke="%s" stroke-width="1"/>' % (gx0 + 10, gy0 + 8, gx0 + 10, gy0 + gh - 8, gx0 + gw - 6, gy0 + gh - 8, t['line']))
+            # Scatter data observations
+            pts = [(26, 48), (48, 36), (72, 42), (96, 28), (122, 22), (148, 15), (176, 12)]
+            for dx_p, dy_p in pts:
+                b.append('<circle cx="%.1f" cy="%.1f" r="2.2" fill="%s" fill-opacity="0.65"/>' % (gx0 + dx_p, gy0 + dy_p, t['ink2']))
+            # Smooth fitted ML trend curve
+            b.append('<path class="fit-curve" d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f" fill="none" stroke="%s" stroke-width="2" stroke-linecap="round"/>'
+                     % (gx0 + 16, gy0 + 52, gx0 + 70, gy0 + 42, gx0 + 110, gy0 + 22, gx0 + 188, gy0 + 11, t['accent']))
+            b.append('<circle class="fit-pt" cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="%s" stroke-width="1.5"/>' % (gx0 + 188, gy0 + 11, t['emerald'], t['surface']))
+            b.append(mono_text(gx0 + 20, gy0 + 16, 'LOSS ↘ · FIT', 9.5, t['accent'], extra=' style="letter-spacing:0.6px"'))
 
         elif i == 2:
-            # Stage 03: Concentric Rotating Precision Runtime Core
-            cx, cy = gx0 + gw * 0.5, gy0 + gh * 0.5
-            b.append('<circle class="rot-cw" cx="%.1f" cy="%.1f" r="26" fill="none" stroke="%s" stroke-width="1.4" stroke-dasharray="14 8 4 8"/>' % (cx, cy, t['line']))
-            b.append('<circle class="rot-ccw" cx="%.1f" cy="%.1f" r="18" fill="none" stroke="%s" stroke-width="1.6" stroke-dasharray="22 10"/>' % (cx, cy, t['accent']))
-            b.append('<circle class="core-pulse" cx="%.1f" cy="%.1f" r="7" fill="%s"/>' % (cx, cy, t['accent']))
-            b.append('<circle cx="%.1f" cy="%.1f" r="3" fill="%s"/>' % (cx, cy, t['ink']))
-            b.append(mono_text(gx0 + 2, cy + 3, 'LOCAL', 9.5, t['muted'], extra=' style="letter-spacing:0.6px"'))
-            b.append(mono_text(gx0 + gw - 2, cy + 3, 'TYPED', 9.5, t['muted'], 'end', extra=' style="letter-spacing:0.6px"'))
+            # Stage 03: Clean Software Application Frame & Progressive Layout Build
+            b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" fill="%s" stroke="%s"/>' % (gx0 + 6, gy0 + 4, gw - 12, gh - 8, t['bg'], t['line']))
+            b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s"/>' % (gx0 + 6, gx0 + gw - 6, gy0 + 18, gy0 + 18, t['hairline']))
+            for d_i in range(3):
+                b.append('<circle cx="%.1f" cy="%.1f" r="2" fill="%s"/>' % (gx0 + 16 + d_i * 7, gy0 + 11, t['muted']))
+            b.append(mono_text(gx0 + gw - 14, gy0 + 13.5, 'APP.TSX', 8.5, t['muted'], 'end'))
+            # UI layout blocks inside app window
+            b.append('<rect class="ui-b1" x="%.1f" y="%.1f" width="74" height="6" rx="2" fill="%s"/>' % (gx0 + 16, gy0 + 27, t['accent']))
+            b.append('<rect class="ui-b2" x="%.1f" y="%.1f" width="118" height="5" rx="2" fill="%s" fill-opacity="0.55"/>' % (gx0 + 16, gy0 + 38, t['ink2']))
+            b.append('<rect class="ui-card" x="%.1f" y="%.1f" width="52" height="10" rx="2.5" fill="%s" fill-opacity="0.22" stroke="%s" stroke-width="0.7"/>' % (gx0 + 16, gy0 + 48, t['accent'], t['accent']))
+            b.append('<rect class="ui-card" x="%.1f" y="%.1f" width="52" height="10" rx="2.5" fill="%s" fill-opacity="0.16" stroke="%s" stroke-width="0.7"/>' % (gx0 + 74, gy0 + 48, t['emerald'], t['emerald']))
+            b.append('<rect class="ui-card" x="%.1f" y="%.1f" width="52" height="10" rx="2.5" fill="%s" fill-opacity="0.14" stroke="%s" stroke-width="0.7"/>' % (gx0 + 132, gy0 + 48, t['ink2'], t['line']))
 
         else:
-            # Stage 04: Live Telemetry Oscilloscope Waveform & 200 OK Beacon
-            pts = []
-            for k in range(25):
-                px_w = gx0 + (gw * k / 24.0)
-                val = math.sin(k * 0.72) * 14 + math.cos(k * 1.45) * 6
-                py_w = gy0 + gh * 0.5 - val
-                pts.append('%.1f %.1f' % (px_w, py_w))
-            d_wave = 'M' + ' L'.join(pts)
-            b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-dasharray="2 4"/>' % (gx0, gx0 + gw, gy0 + gh * 0.5, gy0 + gh * 0.5, t['line']))
-            b.append('<path d="%s" fill="none" stroke="%s" stroke-width="1.2" stroke-opacity="0.32"/>' % (d_wave, t['line']))
-            b.append('<path class="wave-flow" d="%s" fill="none" stroke="%s" stroke-width="2" stroke-linecap="round"/>' % (d_wave, t['emerald']))
-            b.append(mono_text(gx0 + gw - 2, gy0 + 10, '200 OK', 9.5, t['emerald'], 'end', cls='sla-ok', extra=' style="letter-spacing:0.6px"'))
+            # Stage 04: Sequential Automated Workflow (Trigger -> Validate -> Deployed)
+            steps = [('01', 'CRON / TRIGGER', 'auto1', t['accent']),
+                     ('02', 'QA & VALIDATE', 'auto2', t['accent']),
+                     ('03', 'PROD · 200 OK', 'auto3', t['emerald'])]
+            for s_i, (sk, sl, scls, scol) in enumerate(steps):
+                sy_step = gy0 + 8 + s_i * 18
+                b.append('<g class="%s">' % scls)
+                b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="14" rx="3.5" fill="%s" fill-opacity="0.1" stroke="%s" stroke-opacity="0.35" stroke-width="0.8"/>' % (gx0 + 4, sy_step, gw - 8, scol, scol))
+                b.append('<circle cx="%.1f" cy="%.1f" r="2.5" fill="%s"/>' % (gx0 + 14, sy_step + 7, scol))
+                b.append(mono_text(gx0 + 24, sy_step + 10, sl, 9.5, t['ink2'], extra=' style="letter-spacing:0.5px"'))
+                b.append('<path d="M%.1f %.1f l2.2 2.2 l4.3 -4.6" fill="none" stroke="%s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' % (gx0 + gw - 18, sy_step + 7.2, scol))
+                b.append('</g>')
 
-        # Typography block inside node
         b.append(text(nx + 20, ny + 132, title, 16.5, t['ink'], 600, extra=' letter-spacing="-0.2"'))
         b.append(text(nx + 20, ny + 153, sub, 12.5, t['muted'], 400))
         b.append(mono_text(nx + 20, ny + 180, tag, 10, t['accent'], extra=' style="letter-spacing:0.6px;opacity:0.9"'))
 
-    # Bottom Engineering Principles Strip
     sy = 330
     b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, sy, sy, t['hairline']))
     pcol = W / 3.0
@@ -356,7 +326,7 @@ def pipeline(t, mode):
         b.append(text(px_col, sy + 50, v_lbl, 14, t['ink2'], 500))
     b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, H - 1, H - 1, t['line']))
 
-    label = '01 Systems Architecture and Execution Pipeline: Data Ingest, Applied AI Modeling, Local-First Software Core, Delivery and Automation.'
+    label = '01 Engineering Workflow and Delivery: Data Framing, Applied ML Modeling, Local-First Software, Automation and Cloud Delivery.'
     return svg(H, label, ''.join(b), ''.join(css_parts), defs, gap=0)
 
 

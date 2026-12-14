@@ -105,9 +105,5 @@ def render_portrait(root, t, mode, px, py, fs=5.85):
         'font-size:%spx;font-weight:500;fill:%s;white-space:pre}' % (fs, t['ink'])
         + ''.join('.l%d{fill-opacity:%s}' % (i, v) for i, v in enumerate(levels))
         + _build_dir_css()
-        + '.scan{opacity:0;animation:scan 1.75s cubic-bezier(.35,0,.45,1) 1.05s both}'
-        + '@keyframes scan{0%%{transform:translateY(0);opacity:0}10%%{opacity:1}86%%{opacity:1}100%%{transform:translateY(%.1fpx);opacity:0}}' % ph
-        + '.scan-amb{opacity:0;animation:scanAmb 12s ease-in-out 4.5s infinite}'
-        + '@keyframes scanAmb{0%%,74%%{transform:translateY(0);opacity:0}78%%{opacity:.30}92%%{opacity:.20}100%%{transform:translateY(%.1fpx);opacity:0}}' % ph
     )
     return ''.join(elems), css, pw, ph
