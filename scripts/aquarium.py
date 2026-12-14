@@ -1,15 +1,14 @@
-"""Dual-theme architectural glass aquarium biome tied to Gokul V's engineering profile.
+"""Dual-theme architectural rimless glass aquarium with two silk-veiled koi fish.
 
-Features rimless beveled glass enclosure, precision LED canopy, optical depth ticks,
-volumetric caustics + sand floor light shimmer, faceted mineral reef, submerged local-first
-monolith node, multi-species swaying flora, aerator bubble streams, and two anatomically
-detailed articulated fish with non-flipping HUD tracking tags. Standard library only.
+Zero text clutter, zero HUD boxes, zero canopy seam lines. Features a seamless full-width
+water lighting field, subtle bathymetric current contours & geometric reef background,
+and two anatomically sculpted koi with geometric scale lattice detailing.
 """
-from common import W, font_css, mono_text, svg
+import math
+from common import W, svg
 
 
 def _kelp_blade(x_base, y_base, h, lean, w_base, col, vein_col, cls, delay_s, dur_s):
-    """Organic ribbon kelp with subtle central botanical vein anchored at bottom center."""
     x1 = x_base + lean * 0.45
     y1 = y_base - h * 0.38
     x2 = x_base - lean * 0.35
@@ -35,14 +34,13 @@ def _kelp_blade(x_base, y_base, h, lean, w_base, col, vein_col, cls, delay_s, du
     return (
         '<g class="%s" style="animation-delay:%.2fs;animation-duration:%.2fs">'
         '<path d="%s" fill="%s"/>'
-        '<path d="%s" fill="none" stroke="%s" stroke-opacity="0.24" stroke-width="0.8"/>'
+        '<path d="%s" fill="none" stroke="%s" stroke-opacity="0.22" stroke-width="0.75"/>'
         '</g>'
         % (cls, delay_s, dur_s, d, col, vein, vein_col)
     )
 
 
 def _coral_fan(cx, cy, col, cls, delay_s):
-    """Minimalist geometric reef coral / sea-fan cluster."""
     branches = [
         'M0 0 C-4 -14 -12 -24 -18 -34',
         'M-7 -15 C-14 -18 -18 -23 -22 -26',
@@ -51,95 +49,129 @@ def _coral_fan(cx, cy, col, cls, delay_s):
         'M0 0 C8 -12 16 -20 22 -28',
     ]
     paths = ''.join(
-        '<path d="%s" fill="none" stroke="%s" stroke-width="2" stroke-linecap="round"/>' % (b, col)
+        '<path d="%s" fill="none" stroke="%s" stroke-width="1.8" stroke-linecap="round"/>' % (b, col)
         for b in branches
     )
     tips = ''.join(
-        '<circle cx="%.1f" cy="%.1f" r="2.2" fill="%s"/>' % (tx, ty, col)
+        '<circle cx="%.1f" cy="%.1f" r="2.0" fill="%s"/>' % (tx, ty, col)
         for tx, ty in ((-18, -34), (-22, -26), (8, -40), (19, -33), (22, -28))
     )
     return (
         '<g transform="translate(%.1f %.1f)">'
-        '<g class="%s" style="animation-delay:%.2fs;opacity:0.65">%s%s</g>'
+        '<g class="%s" style="animation-delay:%.2fs;opacity:0.55">%s%s</g>'
         '</g>'
         % (cx, cy, cls, delay_s, paths, tips)
     )
 
 
-def _fish_svg(
+def _koi_svg(
     grad_body,
     grad_fin,
     eye_outer,
     eye_pupil,
-    stripe_col,
+    accent_col,
+    spine_col,
     scale,
     tail_cls,
     pec_cls,
     dorsal_cls,
-    kind='koi',
+    variant='emperor',
 ):
-    """Articulated multi-fin fish facing right (+X) with fin rays, scale arcs & detailed eye."""
-    if kind == 'koi':
-        body_path = 'M40 0 C33 -13 13 -17 -7 -13 C-18 -10 -24 -4.5 -27 -3 L-27 3 C-24 4.5 -18 10 -7 13 C13 17 33 13 40 0 Z'
-        belly_sheen = 'M33 2 C23 11 6 13 -9 9 C-17 6.5 -22 3.5 -24 2 C-16 5.5 -4 8.5 11 7.5 C21 6.5 29 4.5 33 2 Z'
-        dorsal_path = 'M11 -13 C2 -27 -13 -26 -20 -11 C-12 -10 -2 -11 11 -13 Z'
+    """Bespoke sculptural koi with silk-veil fins, geometric scale lattice & spine trace."""
+    if variant == 'emperor':
+        body_path = (
+            'M44 0 C37 -14 15 -18 -6 -13.5 C-18 -10.5 -25 -5 -29 -3.2 '
+            'L-29 3.2 C-25 5 -18 10.5 -6 13.5 C15 18 37 14 44 0 Z'
+        )
+        belly_sheen = (
+            'M36 2.5 C25 11.5 7 13.5 -9 9.5 C-18 7 -23 3.5 -26 2.2 '
+            'C-17 5.5 -4 8.5 12 7.8 C23 7 31 5 36 2.5 Z'
+        )
+        dorsal_path = 'M14 -13.5 C4 -29 -13 -27 -22 -11 C-13 -10 -1 -11.5 14 -13.5 Z'
         dorsal_rays = (
-            'M4 -13 L-1 -21 M-2 -12 L-7 -21 M-8 -12 L-13 -19 M-14 -11 L-17 -16'
+            'M7 -13 L2 -22 M1 -12.5 L-4 -22 M-5 -12 L-10 -21 M-11 -11.5 L-15 -19 M-16 -11 L-19 -16'
         )
-        ventral_path = 'M-4 11 C-9 18 -16 18 -19 10 Z'
-        tail_path = 'M-25 -2.2 C-35 -14 -47 -19 -53 -15 C-46 -7.5 -44 -3 -41 0 C-44 3 -46 7.5 -53 15 C-47 19 -35 14 -25 2.2 Z'
+        ventral_path = 'M-3 11.5 C-9 19 -17 19 -21 10.5 Z'
+        # Long flowing silk-veil caudal tail
+        tail_path = (
+            'M-27 -2.4 C-39 -16 -53 -22 -61 -16 C-54 -8.5 -50 -3.5 -46 0 '
+            'C-50 3.5 -54 8.5 -61 16 C-53 22 -39 16 -27 2.4 Z'
+        )
         tail_rays = (
-            'M-26 -1 L-48 -12 M-27 0 L-44 -5 M-27 0 L-44 5 M-26 1 L-48 12'
+            'M-28 -1.5 L-55 -14 M-29 -0.7 L-52 -7 M-29 0 L-46 0 '
+            'M-29 0.7 L-52 7 M-28 1.5 L-55 14'
         )
-        pec_path = 'M9 5 C3 17 -8 19 -15 15 C-8 10 -1 7 9 5 Z'
-        # Graceful koi barbels + organic scale crescents
-        details = (
-            '<path d="M19 -9.5 C11 -11.5 4 -6.5 6 1 C8 6.5 15.5 6.5 21 1.5 C25 -3 24 -8.5 19 -9.5 Z" fill="%s" fill-opacity="0.34"/>'
-            '<path d="M-4 -10.5 C-11 -9.5 -15 -4 -12.5 2 C-9.5 5.5 -3 3.5 -1 -2 C0 -6.5 -1 -9.5 -4 -10.5 Z" fill="%s" fill-opacity="0.26"/>'
-            '<path d="M8 -5 A4 4 0 0 1 8 3 M2 -6 A4.5 4.5 0 0 1 2 4 M-4 -5 A4 4 0 0 1 -4 3" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9" stroke-linecap="round"/>'
-            '<path d="M38 2 C41 6 39 9 36 10 M37 3 C38 7 35 10 32 10.5" fill="none" stroke="%s" stroke-opacity="0.65" stroke-width="0.9" stroke-linecap="round"/>'
-            % (stripe_col, stripe_col, eye_outer)
+        pec_path = 'M11 5.5 C4 19 -9 21 -17 16.5 C-9 11 -1 7.5 11 5.5 Z'
+        pec_rays = 'M8 7 L-10 15 M6 8 L-5 15'
+        # Subtle porcelain crest + geometric diamond-lattice dorsal pattern + flowing barbels
+        ornament = (
+            '<path d="M22 -10 C12 -12 5 -7 7 1 C9 7 17 7 23 1.5 C27 -3 26 -9 22 -10 Z" fill="%s" fill-opacity="0.32"/>'
+            '<path d="M-4 -11 C-12 -10 -16 -4.5 -13.5 2 C-10 5.5 -3 3.5 -1 -2 C0 -6.5 -1 -10 -4 -11 Z" fill="%s" fill-opacity="0.24"/>'
+            # Precision lateral spine trace & micro-nodes (engineering craft inside the koi)
+            '<path d="M20 -0.5 L-20 -0.5" fill="none" stroke="%s" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="3 2"/>'
+            '<circle cx="12" cy="-0.5" r="1.4" fill="%s" fill-opacity="0.72"/>'
+            '<circle cx="-2" cy="-0.5" r="1.4" fill="%s" fill-opacity="0.72"/>'
+            '<circle cx="-15" cy="-0.5" r="1.2" fill="%s" fill-opacity="0.65"/>'
+            # Fine iridescent scale lattice arcs
+            '<path d="M10 -7 A5 5 0 0 1 10 5 M4 -8 A5.5 5.5 0 0 1 4 6 M-2 -7.5 A5 5 0 0 1 -2 5.5 M-8 -6.5 A4.5 4.5 0 0 1 -8 4.5" '
+            'fill="none" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.85" stroke-linecap="round"/>'
+            # Koi barbels
+            '<path d="M42 2.2 C45 6.8 43 10.5 39 11.5 M40.5 3.2 C41.5 7.5 38.5 11 35 11.8" '
+            'fill="none" stroke="%s" stroke-opacity="0.70" stroke-width="0.95" stroke-linecap="round"/>'
+            % (accent_col, accent_col, spine_col, spine_col, spine_col, spine_col, eye_outer)
         )
     else:
-        body_path = 'M33 0 C27 -11.5 9 -14.5 -8 -10.5 C-18 -7.5 -23 -3.5 -26 -2.5 L-26 2.5 C-23 3.5 -18 7.5 -8 10.5 C9 14.5 27 11.5 33 0 Z'
-        belly_sheen = 'M26 2 C18 9.5 3 10.5 -10 7 C-16 5 -20 3 -23 2 C-15 5 -3 7.5 9 6.5 C18 5.5 23 3.5 26 2 Z'
-        dorsal_path = 'M8 -10.5 C0 -22 -12 -21 -17 -9.5 C-10 -8.5 -2 -9.5 8 -10.5 Z'
-        dorsal_rays = 'M2 -10 L-2 -17 M-4 -10 L-8 -17 M-10 -9 L-13 -14'
-        ventral_path = 'M-5 9 C-9 15 -14 15 -17 8.5 Z'
-        tail_path = 'M-24 -2 C-33 -12.5 -43 -16 -48 -11.5 C-42 -5 -40 -2 -38 0 C-40 2 -42 5 -48 11.5 C-43 16 -33 12.5 -24 2 Z'
-        tail_rays = 'M-25 -1 L-44 -9 M-26 0 L-41 -3 M-26 0 L-41 3 M-25 1 L-44 9'
-        pec_path = 'M6.5 4.2 C0 14.5 -9 15.5 -15 12 C-8 8 -1 6 6.5 4.2 Z'
-        details = (
-            '<path d="M23 -2.2 L-17 -2.2 C-18 -1 -18 1 -17 2.2 L23 2.2 C26 1 26 -1 23 -2.2 Z" fill="%s" fill-opacity="0.40"/>'
-            '<path d="M6 -4 A3.5 3.5 0 0 1 6 2.5 M0 -4 A3.5 3.5 0 0 1 0 2.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="0.8" stroke-linecap="round"/>'
-            % stripe_col
+        body_path = (
+            'M36 0 C29 -12 10 -15 -7 -11 C-18 -8 -24 -4 -27 -2.6 '
+            'L-27 2.6 C-24 4 -18 8 -7 11 C10 15 29 12 36 0 Z'
+        )
+        belly_sheen = (
+            'M29 2 C20 10 4 11 -10 7.5 C-17 5.5 -21 3 -24 2 '
+            'C-16 5 -3 7.5 10 6.8 C19 6 25 4 29 2 Z'
+        )
+        dorsal_path = 'M9 -11 C1 -23 -12 -22 -18 -9.5 C-11 -8.5 -2 -9.5 9 -11 Z'
+        dorsal_rays = 'M3 -10.5 L-1 -18 M-3 -10 L-7 -18 M-9 -9.5 L-13 -15'
+        ventral_path = 'M-5 9.5 C-9 16 -15 16 -18 9 Z'
+        tail_path = (
+            'M-25 -2 C-35 -13.5 -46 -17.5 -52 -12.5 C-45 -5.5 -43 -2 -40 0 '
+            'C-43 2 -45 5.5 -52 12.5 C-46 17.5 -35 13.5 -25 2 Z'
+        )
+        tail_rays = 'M-26 -1.2 L-47 -10 M-27 0 L-43 -3.5 M-27 0 L-43 3.5 M-26 1.2 L-47 10'
+        pec_path = 'M7.5 4.5 C1 15.5 -9 16.5 -16 13 C-9 8.5 -1 6 7.5 4.5 Z'
+        pec_rays = 'M5 6 L-10 12'
+        ornament = (
+            '<path d="M25 -2.2 L-18 -2.2 C-19 -1 -19 1 -18 2.2 L25 2.2 C28 1 28 -1 25 -2.2 Z" fill="%s" fill-opacity="0.38"/>'
+            '<path d="M16 -0.2 L-14 -0.2" fill="none" stroke="%s" stroke-opacity="0.48" stroke-width="0.85" stroke-dasharray="2.5 2"/>'
+            '<circle cx="8" cy="-0.2" r="1.2" fill="%s" fill-opacity="0.72"/>'
+            '<circle cx="-5" cy="-0.2" r="1.1" fill="%s" fill-opacity="0.68"/>'
+            '<path d="M8 -5 A4 4 0 0 1 8 4 M2 -5.5 A4.5 4.5 0 0 1 2 4.5 M-4 -4.5 A4 4 0 0 1 -4 3.5" '
+            'fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round"/>'
+            % (accent_col, spine_col, spine_col, spine_col)
         )
 
     return (
         '<g transform="scale(%.2f)">'
-        # Articulated ventral, dorsal & caudal fins with delicate ray spines
         '<path d="%s" fill="url(#%s)" fill-opacity="0.72"/>'
         '<g class="%s" style="transform-origin:-2px -10px">'
         '<path d="%s" fill="url(#%s)"/>'
-        '<path d="%s" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="0.7" stroke-linecap="round"/>'
+        '<path d="%s" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="0.75" stroke-linecap="round"/>'
         '</g>'
-        '<g class="%s" style="transform-origin:-24px 0px">'
+        '<g class="%s" style="transform-origin:-26px 0px">'
         '<path d="%s" fill="url(#%s)"/>'
-        '<path d="%s" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="0.75" stroke-linecap="round"/>'
+        '<path d="%s" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="0.75" stroke-linecap="round"/>'
         '</g>'
-        # Hydrodynamic body + scale/stripe details + sheen
         '<path d="%s" fill="url(#%s)"/>'
         '%s'
         '<path d="%s" fill="#FFFFFF" fill-opacity="0.24"/>'
-        # Gill curve & lateral highlight
-        '<path d="M19 -6.5 C15.5 -2 15.5 3 19 6.5" fill="none" stroke="%s" stroke-opacity="0.35" stroke-width="1.15" stroke-linecap="round"/>'
-        '<path d="M15 -6 C12 -2 12 2.5 15 5.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.8" stroke-linecap="round"/>'
-        # Pectoral fin
-        '<path d="%s" fill="url(#%s)" class="%s" style="transform-origin:7px 5px"/>'
-        # Multi-ring expressive eye + specular catchlight
-        '<circle cx="26.5" cy="-2.2" r="3.2" fill="%s"/>'
-        '<circle cx="27.0" cy="-2.2" r="1.8" fill="%s"/>'
-        '<circle cx="27.7" cy="-3.0" r="0.75" fill="#FFFFFF"/>'
+        '<path d="M21 -7 C17 -2 17 3 21 7" fill="none" stroke="%s" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>'
+        '<path d="M16.5 -6.5 C13 -2 13 2.5 16.5 6" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="0.85" stroke-linecap="round"/>'
+        '<g class="%s" style="transform-origin:8px 5px">'
+        '<path d="%s" fill="url(#%s)"/>'
+        '<path d="%s" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.7" stroke-linecap="round"/>'
+        '</g>'
+        '<circle cx="29.0" cy="-2.4" r="3.4" fill="%s"/>'
+        '<circle cx="29.6" cy="-2.4" r="1.9" fill="%s"/>'
+        '<circle cx="30.3" cy="-3.2" r="0.8" fill="#FFFFFF"/>'
         '</g>'
         % (
             scale,
@@ -147,10 +179,10 @@ def _fish_svg(
             dorsal_cls, dorsal_path, grad_fin, dorsal_rays,
             tail_cls, tail_path, grad_fin, tail_rays,
             body_path, grad_body,
-            details,
+            ornament,
             belly_sheen,
             eye_pupil,
-            pec_path, grad_fin, pec_cls,
+            pec_cls, pec_path, grad_fin, pec_rays,
             eye_outer,
             eye_pupil,
         )
@@ -158,24 +190,26 @@ def _fish_svg(
 
 
 def aquarium(t, mode):
-    """Build profile-linked architectural glass aquarium with two detailed fish."""
-    H = 316
-    tx, ty, tw, th = 1, 14, W - 2, H - 24  # 1198 x 292 precision tank body
+    """Build seamless rimless aquarium with deep underwater wave backdrop and bespoke koi."""
+    H = 304
+    tx, ty, tw, th = 1, 8, W - 2, H - 16  # 1198 x 288 seamless rimless tank
 
     if mode == 'dark':
-        water_top = '#0F1B2B'
-        water_mid = '#0A131E'
+        water_top = '#101E30'
+        water_mid = '#0A131F'
         water_bot = '#060B12'
         glass_stroke = '#30363D'
-        canopy_bg = '#1B232E'
-        canopy_led = '#79C0FF'
+        plinth_bg = '#161B22'
         ray_col = '#79C0FF'
         wave_col1 = '#58A6FF'
         wave_col2 = '#3FB950'
-        sand_back = '#101721'
-        sand_front = '#17202C'
-        rock_col = '#222D3D'
-        rock_hi = '#38485E'
+        bg_curve_col = '#58A6FF'
+        bg_node_col = '#79C0FF'
+        bg_ridge_col = '#111A27'
+        sand_back = '#111924'
+        sand_front = '#17212E'
+        rock_col = '#222E3F'
+        rock_hi = '#3A4B63'
         crystal_top = '#79C0FF'
         crystal_side = '#1F6FEB'
         kelp_a = '#196127'
@@ -183,27 +217,30 @@ def aquarium(t, mode):
         kelp_c = '#1F6FEB'
         coral_col = '#58A6FF'
         f1_body = ('#F0F6FC', '#79C0FF', '#1F6FEB')
-        f1_fin = ('#A5D6FF', '#58A6FF')
-        f1_stripe = '#0969DA'
-        f2_body = ('#7EE787', '#3FB950', '#196127')
-        f2_fin = ('#F2B35B', '#3FB950')
-        f2_stripe = '#F2B35B'
+        f1_fin = ('#BAE6FD', '#58A6FF')
+        f1_acc = '#0969DA'
+        f1_spine = '#FFFFFF'
+        f2_body = ('#86EFAC', '#3FB950', '#166534')
+        f2_fin = ('#FDE68A', '#3FB950')
+        f2_acc = '#F2B35B'
+        f2_spine = '#FEF08A'
         bubble_stroke = '#A5D6FF'
         mote_col = '#79C0FF'
-        hud_pill = '#0D1117'
     else:
         water_top = '#EFF6FD'
-        water_mid = '#E1EDF9'
-        water_bot = '#D3E3F4'
+        water_mid = '#DFECF9'
+        water_bot = '#CFE0F2'
         glass_stroke = '#C8D1DC'
-        canopy_bg = '#EAEEF2'
-        canopy_led = '#0969DA'
+        plinth_bg = '#EAEEF2'
         ray_col = '#FFFFFF'
         wave_col1 = '#0969DA'
         wave_col2 = '#1A7F37'
-        sand_back = '#DAE3EE'
-        sand_front = '#CCD7E4'
-        rock_col = '#B4C2D4'
+        bg_curve_col = '#0969DA'
+        bg_node_col = '#0969DA'
+        bg_ridge_col = '#D5E2F1'
+        sand_back = '#D7E1ED'
+        sand_front = '#C9D5E3'
+        rock_col = '#B2C0D2'
         rock_hi = '#E8EFF7'
         crystal_top = '#54AEFF'
         crystal_side = '#0969DA'
@@ -212,50 +249,51 @@ def aquarium(t, mode):
         kelp_c = '#0969DA'
         coral_col = '#0969DA'
         f1_body = ('#54AEFF', '#0969DA', '#0550AE')
-        f1_fin = ('#80CCFF', '#0969DA')
-        f1_stripe = '#FFFFFF'
+        f1_fin = ('#93C5FD', '#0969DA')
+        f1_acc = '#FFFFFF'
+        f1_spine = '#DBEAFE'
         f2_body = ('#4AC26B', '#1A7F37', '#116329')
-        f2_fin = ('#D4A72C', '#1A7F37')
-        f2_stripe = '#FFF8C5'
+        f2_fin = ('#F59E0B', '#1A7F37')
+        f2_acc = '#FEF3C7'
+        f2_spine = '#FFFFFF'
         bubble_stroke = '#0969DA'
         mote_col = '#0969DA'
-        hud_pill = '#FFFFFF'
 
     defs = (
-        '<clipPath id="aqClip"><rect x="%d" y="%d" width="%d" height="%d" rx="10"/></clipPath>'
+        '<clipPath id="aqClip"><rect x="%d" y="%d" width="%d" height="%d" rx="12"/></clipPath>'
         '<linearGradient id="waterG" x1="0" x2="0" y1="0" y2="1">'
         '<stop offset="0" stop-color="%s"/><stop offset="0.55" stop-color="%s"/><stop offset="1" stop-color="%s"/>'
         '</linearGradient>'
-        '<linearGradient id="canopyGlow" x1="0" x2="0" y1="0" y2="1">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.28"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
+        '<linearGradient id="topWash" x1="0" x2="0" y1="0" y2="1">'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.22"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</linearGradient>'
         '<linearGradient id="rayG" x1="0" x2="0" y1="0" y2="1">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="0.16" stop-color="%s" stop-opacity="0.17"/><stop offset="0.72" stop-color="%s" stop-opacity="0.05"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
+        '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="0.18" stop-color="%s" stop-opacity="0.16"/><stop offset="0.74" stop-color="%s" stop-opacity="0.04"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</linearGradient>'
         '<linearGradient id="glassEdge" x1="0" x2="1" y1="0" y2="1">'
-        '<stop offset="0" stop-color="#FFFFFF" stop-opacity="%s"/><stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="%s" stop-opacity="0.07"/>'
+        '<stop offset="0" stop-color="#FFFFFF" stop-opacity="%s"/><stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="%s" stop-opacity="0.06"/>'
         '</linearGradient>'
         '<linearGradient id="kelpG" x1="0" x2="0" y1="0" y2="1">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.90"/><stop offset="1" stop-color="%s" stop-opacity="0.45"/>'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.88"/><stop offset="1" stop-color="%s" stop-opacity="0.42"/>'
         '</linearGradient>'
         '<linearGradient id="f1B" x1="1" x2="0" y1="0" y2="1">'
         '<stop offset="0" stop-color="%s"/><stop offset="0.52" stop-color="%s"/><stop offset="1" stop-color="%s"/>'
         '</linearGradient>'
         '<linearGradient id="f1F" x1="1" x2="0" y1="0" y2="0">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.90"/><stop offset="1" stop-color="%s" stop-opacity="0.26"/>'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.90"/><stop offset="1" stop-color="%s" stop-opacity="0.22"/>'
         '</linearGradient>'
         '<linearGradient id="f2B" x1="1" x2="0" y1="0" y2="1">'
         '<stop offset="0" stop-color="%s"/><stop offset="0.52" stop-color="%s"/><stop offset="1" stop-color="%s"/>'
         '</linearGradient>'
         '<linearGradient id="f2F" x1="1" x2="0" y1="0" y2="0">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.90"/><stop offset="1" stop-color="%s" stop-opacity="0.28"/>'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.90"/><stop offset="1" stop-color="%s" stop-opacity="0.26"/>'
         '</linearGradient>'
         % (
             tx, ty, tw, th,
             water_top, water_mid, water_bot,
-            canopy_led, canopy_led,
+            wave_col1, wave_col1,
             ray_col, ray_col, ray_col, ray_col,
-            '0.05' if mode == 'dark' else '0.32', canopy_led,
+            '0.045' if mode == 'dark' else '0.30', wave_col1,
             kelp_b, kelp_a,
             f1_body[0], f1_body[1], f1_body[2],
             f1_fin[0], f1_fin[1],
@@ -274,174 +312,179 @@ def aquarium(t, mode):
         pts.append('L%d %d L0 %d Z' % (total, ty + th + 20, ty + th + 20))
         return ' '.join(pts)
 
+    def smooth_ribbon(y_base, amp, freq, phase, total=1680, step=30):
+        pts = []
+        for x in range(0, total + step, step):
+            y = y_base + math.sin(x * freq + phase) * amp
+            pts.append(('M' if x == 0 else 'L') + '%.1f %.1f' % (x, y))
+        return ' '.join(pts)
+
     css = (
-        font_css((400, 500, 600), mono=True)
-        + '.wv1{animation:wv1 7.5s linear infinite}@keyframes wv1{0%{transform:translateX(0)}100%{transform:translateX(-240px)}}'
-        + '.wv2{animation:wv2 11s linear infinite}@keyframes wv2{0%{transform:translateX(-240px)}100%{transform:translateX(0)}}'
-        + '.ray{animation:ray 7s ease-in-out infinite}@keyframes ray{0%,100%{opacity:.42;transform:skewX(-12deg) translateX(0)}50%{opacity:.95;transform:skewX(-8deg) translateX(16px)}}'
-        + '.caustic{animation:caus 6s ease-in-out infinite}@keyframes caus{0%,100%{opacity:.10;transform:scaleX(.92)}50%{opacity:.28;transform:scaleX(1.12)}}'
-        + '.kelp{transform-box:fill-box;transform-origin:bottom center;animation:kelp 5.5s ease-in-out infinite}'
+        '.wv1{animation:wv1 7.5s linear infinite}@keyframes wv1{0%{transform:translateX(0)}100%{transform:translateX(-240px)}}'
+        '.wv2{animation:wv2 11s linear infinite}@keyframes wv2{0%{transform:translateX(-240px)}100%{transform:translateX(0)}}'
+        '.cur1{animation:cur1 18s linear infinite}@keyframes cur1{0%{transform:translateX(0)}100%{transform:translateX(-360px)}}'
+        '.cur2{animation:cur2 24s linear infinite}@keyframes cur2{0%{transform:translateX(-360px)}100%{transform:translateX(0)}}'
+        '.ray{animation:ray 7s ease-in-out infinite}@keyframes ray{0%,100%{opacity:.42;transform:skewX(-12deg) translateX(0)}50%{opacity:.95;transform:skewX(-8deg) translateX(16px)}}'
+        '.caustic{animation:caus 6s ease-in-out infinite}@keyframes caus{0%,100%{opacity:.10;transform:scaleX(.92)}50%{opacity:.28;transform:scaleX(1.12)}}'
+        '.kelp{transform-box:fill-box;transform-origin:bottom center;animation:kelp 5.5s ease-in-out infinite}'
         '@keyframes kelp{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(5.5deg)}}'
-        + '.led-p{transform-box:fill-box;transform-origin:center;animation:ledp 2.8s ease-out infinite}@keyframes ledp{0%{transform:scale(.9);opacity:.85}75%,100%{transform:scale(2.4);opacity:0}}'
-        + '.crys{animation:crys 4.5s ease-in-out infinite}@keyframes crys{0%,100%{opacity:.78}50%{opacity:1}}'
+        '.led-p{transform-box:fill-box;transform-origin:center;animation:ledp 2.8s ease-out infinite}@keyframes ledp{0%{transform:scale(.9);opacity:.85}75%,100%{transform:scale(2.4);opacity:0}}'
+        '.crys{animation:crys 4.5s ease-in-out infinite}@keyframes crys{0%,100%{opacity:.78}50%{opacity:1}}'
+        '.net-p{animation:netp 6s ease-in-out infinite}@keyframes netp{0%,100%{opacity:.25}50%{opacity:.85}}'
         # Articulated fin propulsion
-        + '.tail1{animation:tail1 .80s ease-in-out infinite}@keyframes tail1{0%,100%{transform:scaleX(1) skewY(-4deg)}50%{transform:scaleX(.72) skewY(5deg)}}'
-        + '.tail2{animation:tail2 .64s ease-in-out infinite}@keyframes tail2{0%,100%{transform:scaleX(1) skewY(4deg)}50%{transform:scaleX(.70) skewY(-5deg)}}'
-        + '.pec1{animation:pec1 1.05s ease-in-out infinite}@keyframes pec1{0%,100%{transform:rotate(0deg)}50%{transform:rotate(14deg)}}'
-        + '.dor1{animation:dor1 1.5s ease-in-out infinite}@keyframes dor1{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.84)}}'
-        # Fish 1: 16s graceful patrol + non-flipping HUD tag + wake bubbles
-        + '.f1x{animation:f1x 16s cubic-bezier(.42,0,.58,1) infinite}'
+        '.tail1{animation:tail1 .78s ease-in-out infinite}@keyframes tail1{0%,100%{transform:scaleX(1) skewY(-4deg)}50%{transform:scaleX(.72) skewY(5deg)}}'
+        '.tail2{animation:tail2 .64s ease-in-out infinite}@keyframes tail2{0%,100%{transform:scaleX(1) skewY(4deg)}50%{transform:scaleX(.70) skewY(-5deg)}}'
+        '.pec1{animation:pec1 1.05s ease-in-out infinite}@keyframes pec1{0%,100%{transform:rotate(0deg)}50%{transform:rotate(14deg)}}'
+        '.dor1{animation:dor1 1.5s ease-in-out infinite}@keyframes dor1{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.84)}}'
+        # Fish 1: 16s graceful patrol
+        '.f1x{animation:f1x 16s cubic-bezier(.42,0,.58,1) infinite}'
         '@keyframes f1x{0%,4%{transform:translateX(185px)}46%,52%{transform:translateX(1010px)}96%,100%{transform:translateX(185px)}}'
-        + '.f1y{animation:f1y 16s ease-in-out infinite}'
-        '@keyframes f1y{'
-        '0%{transform:translateY(144px)}'
-        '16%{transform:translateY(112px)}'
-        '32%{transform:translateY(156px)}'
-        '48%{transform:translateY(134px)}'
-        '66%{transform:translateY(186px)}'
-        '84%{transform:translateY(128px)}'
-        '100%{transform:translateY(144px)}'
-        '}'
-        + '.f1rot{animation:f1r 16s ease-in-out infinite}'
+        '.f1y{animation:f1y 16s ease-in-out infinite}'
+        '@keyframes f1y{0%{transform:translateY(138px)}16%{transform:translateY(104px)}32%{transform:translateY(150px)}48%{transform:translateY(128px)}66%{transform:translateY(182px)}84%{transform:translateY(120px)}100%{transform:translateY(138px)}}'
+        '.f1rot{animation:f1r 16s ease-in-out infinite}'
         '@keyframes f1r{0%{transform:rotate(2deg)}16%{transform:rotate(-6deg)}32%{transform:rotate(5deg)}48%{transform:rotate(0deg)}66%{transform:rotate(-5deg)}84%{transform:rotate(6deg)}100%{transform:rotate(2deg)}}'
-        + '.f1flip{animation:f1fl 16s ease-in-out infinite}'
+        '.f1flip{animation:f1fl 16s ease-in-out infinite}'
         '@keyframes f1fl{0%,46.5%{transform:scaleX(1)}48.2%{transform:scaleX(0.52)}49.0%{transform:scaleX(-0.52)}51%,96.5%{transform:scaleX(-1)}98.2%{transform:scaleX(-0.52)}99.0%{transform:scaleX(0.52)}100%{transform:scaleX(1)}}'
         # Fish 2: 12.5s counter-current patrol
-        + '.f2x{animation:f2x 12.5s cubic-bezier(.42,0,.58,1) infinite}'
+        '.f2x{animation:f2x 12.5s cubic-bezier(.42,0,.58,1) infinite}'
         '@keyframes f2x{0%,4%{transform:translateX(970px)}46%,52%{transform:translateX(215px)}96%,100%{transform:translateX(970px)}}'
-        + '.f2y{animation:f2y 12.5s ease-in-out infinite}'
-        '@keyframes f2y{'
-        '0%{transform:translateY(196px)}'
-        '18%{transform:translateY(218px)}'
-        '36%{transform:translateY(162px)}'
-        '49%{transform:translateY(178px)}'
-        '68%{transform:translateY(124px)}'
-        '86%{transform:translateY(172px)}'
-        '100%{transform:translateY(196px)}'
-        '}'
-        + '.f2rot{animation:f2r 12.5s ease-in-out infinite}'
+        '.f2y{animation:f2y 12.5s ease-in-out infinite}'
+        '@keyframes f2y{0%{transform:translateY(190px)}18%{transform:translateY(214px)}36%{transform:translateY(154px)}49%{transform:translateY(172px)}68%{transform:translateY(114px)}86%{transform:translateY(166px)}100%{transform:translateY(190px)}}'
+        '.f2rot{animation:f2r 12.5s ease-in-out infinite}'
         '@keyframes f2r{0%{transform:rotate(2deg)}18%{transform:rotate(-5deg)}36%{transform:rotate(6deg)}49%{transform:rotate(0deg)}68%{transform:rotate(-6deg)}86%{transform:rotate(5deg)}100%{transform:rotate(2deg)}}'
-        + '.f2flip{animation:f2fl 12.5s ease-in-out infinite}'
+        '.f2flip{animation:f2fl 12.5s ease-in-out infinite}'
         '@keyframes f2fl{0%,46.5%{transform:scaleX(-1)}48.2%{transform:scaleX(-0.52)}49.0%{transform:scaleX(0.52)}51%,96.5%{transform:scaleX(1)}98.2%{transform:scaleX(0.52)}99.0%{transform:scaleX(-0.52)}100%{transform:scaleX(-1)}}'
-        # Rising aerator bubbles + fish wake bubbles
-        + '.bub{animation:bub 4.6s ease-in infinite}'
+        # Bubbles & water motes
+        '.bub{animation:bub 4.6s ease-in infinite}'
         '@keyframes bub{0%{transform:translate(0,0) scale(.65);opacity:0}12%{opacity:.78}45%{transform:translate(-5px,-82px) scale(.9)}75%{transform:translate(4px,-158px) scale(1.05);opacity:.6}95%{transform:translate(-2px,-214px) scale(1.15);opacity:.18}100%{transform:translate(0,-230px) scale(1.2);opacity:0}}'
-        + '.wbub{animation:wb 2.8s ease-out infinite}@keyframes wb{0%{transform:translate(0,0) scale(.7);opacity:.65}100%{transform:translate(-14px,-34px) scale(1.15);opacity:0}}'
-        + '.mote{animation:mote 9s ease-in-out infinite}@keyframes mote{0%,100%{transform:translate(0,0);opacity:.16}50%{transform:translate(18px,-12px);opacity:.48}}'
+        '.wbub{animation:wb 2.8s ease-out infinite}@keyframes wb{0%{transform:translate(0,0) scale(.7);opacity:.65}100%{transform:translate(-14px,-34px) scale(1.15);opacity:0}}'
+        '.mote{animation:mote 9s ease-in-out infinite}@keyframes mote{0%,100%{transform:translate(0,0);opacity:.16}50%{transform:translate(18px,-12px);opacity:.48}}'
+        '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
     )
 
     b = []
 
-    # Top sleek architectural LED aquarium light bar
-    b.append('<rect x="180" y="6" width="%d" height="8" rx="3" fill="%s" stroke="%s" stroke-width="0.9"/>' % (W - 360, canopy_bg, glass_stroke))
-    b.append('<rect x="200" y="11" width="%d" height="2" rx="1" fill="%s" fill-opacity="0.85"/>' % (W - 400, canopy_led))
-
     b.append('<g clip-path="url(#aqClip)">')
     b.append('<rect x="%d" y="%d" width="%d" height="%d" fill="url(#waterG)"/>' % (tx, ty, tw, th))
-    # Subtle LED overhead wash into upper water column
-    b.append('<rect x="180" y="%d" width="%d" height="62" fill="url(#canopyGlow)"/>' % (ty, W - 360))
+    # Full-width seamless surface illumination (NO rectangular edge cutoff!)
+    b.append('<rect x="%d" y="%d" width="%d" height="68" fill="url(#topWash)"/>' % (tx, ty, tw))
 
-    # Volumetric caustic light rays
-    for rx, rw, r_del, r_dur in ((165, 76, 0.0, 7.0), (415, 98, -2.2, 8.4), (725, 66, -4.1, 6.6), (965, 86, -1.3, 7.8)):
+    # 1. Deep Parallax Underwater Background Layer: Distant reef ridge + Architectural Data-Current Contours + Subtle Neural Mesh
+    b.append('<path d="M0 236 Q180 202 390 226 T810 212 Q1020 198 1200 228 L1200 304 L0 304 Z" fill="%s" fill-opacity="0.55"/>' % bg_ridge_col)
+
+    # Flowing algorithmic bathymetric wave curves drifting quietly across the mid-water background
+    b.append('<g opacity="0.14">')
+    b.append('<path class="cur1" d="%s" fill="none" stroke="%s" stroke-width="1"/>' % (smooth_ribbon(108, 12, 2 * math.pi / 360.0, 0.0), bg_curve_col))
+    b.append('<path class="cur2" d="%s" fill="none" stroke="%s" stroke-width="0.9"/>' % (smooth_ribbon(146, 15, 2 * math.pi / 360.0, 1.4), bg_curve_col))
+    b.append('<path class="cur1" d="%s" fill="none" stroke="%s" stroke-width="0.8"/>' % (smooth_ribbon(184, 10, 2 * math.pi / 360.0, 2.8), wave_col2))
+    b.append('</g>')
+
+    # Subtle submerged geometric architectural constellation in rear center water (Data/AI motif, zero text)
+    nodes = [(430, 128), (505, 96), (595, 138), (680, 102), (765, 144), (545, 174), (655, 176)]
+    edges = [(0, 1), (1, 2), (2, 3), (3, 4), (0, 5), (2, 5), (2, 6), (3, 6), (5, 6), (1, 3)]
+    b.append('<g opacity="0.18">')
+    for u, v in edges:
+        x1, y1 = nodes[u]
+        x2, y2 = nodes[v]
+        b.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="0.9"/>' % (x1, y1, x2, y2, bg_node_col))
+    for k, (nx_c, ny_c) in enumerate(nodes):
+        b.append('<circle class="net-p" cx="%d" cy="%d" r="2.2" fill="%s" style="animation-delay:%.1fs"/>' % (nx_c, ny_c, bg_node_col, -k * 0.9))
+    b.append('</g>')
+
+    # Volumetric caustic light shafts descending cleanly from the full water surface
+    for rx, rw, r_del, r_dur in ((145, 76, 0.0, 7.0), (415, 98, -2.2, 8.4), (725, 66, -4.1, 6.6), (965, 86, -1.3, 7.8)):
         b.append(
             '<polygon class="ray" points="%d,%d %d,%d %d,%d %d,%d" fill="url(#rayG)" style="animation-delay:%.1fs;animation-duration:%.1fs"/>'
-            % (rx, ty + 2, rx + rw, ty + 2, rx + rw + 68, ty + th, rx + 42, ty + th, r_del, r_dur)
+            % (rx, ty, rx + rw, ty, rx + rw + 68, ty + th, rx + 42, ty + th, r_del, r_dur)
         )
 
-    # Dual sinusoidal surface waves
-    b.append('<path class="wv2" d="%s" fill="%s" fill-opacity="0.06"/>' % (wave_path(ty + 34, 4.0), wave_col2))
-    b.append('<path class="wv1" d="%s" fill="%s" fill-opacity="0.07"/>' % (wave_path(ty + 36, 5.2), wave_col1))
-    wave_line = wave_path(ty + 35, 4.5).split(' L1680')[0]
+    # Dual sinusoidal surface waves + clean continuous specular meniscus
+    b.append('<path class="wv2" d="%s" fill="%s" fill-opacity="0.06"/>' % (wave_path(ty + 28, 4.0), wave_col2))
+    b.append('<path class="wv1" d="%s" fill="%s" fill-opacity="0.07"/>' % (wave_path(ty + 30, 5.2), wave_col1))
+    wave_line = wave_path(ty + 29, 4.5).split(' L1680')[0]
     b.append('<path class="wv1" d="%s" fill="none" stroke="%s" stroke-opacity="0.38" stroke-width="1.4"/>' % (wave_line, wave_col1))
 
-    # Back reef coral & multi-species flora
-    b.append(_coral_fan(186, 272, coral_col, 'kelp', -0.9))
-    b.append(_coral_fan(1018, 274, kelp_b, 'kelp', -2.3))
+    # Back reef coral & multi-species veined flora
+    b.append(_coral_fan(186, 266, coral_col, 'kelp', -0.9))
+    b.append(_coral_fan(1018, 268, kelp_b, 'kelp', -2.3))
 
     back_kelp = [
-        (82, 282, 134, 14, 15, kelp_a, -0.4, 6.2),
-        (106, 284, 162, -12, 17, kelp_b, -1.9, 5.4),
-        (136, 286, 114, 16, 13, kelp_c, -3.1, 6.8),
-        (1066, 286, 148, -16, 16, kelp_a, -1.2, 5.9),
-        (1096, 282, 178, 12, 18, kelp_b, -2.8, 6.4),
-        (1124, 284, 124, -10, 14, kelp_c, -0.7, 5.1),
-        (595, 290, 90, 10, 12, kelp_a, -2.1, 6.5),
+        (82, 276, 134, 14, 15, kelp_a, -0.4, 6.2),
+        (106, 278, 162, -12, 17, kelp_b, -1.9, 5.4),
+        (136, 280, 114, 16, 13, kelp_c, -3.1, 6.8),
+        (1066, 280, 148, -16, 16, kelp_a, -1.2, 5.9),
+        (1096, 276, 178, 12, 18, kelp_b, -2.8, 6.4),
+        (1124, 278, 124, -10, 14, kelp_c, -0.7, 5.1),
+        (595, 284, 90, 10, 12, kelp_a, -2.1, 6.5),
     ]
     for kx, ky, kh, kl, kw, kc, kdel, kdur in back_kelp:
         b.append(_kelp_blade(kx, ky, kh, kl, kw, kc + '44', t['ink'], 'kelp', kdel, kdur))
 
     # Back seabed contour ridge
-    b.append('<path d="M0 276 Q240 254 520 270 T1040 262 Q1140 258 1200 270 L1200 314 L0 314 Z" fill="%s"/>' % sand_back)
+    b.append('<path d="M0 270 Q240 248 520 264 T1040 256 Q1140 252 1200 264 L1200 304 L0 304 Z" fill="%s"/>' % sand_back)
 
-    # Left reef: faceted basalt + glowing Sapphire Data Crystal Cluster (Applied AI & Data)
-    b.append('<polygon points="74,286 112,250 152,268 172,290" fill="%s" stroke="%s" stroke-width="0.9"/>' % (rock_col, glass_stroke))
-    b.append('<polygon points="112,250 132,264 152,268" fill="%s" fill-opacity="0.45"/>' % rock_hi)
-    # Glowing crystal shards
+    # Left reef: faceted basalt + glowing sapphire crystal shards
+    b.append('<polygon points="74,280 112,244 152,262 172,284" fill="%s" stroke="%s" stroke-width="0.9"/>' % (rock_col, glass_stroke))
+    b.append('<polygon points="112,244 132,258 152,262" fill="%s" fill-opacity="0.45"/>' % rock_hi)
     b.append('<g class="crys">')
-    b.append('<polygon points="148,274 155,244 162,274" fill="%s" stroke="%s" stroke-width="0.7"/>' % (crystal_top, glass_stroke))
-    b.append('<polygon points="155,244 162,274 156,274" fill="%s" fill-opacity="0.75"/>' % crystal_side)
-    b.append('<polygon points="160,276 169,254 173,276" fill="%s" stroke="%s" stroke-width="0.7"/>' % (crystal_top, glass_stroke))
+    b.append('<polygon points="148,268 155,238 162,268" fill="%s" stroke="%s" stroke-width="0.7"/>' % (crystal_top, glass_stroke))
+    b.append('<polygon points="155,238 162,268 156,268" fill="%s" fill-opacity="0.75"/>' % crystal_side)
+    b.append('<polygon points="160,270 169,248 173,270" fill="%s" stroke="%s" stroke-width="0.7"/>' % (crystal_top, glass_stroke))
     b.append('</g>')
 
-    # Center seabed: Submerged Local-First Hardware/Software Monolith Node with live emerald LED
-    b.append('<polygon points="566,288 574,264 622,264 630,288" fill="%s" stroke="%s" stroke-width="0.9"/>' % (rock_col, glass_stroke))
-    b.append('<rect x="580" y="269" width="36" height="8" rx="2" fill="%s" stroke="%s" stroke-width="0.7"/>' % (sand_back, glass_stroke))
-    b.append('<circle class="led-p" cx="588" cy="273" r="2.2" fill="%s"/>' % t['emerald'])
-    b.append('<circle cx="588" cy="273" r="2.2" fill="%s"/>' % t['emerald'])
-    b.append('<line x1="595" x2="610" y1="273" y2="273" stroke="%s" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>' % canopy_led)
+    # Center seabed: Submerged architectural monolith node with quiet pulsing emerald LED
+    b.append('<polygon points="566,282 574,258 622,258 630,282" fill="%s" stroke="%s" stroke-width="0.9"/>' % (rock_col, glass_stroke))
+    b.append('<rect x="580" y="263" width="36" height="8" rx="2" fill="%s" stroke="%s" stroke-width="0.7"/>' % (sand_back, glass_stroke))
+    b.append('<circle class="led-p" cx="588" cy="267" r="2.2" fill="%s"/>' % t['emerald'])
+    b.append('<circle cx="588" cy="267" r="2.2" fill="%s"/>' % t['emerald'])
+    b.append('<line x1="595" x2="610" y1="267" y2="267" stroke="%s" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>' % wave_col1)
 
     # Right reef: faceted slate rock monolith
-    b.append('<polygon points="1032,288 1074,246 1118,264 1138,290" fill="%s" stroke="%s" stroke-width="0.9"/>' % (rock_col, glass_stroke))
-    b.append('<polygon points="1074,246 1094,262 1118,264" fill="%s" fill-opacity="0.45"/>' % rock_hi)
+    b.append('<polygon points="1032,282 1074,240 1118,258 1138,284" fill="%s" stroke="%s" stroke-width="0.9"/>' % (rock_col, glass_stroke))
+    b.append('<polygon points="1074,240 1094,256 1118,258" fill="%s" fill-opacity="0.45"/>' % rock_hi)
 
     # Caustic light shimmer across seabed sand
-    for cx_c, cy_c, rx_c, cdel in ((270, 288, 52, 0.0), (505, 290, 64, -1.8), (810, 286, 58, -3.4), (990, 290, 44, -4.9)):
+    for cx_c, cy_c, rx_c, cdel in ((270, 282, 52, 0.0), (505, 284, 64, -1.8), (810, 280, 58, -3.4), (990, 284, 44, -4.9)):
         b.append('<ellipse class="caustic" cx="%d" cy="%d" rx="%d" ry="4" fill="%s" style="animation-delay:%.1fs"/>' % (cx_c, cy_c, rx_c, ray_col, cdel))
 
     # Suspended bioluminescent water motes
-    for mx, my, mr, mdel in ((265, 112, 1.5, 0.0), (485, 152, 1.8, -2.5), (695, 100, 1.4, -5.1), (865, 165, 1.6, -1.8), (375, 222, 1.4, -3.7), (925, 114, 1.5, -6.2)):
+    for mx, my, mr, mdel in ((265, 108, 1.5, 0.0), (485, 148, 1.8, -2.5), (695, 96, 1.4, -5.1), (865, 160, 1.6, -1.8), (375, 216, 1.4, -3.7), (925, 108, 1.5, -6.2)):
         b.append('<circle class="mote" cx="%d" cy="%d" r="%.1f" fill="%s" style="animation-delay:%.1fs"/>' % (mx, my, mr, mote_col, mdel))
 
-    # FISH 2 (Emerald-Gold Companion — SYS.OPS) with non-flipping readable HUD micro-tag
-    f2_markup = _fish_svg(
-        'f2B', 'f2F', t['surface'], '#0D1117', f2_stripe,
-        scale=1.04, tail_cls='tail2', pec_cls='pec1', dorsal_cls='dor1', kind='tetra',
+    # FISH 2 (Emerald-Gold Silk-Veil Koi — zero floating text!)
+    f2_markup = _koi_svg(
+        'f2B', 'f2F', t['surface'], '#0D1117', f2_acc, f2_spine,
+        scale=1.10, tail_cls='tail2', pec_cls='pec1', dorsal_cls='dor1', variant='companion',
     )
     b.append('<g class="f2x"><g class="f2y">')
     b.append('<g class="f2rot"><g class="f2flip">%s</g></g>' % f2_markup)
     b.append('<circle class="wbub" cx="0" cy="-6" r="1.7" fill="none" stroke="%s" stroke-opacity="0.6" stroke-width="0.8"/>' % bubble_stroke)
-    b.append('<g transform="translate(0 -26)" style="opacity:0.62">')
-    b.append('<line x1="0" x2="0" y1="2" y2="8" stroke="%s" stroke-width="0.7" stroke-opacity="0.5"/>' % t['emerald'])
-    b.append(mono_text(4, 3, 'SYS.OPS', 8.2, t['ink2'], extra=' style="letter-spacing:0.6px"'))
-    b.append('</g></g></g>')
+    b.append('</g></g>')
 
-    # FISH 1 (Platinum-Sapphire Emperor Koi — AI.CORE) with non-flipping readable HUD micro-tag
-    f1_markup = _fish_svg(
-        'f1B', 'f1F', '#FFFFFF', '#0D1117', f1_stripe,
-        scale=1.34, tail_cls='tail1', pec_cls='pec1', dorsal_cls='dor1', kind='koi',
+    # FISH 1 (Platinum-Sapphire Emperor Koi — zero floating text!)
+    f1_markup = _koi_svg(
+        'f1B', 'f1F', '#FFFFFF', '#0D1117', f1_acc, f1_spine,
+        scale=1.42, tail_cls='tail1', pec_cls='pec1', dorsal_cls='dor1', variant='emperor',
     )
     b.append('<g class="f1x"><g class="f1y">')
     b.append('<g class="f1rot"><g class="f1flip">%s</g></g>' % f1_markup)
     b.append('<circle class="wbub" cx="0" cy="-8" r="2.1" fill="none" stroke="%s" stroke-opacity="0.65" stroke-width="0.9" style="animation-delay:-1.2s"/>' % bubble_stroke)
-    b.append('<g transform="translate(0 -32)" style="opacity:0.68">')
-    b.append('<line x1="0" x2="0" y1="2" y2="9" stroke="%s" stroke-width="0.75" stroke-opacity="0.55"/>' % t['accent'])
-    b.append(mono_text(5, 3, 'AI.CORE', 8.5, t['ink'], extra=' style="letter-spacing:0.7px"'))
-    b.append('</g></g></g>')
+    b.append('</g></g>')
 
-    # Foreground seabed terrain + smooth river pebbles + gradient kelp
-    b.append('<path d="M0 286 Q190 270 430 286 T900 280 Q1080 276 1200 288 L1200 314 L0 314 Z" fill="%s"/>' % sand_front)
-    for px_s, py_s, rx_s, ry_s in ((205, 290, 11, 4.5), (228, 293, 7, 3.2), (656, 292, 13, 4.5), (682, 295, 7, 3.0), (960, 290, 12, 4.5), (988, 294, 7, 3)):
+    # Foreground seabed terrain + river pebbles + gradient kelp
+    b.append('<path d="M0 280 Q190 264 430 280 T900 274 Q1080 270 1200 282 L1200 304 L0 304 Z" fill="%s"/>' % sand_front)
+    for px_s, py_s, rx_s, ry_s in ((205, 284, 11, 4.5), (228, 287, 7, 3.2), (656, 286, 13, 4.5), (682, 289, 7, 3.0), (960, 284, 12, 4.5), (988, 288, 7, 3)):
         b.append('<ellipse cx="%d" cy="%d" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="0.8"/>' % (px_s, py_s, rx_s, ry_s, rock_col, glass_stroke))
 
-    b.append(_kelp_blade(64, 296, 94, 12, 12, 'url(#kelpG)', t['ink'], 'kelp', -1.5, 5.2))
-    b.append(_kelp_blade(1148, 296, 104, -14, 12, 'url(#kelpG)', t['ink'], 'kelp', -2.6, 5.8))
+    b.append(_kelp_blade(64, 290, 94, 12, 12, 'url(#kelpG)', t['ink'], 'kelp', -1.5, 5.2))
+    b.append(_kelp_blade(1148, 290, 104, -14, 12, 'url(#kelpG)', t['ink'], 'kelp', -2.6, 5.8))
 
-    # Aerator bubble streams (left data-crystal reef, center monolith, right slate reef)
+    # Aerator bubble streams
     bubbles = [
-        (154, 270, 2.2, 0.0, 4.4), (159, 272, 3.2, -1.5, 4.8), (150, 274, 1.8, -3.0, 4.1),
-        (164, 270, 2.6, -2.2, 5.0), (156, 272, 3.8, -0.8, 5.3),
-        (602, 266, 2.0, -0.5, 4.6), (607, 268, 3.0, -2.4, 5.1), (598, 267, 1.6, -3.6, 4.2),
-        (1082, 268, 2.4, -1.1, 4.5), (1088, 270, 3.5, -2.9, 5.2), (1078, 272, 1.9, -4.0, 4.3),
+        (154, 264, 2.2, 0.0, 4.4), (159, 266, 3.2, -1.5, 4.8), (150, 268, 1.8, -3.0, 4.1),
+        (164, 264, 2.6, -2.2, 5.0), (156, 266, 3.8, -0.8, 5.3),
+        (602, 260, 2.0, -0.5, 4.6), (607, 262, 3.0, -2.4, 5.1), (598, 261, 1.6, -3.6, 4.2),
+        (1082, 262, 2.4, -1.1, 4.5), (1088, 264, 3.5, -2.9, 5.2), (1078, 266, 1.9, -4.0, 4.3),
     ]
     for bx, by, br, bdel, bdur in bubbles:
         b.append(
@@ -450,27 +493,17 @@ def aquarium(t, mode):
             % (bx, by, br, bubble_stroke, bubble_stroke, bdel, bdur)
         )
 
-    # Precision left-wall depth ruler markings + subtle integrated biome HUD inside top glass
-    for dy_t in (76, 130, 184, 238):
-        b.append('<line x1="8" x2="16" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.35" stroke-width="1"/>' % (dy_t, dy_t, t['muted']))
-        b.append('<line x1="8" x2="12" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.22" stroke-width="0.8"/>' % (dy_t + 27, dy_t + 27, t['muted']))
+    # Subtle optical depth ticks on left glass edge
+    for dy_t in (70, 124, 178, 232):
+        b.append('<line x1="8" x2="15" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.28" stroke-width="1"/>' % (dy_t, dy_t, t['muted']))
 
-    # Minimal executive biome readout integrated into glass corners (zero clutter)
-    b.append('<rect x="18" y="24" width="218" height="22" rx="6" fill="%s" fill-opacity="0.62" stroke="%s" stroke-opacity="0.6" stroke-width="0.8"/>' % (hud_pill, glass_stroke))
-    b.append('<circle class="led-p" cx="30" cy="35" r="2.8" fill="%s"/>' % t['emerald'])
-    b.append('<circle cx="30" cy="35" r="2.8" fill="%s"/>' % t['emerald'])
-    b.append(mono_text(40, 38.5, 'LIVE BIOME · GOKUL V', 9.5, t['ink2'], extra=' style="letter-spacing:0.8px"'))
-
-    b.append('<rect x="%d" y="24" width="206" height="22" rx="6" fill="%s" fill-opacity="0.62" stroke="%s" stroke-opacity="0.6" stroke-width="0.8"/>' % (W - 224, hud_pill, glass_stroke))
-    b.append(mono_text(W - 121, 38.5, 'AI · SYSTEMS · AUTOMATION', 9.5, t['accent'], 'middle', extra=' style="letter-spacing:0.75px"'))
-
-    # Smooth diagonal glass sheen
+    # Smooth diagonal glass glare sheen
     b.append('<rect x="%d" y="%d" width="%d" height="%d" fill="url(#glassEdge)"/>' % (tx, ty, tw, th))
     b.append('</g>')
 
     # Rimless beveled glass tank frame + sleek bottom architectural plinth
-    b.append('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="10" fill="none" stroke="%s" stroke-width="1.2"/>'
+    b.append('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="12" fill="none" stroke="%s" stroke-width="1.2"/>'
              % (tx + 0.5, ty + 0.5, tw - 1, th - 1, glass_stroke))
-    b.append('<rect x="28" y="%d" width="%d" height="4" rx="2" fill="%s" stroke="%s" stroke-width="0.8"/>' % (ty + th + 2, W - 56, canopy_bg, glass_stroke))
+    b.append('<rect x="28" y="%d" width="%d" height="3.5" rx="1.75" fill="%s" stroke="%s" stroke-width="0.7"/>' % (ty + th + 2.5, W - 56, plinth_bg, glass_stroke))
 
-    return svg(H, 'Executive live biome glass aquarium with AI.CORE and SYS.OPS fish.', ''.join(b), css, defs, gap=0)
+    return svg(H, 'Executive glass aquarium with two swimming koi fish.', ''.join(b), css, defs, gap=0)
