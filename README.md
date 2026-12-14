@@ -18,7 +18,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/pipeline-dark.svg">
-  <img width="100%" alt="01 Systems Architecture and Execution Pipeline" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/pipeline-light.svg">
+  <img width="100%" alt="01 Engineering Architecture — Block by Block" src="https://raw.githubusercontent.com/Gokul-Vinayagam/Gokul-Vinayagam/main/assets/pipeline-light.svg">
 </picture>
 
 <br>

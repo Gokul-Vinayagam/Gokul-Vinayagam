@@ -26,19 +26,6 @@ FACTS = [
     ('Education', 'B.Tech AI & Data Science · Crescent Institute, Chennai'),
 ]
 
-PIPELINE_NODES = [
-    ('01', 'Data & Problem Framing', 'Clean datasets & structured schema', 'PYTHON · PANDAS · SQLITE'),
-    ('02', 'Applied ML & Modeling', 'Training, evaluation & decision logic', 'SCIKIT-LEARN · JUPYTER · ML'),
-    ('03', 'Local-First Software', 'Privacy-first apps & typed interfaces', 'TYPESCRIPT · REACT · FLASK'),
-    ('04', 'Automation & Cloud', 'Scheduled workflows & CI delivery', 'POWER AUTOMATE · FIREBASE'),
-]
-
-PRINCIPLES = [
-    ('PRIVACY', 'Local-first architecture by default'),
-    ('RELIABILITY', 'Tested flows & deterministic automation'),
-    ('OWNERSHIP', 'Model → API → Production system'),
-]
-
 STACK = [
     ('AI & Data', ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Jupyter']),
     ('Product & Web', ['TypeScript', 'React', 'Three.js', 'GSAP', 'Manifest V3']),
@@ -80,7 +67,6 @@ def hero(t, mode):
     b = []
     b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:380ms"/>' % (W, H - 1, H - 1, t['hairline']))
 
-    # Top bar: live status pill + refined executive dossier badge (no clunky "// 00")
     sw = width(STATUS, 13.5, 500) + 46
     b.append('<g class="rise" style="animation-delay:60ms">')
     b.append('<rect x="0.5" y="38" width="%.0f" height="32" rx="16" fill="%s" stroke="%s"/>' % (sw, t['surface'], t['line']))
@@ -89,7 +75,6 @@ def hero(t, mode):
     b.append(text(34, 58.8, STATUS, 13.5, t['ink2'], 500))
     b.append('</g>')
 
-    # Refined executive eyebrow bar above name
     b.append('<g class="rise" style="animation-delay:110ms">')
     b.append('<rect x="0" y="101" width="3" height="16" rx="1.5" fill="%s"/>' % t['accent'])
     b.append(mono_text(13, 113, 'ENGINEERING DOSSIER', 11.5, t['ink2'], extra=' style="letter-spacing:1.8px"'))
@@ -111,7 +96,6 @@ def hero(t, mode):
         y += 62
     b.append('<line x1="0" x2="575" y1="%d" y2="%d" stroke="%s" class="rule" style="animation-delay:540ms"/>' % (y, y, t['line']))
 
-    # Clean architectural corner framing around portrait (no noisy underscore tag, no scanner beam)
     vx, vy, vw, vh = px - 12, py - 10, pw + 24, ph + 16
     b.append('<g class="rise" style="animation-delay:180ms">')
     b.append(corner_ticks(vx, vy, vw, vh, t['line'], size=12, sw=1.3, opacity=0.85))
@@ -150,184 +134,218 @@ def button(t, label, icon, primary):
     return svg(bh, label, body, font_css((500,)), width_px=bw, gap=0)
 
 
+# ---- MINECRAFT VOXEL GEOMETRY HELPERS --------------------------------------
+
+def _voxel(cx, cy, s, c_top, c_left, c_right, stroke, h=None, cls='', extra=''):
+    """Crisp 2:1 isometric Minecraft block centered horizontally at (cx, cy_top_center)."""
+    dx = s
+    dy = s * 0.5
+    vh = s * 1.05 if h is None else h
+    top_pts = '%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f' % (
+        cx, cy - dy, cx + dx, cy, cx, cy + dy, cx - dx, cy
+    )
+    left_pts = '%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f' % (
+        cx - dx, cy, cx, cy + dy, cx, cy + dy + vh, cx - dx, cy + vh
+    )
+    right_pts = '%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f' % (
+        cx, cy + dy, cx + dx, cy, cx + dx, cy + vh, cx, cy + dy + vh
+    )
+    g_attr = (' class="%s"' % cls if cls else '') + extra
+    return (
+        '<g%s>'
+        '<polygon points="%s" fill="%s" stroke="%s" stroke-width="0.9" stroke-linejoin="round"/>'
+        '<polygon points="%s" fill="%s" stroke="%s" stroke-width="0.9" stroke-linejoin="round"/>'
+        '<polygon points="%s" fill="%s" stroke="%s" stroke-width="0.9" stroke-linejoin="round"/>'
+        '</g>'
+        % (g_attr, top_pts, c_top, stroke, left_pts, c_left, stroke, right_pts, c_right, stroke)
+    )
+
+
 def pipeline(t, mode):
-    """Humanized Engineering Workflow SVG (Data -> Model -> Product -> Automation) with sequential 8s motion."""
-    H = 398
-    nw, nh = 250, 198
-    gap = 66.6
-    ny = 74
-    bus_y = ny + 86
+    """Single unified Minecraft x GitHub architectural animation (9s continuous cycle)."""
+    H = 334
+    # Theme-calibrated voxel face palettes (top, left, right, edge)
+    if mode == 'dark':
+        stone = ('#26303D', '#181F28', '#1D2530', '#354152')
+        obsidian = ('#1E2631', '#11161D', '#161C24', '#2C3747')
+        sapphire = ('#79C0FF', '#1F6FEB', '#388BFD', '#A5D6FF')
+        emerald = ('#56D364', '#238636', '#2EA043', '#7EE787')
+        redstone = '#FF7B72'
+        rail_col = '#8B949E'
+        floor_line = '#21262D'
+        floor_fill = '#131820'
+    else:
+        stone = ('#FFFFFF', '#DCE3EB', '#EAEFF5', '#C7D1DC')
+        obsidian = ('#EAEEF2', '#CBD4DF', '#DBE1E8', '#B8C3D0')
+        sapphire = ('#54AEFF', '#0550AE', '#0969DA', '#80CCFF')
+        emerald = ('#4AC26B', '#116329', '#1A7F37', '#6FDD8B')
+        redstone = '#CF222E'
+        rail_col = '#656D76'
+        floor_line = '#E5EBF1'
+        floor_fill = '#F6F8FA'
 
     defs = (
-        '<linearGradient id="pg" x1="0" x2="1" y1="0" y2="0">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0"/>'
-        '<stop offset="0.55" stop-color="%s" stop-opacity="0.65"/>'
-        '<stop offset="1" stop-color="%s" stop-opacity="1"/>'
+        '<clipPath id="sc"><rect x="0" y="56" width="%d" height="252"/></clipPath>'
+        '<linearGradient id="beaconBeam" x1="0" x2="0" y1="1" y2="0">'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.48"/>'
+        '<stop offset="0.55" stop-color="%s" stop-opacity="0.18"/>'
+        '<stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</linearGradient>'
-        '<linearGradient id="pgRev" x1="1" x2="0" y1="0" y2="0">'
+        '<linearGradient id="rsTrail" x1="0" x2="1" y1="0" y2="0">'
         '<stop offset="0" stop-color="%s" stop-opacity="0"/>'
-        '<stop offset="0.6" stop-color="%s" stop-opacity="0.55"/>'
         '<stop offset="1" stop-color="%s" stop-opacity="0.95"/>'
         '</linearGradient>'
-        % (t['accent'], t['accent'], t['ink'], t['emerald'], t['emerald'], t['accent'])
+        % (W, emerald[0], sapphire[0], sapphire[0], sapphire[0], sapphire[0])
     )
 
-    css_parts = [
-        font_css((400, 500, 600), mono=True),
-        '.live-dot{transform-box:fill-box;transform-origin:center;animation:liveDot 2.4s ease-out infinite}'
-        '@keyframes liveDot{0%{transform:scale(.9);opacity:.85}75%,100%{transform:scale(2.4);opacity:0}}',
-        # Stage 01: Structured data row validation sweep (clean human-readable data framing)
-        '.r-hi{animation:rHi 8s ease-in-out infinite}@keyframes rHi{0%,2%{transform:translateY(0);opacity:1}8%{transform:translateY(17px);opacity:1}15%{transform:translateY(34px);opacity:1}24%,94%{transform:translateY(34px);opacity:.35}100%{transform:translateY(0);opacity:1}}',
-        '.row-ok1{animation:ro1 8s ease-in-out infinite}@keyframes ro1{0%,3%{opacity:.35}7%,26%{opacity:1}32%,100%{opacity:.35}}',
-        '.row-ok2{animation:ro2 8s ease-in-out infinite}@keyframes ro2{0%,10%{opacity:.35}14%,26%{opacity:1}32%,100%{opacity:.35}}',
-        '.row-ok3{animation:ro3 8s ease-in-out infinite}@keyframes ro3{0%,17%{opacity:.35}21%,26%{opacity:1}32%,100%{opacity:.35}}',
-        # Stage 02: Smooth ML fitting curve draw + optimal convergence dot
-        '.fit-curve{stroke-dasharray:190;animation:fc 8s ease-in-out infinite}@keyframes fc{0%,20%{stroke-dashoffset:190;opacity:.3}34%,52%{stroke-dashoffset:0;opacity:1}60%,100%{stroke-dashoffset:0;opacity:.45}}',
-        '.fit-pt{transform-box:fill-box;transform-origin:center;animation:fp 8s ease-in-out infinite}@keyframes fp{0%,28%{transform:scale(.6);opacity:.3}36%,48%{transform:scale(1.25);opacity:1}58%,100%{transform:scale(.9);opacity:.45}}',
-        # Stage 03: Product UI wireframe window progressive build
-        '.ui-b1{transform-box:fill-box;transform-origin:left center;animation:ub1 8s ease-in-out infinite}@keyframes ub1{0%,44%{transform:scaleX(.35);opacity:.4}52%,72%{transform:scaleX(1);opacity:1}80%,100%{transform:scaleX(.7);opacity:.5}}',
-        '.ui-b2{transform-box:fill-box;transform-origin:left center;animation:ub2 8s ease-in-out infinite}@keyframes ub2{0%,48%{transform:scaleX(.25);opacity:.35}56%,72%{transform:scaleX(1);opacity:1}80%,100%{transform:scaleX(.6);opacity:.45}}',
-        '.ui-card{animation:uc 8s ease-in-out infinite}@keyframes uc{0%,50%{opacity:.35}58%,72%{opacity:1}80%,100%{opacity:.45}}',
-        # Stage 04: Sequential automated workflow pipeline (Trigger -> Validate -> Live)
-        '.auto1{animation:au1 8s ease-in-out infinite}@keyframes au1{0%,66%{opacity:.35}71%,95%{opacity:1}99%,100%{opacity:.35}}',
-        '.auto2{animation:au2 8s ease-in-out infinite}@keyframes au2{0%,72%{opacity:.35}77%,95%{opacity:1}99%,100%{opacity:.35}}',
-        '.auto3{animation:au3 8s ease-in-out infinite}@keyframes au3{0%,78%{opacity:.35}83%,95%{opacity:1}99%,100%{opacity:.35}}',
-        # Stage indicator illumination
-        '.st0{animation:st0 8s ease-in-out infinite}@keyframes st0{0%,22%{opacity:1}32%,92%{opacity:.35}100%{opacity:1}}',
-        '.st1{animation:st1 8s ease-in-out infinite}@keyframes st1{0%,18%{opacity:.35}24%,46%{opacity:1}56%,100%{opacity:.35}}',
-        '.st2{animation:st2 8s ease-in-out infinite}@keyframes st2{0%,44%{opacity:.35}50%,70%{opacity:1}80%,100%{opacity:.35}}',
-        '.st3{animation:st3 8s ease-in-out infinite}@keyframes st3{0%,68%{opacity:.35}74%,94%{opacity:1}100%{opacity:.35}}',
-        # Traveling signal packets between stages
-        '.pkt1{animation:pkt1 8s linear infinite}@keyframes pkt1{0%,16%{opacity:0;transform:translateX(0)}19%{opacity:1}25%{opacity:1;transform:translateX(62px)}28%,100%{opacity:0;transform:translateX(62px)}}',
-        '.pkt2{animation:pkt2 8s linear infinite}@keyframes pkt2{0%,42%{opacity:0;transform:translateX(0)}45%{opacity:1}51%{opacity:1;transform:translateX(62px)}54%,100%{opacity:0;transform:translateX(62px)}}',
-        '.pkt3{animation:pkt3 8s linear infinite}@keyframes pkt3{0%,66%{opacity:0;transform:translateX(0)}69%{opacity:1}75%{opacity:1;transform:translateX(62px)}78%,100%{opacity:0;transform:translateX(62px)}}',
-        '.fb-pkt{animation:fbPkt 8s ease-in-out infinite}@keyframes fbPkt{0%,78%{opacity:0;transform:translateX(0)}81%{opacity:1}95%{opacity:1;transform:translateX(-930px)}99%,100%{opacity:0;transform:translateX(-930px)}}',
-        '.bus-dash{stroke-dasharray:6 10;animation:bd 1.8s linear infinite}@keyframes bd{to{stroke-dashoffset:-32}}',
+    css = (
+        font_css((400, 500, 600), mono=True)
+        + '.live-dot{transform-box:fill-box;transform-origin:center;animation:ld 2.4s ease-out infinite}'
+        '@keyframes ld{0%{transform:scale(.9);opacity:.85}75%,100%{transform:scale(2.4);opacity:0}}'
+        # Drifting minimalist Minecraft voxel clouds
+        + '.mc-c1{animation:mcC1 28s linear infinite}@keyframes mcC1{0%{transform:translateX(-40px)}100%{transform:translateX(1240px)}}'
+        + '.mc-c2{animation:mcC2 38s linear -16s infinite}@keyframes mcC2{0%{transform:translateX(-80px)}100%{transform:translateX(1260px)}}'
+        # Piston extractor & data ore pulse (0% - 22%)
+        + '.piston-arm{animation:pis 9s ease-in-out infinite}@keyframes pis{0%,5%{transform:translateX(0)}11%{transform:translateX(14px)}19%,100%{transform:translateX(0)}}'
+        + '.ore-glow{animation:og 9s ease-in-out infinite}@keyframes og{0%,22%{opacity:.45}10%{opacity:1}30%,100%{opacity:.45}}'
+        # Minecart glides smoothly carrying sapphire data block across rails (x=190 -> x=465)
+        + '.cart{animation:cart 9s cubic-bezier(.42,0,.58,1) infinite}'
+        '@keyframes cart{0%,12%{transform:translateX(0);opacity:0}16%{opacity:1}42%{transform:translateX(272px);opacity:1}46%,100%{transform:translateX(272px);opacity:0}}'
+        + '.cart-blk{animation:cblk 9s cubic-bezier(.42,0,.58,1) infinite}'
+        '@keyframes cblk{0%,14%{opacity:0;transform:translateY(0)}17%{opacity:1;transform:translateY(0)}40%{opacity:1;transform:translateY(0)}45%,100%{opacity:0;transform:translateY(-20px)}}'
+        # Redstone torch & powered rail boosters along track
+        + '.rt1{animation:rt1 9s ease-in-out infinite}@keyframes rt1{0%,18%{opacity:.25}24%,32%{opacity:1}38%,100%{opacity:.25}}'
+        + '.rt2{animation:rt2 9s ease-in-out infinite}@keyframes rt2{0%,29%{opacity:.25}35%,43%{opacity:1}49%,100%{opacity:.25}}'
+        # 3x3 Crafting grid illumination (AI Models) (40% - 62%)
+        + '.cg0{animation:cg0 9s ease-in-out infinite}@keyframes cg0{0%,38%{opacity:.16}44%,56%{opacity:1}65%,100%{opacity:.16}}'
+        + '.cg1{animation:cg1 9s ease-in-out infinite}@keyframes cg1{0%,42%{opacity:.16}48%,58%{opacity:1}65%,100%{opacity:.16}}'
+        + '.cg2{animation:cg2 9s ease-in-out infinite}@keyframes cg2{0%,46%{opacity:.16}52%,62%{opacity:1}68%,100%{opacity:.16}}'
+        # Crafted Sapphire Software Cube rising out of crafting table & riding redstone line to tower (50% - 72%)
+        + '.craft-out{animation:cout 9s cubic-bezier(.22,1,.36,1) infinite}'
+        '@keyframes cout{0%,47%{transform:translate(0,12px);opacity:0}54%{transform:translate(0,-6px);opacity:1}60%{transform:translate(0,-6px);opacity:1}74%{transform:translate(268px,-6px);opacity:1}78%,100%{transform:translate(268px,-6px);opacity:0}}'
+        # Redstone repeater pulse on wire to tower
+        + '.rs-wire{stroke-dasharray:10 8;animation:rsw 1.6s linear infinite}@keyframes rsw{to{stroke-dashoffset:-36}}'
+        + '.rep1{animation:rep1 9s ease-in-out infinite}@keyframes rep1{0%,57%{opacity:.28}62%,72%{opacity:1}78%,100%{opacity:.28}}'
+        + '.rep2{animation:rep2 9s ease-in-out infinite}@keyframes rep2{0%,63%{opacity:.28}68%,78%{opacity:1}84%,100%{opacity:.28}}'
+        # Block-by-block tower drop + Beacon beam ignition (68% - 96%)
+        + '.tw1{animation:tw1 9s cubic-bezier(.22,1,.36,1) infinite}@keyframes tw1{0%,66%{transform:translateY(-28px);opacity:0}72%,92%{transform:translateY(0);opacity:1}98%,100%{transform:translateY(0);opacity:.22}}'
+        + '.tw2{animation:tw2 9s cubic-bezier(.22,1,.36,1) infinite}@keyframes tw2{0%,70%{transform:translateY(-32px);opacity:0}76%,92%{transform:translateY(0);opacity:1}98%,100%{transform:translateY(0);opacity:.22}}'
+        + '.tw3{animation:tw3 9s cubic-bezier(.22,1,.36,1) infinite}@keyframes tw3{0%,74%{transform:translateY(-36px);opacity:0}80%,92%{transform:translateY(0);opacity:1}98%,100%{transform:translateY(0);opacity:.22}}'
+        + '.b-beam{transform-box:fill-box;transform-origin:bottom center;animation:bb 9s ease-in-out infinite}@keyframes bb{0%,78%{transform:scaleY(0);opacity:0}83%,93%{transform:scaleY(1);opacity:1}98%,100%{transform:scaleY(0);opacity:0}}'
+        + '.b-core{animation:bc 9s ease-in-out infinite}@keyframes bc{0%,76%{opacity:.35}82%,94%{opacity:1}99%,100%{opacity:.35}}'
+    )
+
+    b = [section_header(t, '01', 'Engineering Architecture', 'BLOCK BY BLOCK')]
+    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s" class="live-dot"/>' % (W - 144, t['emerald']))
+    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s"/>' % (W - 144, t['emerald']))
+
+    b.append('<g clip-path="url(#sc)">')
+
+    # 1. Serene drifting minimalist Minecraft pixel clouds in upper sky (subtle atmosphere)
+    for cls_c, cy_c in (('mc-c1', 74), ('mc-c2', 94)):
+        b.append('<g class="%s" fill="%s" fill-opacity="0.09">' % (cls_c, t['ink2']))
+        b.append('<rect x="0" y="%d" width="54" height="10" rx="1"/>' % cy_c)
+        b.append('<rect x="12" y="%d" width="28" height="8" rx="1"/>' % (cy_c - 7))
+        b.append('<rect x="82" y="%d" width="38" height="8" rx="1"/>' % (cy_c + 4))
+        b.append('</g>')
+
+    # 2. Architectural Minecraft Voxel Ground Platform (seamless chunk plane at y = 244)
+    gy = 244
+    b.append('<polygon points="24,%d %d,%d %d,%d 8,%d" fill="%s" stroke="%s" stroke-width="0.9"/>'
+             % (gy - 16, W - 8, gy - 16, W - 24, gy + 24, gy + 24, floor_fill, t['line']))
+    for gx_line in range(60, W - 30, 48):
+        b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="0.8"/>'
+                 % (gx_line, gx_line - 14, gy - 16, gy + 24, floor_line))
+    b.append('<line x1="16" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="0.8"/>' % (W - 16, gy + 4, gy + 4, floor_line))
+
+    # 3. ZONE 1 (Left x=70..190): DATA ORE CLUSTER & EXTRACTOR PISTON
+    b.append(_voxel(96, 198, 22, *obsidian))
+    b.append(_voxel(136, 202, 22, *stone))
+    b.append(_voxel(116, 172, 22, *sapphire, cls='ore-glow'))
+    b.append(_voxel(76, 210, 18, *stone))
+    b.append('<g class="piston-arm">')
+    b.append('<rect x="148" y="204" width="22" height="5" fill="%s"/>' % t['muted'])
+    b.append('<rect x="168" y="198" width="5" height="17" rx="1" fill="%s"/>' % t['ink2'])
+    b.append('</g>')
+
+    # 4. ZONE 1 -> 2: MINECRAFT RAIL TRACK + POWERED REDSTONE TORCHES + MOVING VOXEL MINECART
+    rx0, rx1, ry = 186, 488, 240
+    for tx in range(rx0, rx1, 18):
+        b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="2" stroke-opacity="0.45"/>' % (tx, tx - 5, ry - 4, ry + 6, rail_col))
+    b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="1.6"/>' % (rx0 - 4, rx1 - 4, ry - 2, ry - 2, rail_col))
+    b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="1.6"/>' % (rx0, rx1, ry + 3, ry + 3, rail_col))
+    for torch_x, rcls in ((266, 'rt1'), (386, 'rt2')):
+        b.append('<rect x="%d" y="%d" width="3" height="11" fill="%s"/>' % (torch_x, ry - 15, t['muted']))
+        b.append('<rect class="%s" x="%d" y="%d" width="7" height="7" rx="1.5" fill="%s"/>' % (rcls, torch_x - 2, ry - 20, redstone))
+
+    b.append('<g class="cart">')
+    b.append('<g class="cart-blk">%s</g>' % _voxel(202, 206, 11, *sapphire))
+    b.append('<polygon points="184,212 220,212 216,230 188,230" fill="%s" stroke="%s" stroke-width="1.2"/>' % (obsidian[0], t['ink2']))
+    b.append('<line x1="186" x2="218" y1="218" y2="218" stroke="%s" stroke-width="0.9"/>' % t['line'])
+    b.append('<circle cx="192" cy="234" r="4.5" fill="%s" stroke="%s" stroke-width="1.2"/>' % (t['surface'], t['ink2']))
+    b.append('<circle cx="212" cy="234" r="4.5" fill="%s" stroke="%s" stroke-width="1.2"/>' % (t['surface'], t['ink2']))
+    b.append('</g>')
+
+    # 5. ZONE 2 (Center): ISOMETRIC 3x3 MINECRAFT CRAFTING MATRIX (AI MODELS)
+    cx_grid, cy_grid = 580, 224
+    s_tile = 17
+    for gx_i in range(-1, 2):
+        for gy_i in range(-1, 2):
+            sx = cx_grid + (gx_i - gy_i) * s_tile
+            sy = cy_grid + (gx_i + gy_i) * (s_tile * 0.5)
+            ring = abs(gx_i) + abs(gy_i)
+            c_cls = 'cg%d' % (2 - min(ring, 2))
+            b.append('<polygon points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s" stroke="%s" stroke-width="0.9"/>'
+                     % (sx, sy - 8.5, sx + 17, sy, sx, sy + 8.5, sx - 17, sy, stone[0], t['line']))
+            b.append('<polygon class="%s" points="%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="%s"/>'
+                     % (c_cls, sx, sy - 6.5, sx + 13, sy, sx, sy + 6.5, sx - 13, sy, sapphire[0]))
+
+    b.append('<g class="craft-out">%s</g>' % _voxel(580, 172, 16, *sapphire))
+
+    # 6. ZONE 2 -> 3: REDSTONE WIRE & REPEATERS
+    wx0, wx1, wy = 648, 868, 240
+    b.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="2" stroke-opacity="0.35"/>' % (wx0, wx1, wy, wy, redstone))
+    b.append('<line class="rs-wire" x1="%d" x2="%d" y1="%d" y2="%d" stroke="%s" stroke-width="2.2"/>' % (wx0, wx1, wy, wy, redstone))
+    for rx_rep, rep_cls in ((712, 'rep1'), (798, 'rep2')):
+        b.append('<rect x="%d" y="%d" width="32" height="10" rx="2" fill="%s" stroke="%s" stroke-width="1"/>' % (rx_rep, wy - 5, obsidian[0], t['line']))
+        b.append('<rect class="%s" x="%d" y="%d" width="5" height="9" rx="1" fill="%s"/>' % (rep_cls, rx_rep + 5, wy - 12, redstone))
+        b.append('<rect class="%s" x="%d" y="%d" width="5" height="9" rx="1" fill="%s"/>' % (rep_cls, rx_rep + 22, wy - 12, redstone))
+
+    # 7. ZONE 4 (Right): VOXEL SYSTEM ARCHITECTURE TOWER + MINECRAFT BEACON
+    tx = 995
+    b.append('<rect class="b-beam" x="%d" y="56" width="22" height="116" fill="url(#beaconBeam)"/>' % (tx - 11))
+    b.append('<rect class="b-beam" x="%d" y="56" width="6" height="116" fill="url(#beaconBeam)"/>' % (tx - 3))
+
+    for bx_off in (-32, 0, 32):
+        b.append(_voxel(tx + bx_off, 224, 18, *obsidian))
+    b.append(_voxel(tx - 16, 214, 18, *stone))
+    b.append(_voxel(tx + 16, 214, 18, *stone))
+
+    b.append(_voxel(tx, 198, 20, *stone, cls='tw1'))
+    b.append(_voxel(tx, 176, 18, *sapphire, cls='tw2'))
+    b.append('<g class="tw3">%s</g>' % _voxel(tx, 156, 15, *emerald, cls='b-core'))
+
+    b.append(_voxel(1062, 220, 16, *stone))
+    b.append(_voxel(1062, 204, 16, *sapphire, cls='tw2'))
+
+    b.append('</g>')
+
+    # 8. Strictly minimal executive milestone labels along the voxel chunk axis
+    labels = [
+        (116, 'DATA'),
+        (338, 'PIPELINE'),
+        (580, 'AI MODELS'),
+        (755, 'SOFTWARE'),
+        (995, 'AUTOMATION & CLOUD'),
     ]
-
-    b = [section_header(t, '01', 'Engineering Workflow & Delivery', 'END-TO-END OWNERSHIP')]
-    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s" class="live-dot"/>' % (W - 186, t['emerald']))
-    b.append('<circle cx="%d" cy="29" r="3.5" fill="%s"/>' % (W - 186, t['emerald']))
-
-    # Inter-stage bus traces + packets
-    for i in range(3):
-        bx0 = i * (nw + gap) + nw
-        bx1 = bx0 + gap
-        b.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s" stroke-width="1.3"/>' % (bx0, bx1, bus_y, bus_y, t['line']))
-        b.append('<line class="bus-dash" x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.55"/>' % (bx0, bx1, bus_y, bus_y, t['accent']))
-        b.append('<circle cx="%.1f" cy="%d" r="2.5" fill="%s"/>' % (bx0, bus_y, t['accent']))
-        b.append('<circle cx="%.1f" cy="%d" r="2.5" fill="%s"/>' % (bx1, bus_y, t['accent']))
-        cls_p = 'pkt%d' % (i + 1)
-        b.append(
-            '<g class="%s"><rect x="%.1f" y="%d" width="22" height="3" rx="1.5" fill="url(#pg)"/>'
-            '<circle cx="%.1f" cy="%.1f" r="3" fill="%s"/></g>'
-            % (cls_p, bx0 - 16, bus_y - 1.5, bx0 + 6, bus_y, t['ink'])
-        )
-
-    # Bottom feedback loop
-    x_node1_mid = nw * 0.5
-    x_node4_mid = 3 * (nw + gap) + nw * 0.5
-    fb_y = ny + nh + 24
-    b.append(
-        '<path d="M%.1f %d L%.1f %d L%.1f %d L%.1f %d" fill="none" stroke="%s" stroke-width="1.1"/>'
-        % (x_node4_mid, ny + nh, x_node4_mid, fb_y, x_node1_mid, fb_y, x_node1_mid, ny + nh, t['line'])
-    )
-    b.append(
-        '<path class="bus-dash" d="M%.1f %d L%.1f %d" fill="none" stroke="%s" stroke-opacity="0.45"/>'
-        % (x_node4_mid, fb_y, x_node1_mid, fb_y, t['emerald'])
-    )
-    b.append('<polygon points="%.1f,%d %.1f,%d %.1f,%d" fill="%s"/>' % (x_node1_mid, ny + nh + 2, x_node1_mid - 4, ny + nh + 9, x_node1_mid + 4, ny + nh + 9, t['emerald']))
-    fb_lbl = 'ITERATE · MEASURE · IMPROVE'
-    fb_w = width(fb_lbl, 9.5, 500, tracking=0.8) + 28
-    b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="18" rx="9" fill="%s" stroke="%s" stroke-width="0.9"/>' % (W / 2 - fb_w / 2, fb_y - 9, fb_w, t['bg'], t['line']))
-    b.append(mono_text(W / 2, fb_y + 3.5, fb_lbl, 9.5, t['muted'], 'middle', extra=' style="letter-spacing:0.8px"'))
-    b.append(
-        '<g class="fb-pkt"><rect x="%.1f" y="%.1f" width="28" height="2.5" rx="1.25" fill="url(#pgRev)"/>'
-        '<circle cx="%.1f" cy="%.1f" r="2.8" fill="%s"/></g>'
-        % (x_node4_mid - 14, fb_y - 1.25, x_node4_mid - 14, fb_y, t['emerald'])
-    )
-
-    # Render each stage with authentic, humanized engineering micro-UI
-    for i, (num, title, sub, tag) in enumerate(PIPELINE_NODES):
-        nx = i * (nw + gap)
-        b.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="10" fill="%s" stroke="%s"/>' % (nx + 0.5, ny + 0.5, nw - 1, nh - 1, t['surface'], t['line']))
-        b.append(corner_ticks(nx + 8, ny + 8, nw - 16, nh - 16, t['line'], size=6, sw=1.0, opacity=0.6))
-        b.append('<rect class="st%d" x="%.1f" y="%d" width="26" height="2.5" rx="1.25" fill="%s"/>' % (i, nx + 20, ny + 18, t['accent']))
-        b.append(mono_text(nx + 54, ny + 22.5, 'STAGE %s' % num, 10.5, t['muted'], extra=' style="letter-spacing:0.8px"'))
-
-        gx0, gy0, gw, gh = nx + 20, ny + 36, nw - 40, 66
-        b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s"/>' % (gx0, gx0 + gw, gy0 + gh + 8, gy0 + gh + 8, t['hairline']))
-
-        if i == 0:
-            # Stage 01: Structured Data Schema Rows + Validation Sweep
-            b.append('<rect class="r-hi" x="%.1f" y="%.1f" width="%.1f" height="15" rx="3" fill="%s" fill-opacity="0.14"/>' % (gx0, gy0 + 6, gw, t['accent']))
-            rows_meta = [('01', 'signals.raw', 'PARSED'), ('02', 'features.tbl', 'CLEAN'), ('03', 'records.db', 'READY')]
-            for r_i, (rk, rv, rs) in enumerate(rows_meta):
-                ry = gy0 + 17 + r_i * 17
-                b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-opacity="0.5"/>' % (gx0, gx0 + gw, ry + 4, ry + 4, t['hairline']))
-                b.append(mono_text(gx0 + 6, ry, rk, 9.5, t['muted']))
-                b.append(mono_text(gx0 + 28, ry, rv, 10, t['ink2']))
-                b.append(mono_text(gx0 + gw - 6, ry, rs, 9.5, t['emerald'], 'end', cls='row-ok%d' % (r_i + 1)))
-
-        elif i == 1:
-            # Stage 02: Smooth ML Curve Fitting & Validation Convergence
-            # Axes
-            b.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f" fill="none" stroke="%s" stroke-width="1"/>' % (gx0 + 10, gy0 + 8, gx0 + 10, gy0 + gh - 8, gx0 + gw - 6, gy0 + gh - 8, t['line']))
-            # Scatter data observations
-            pts = [(26, 48), (48, 36), (72, 42), (96, 28), (122, 22), (148, 15), (176, 12)]
-            for dx_p, dy_p in pts:
-                b.append('<circle cx="%.1f" cy="%.1f" r="2.2" fill="%s" fill-opacity="0.65"/>' % (gx0 + dx_p, gy0 + dy_p, t['ink2']))
-            # Smooth fitted ML trend curve
-            b.append('<path class="fit-curve" d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f" fill="none" stroke="%s" stroke-width="2" stroke-linecap="round"/>'
-                     % (gx0 + 16, gy0 + 52, gx0 + 70, gy0 + 42, gx0 + 110, gy0 + 22, gx0 + 188, gy0 + 11, t['accent']))
-            b.append('<circle class="fit-pt" cx="%.1f" cy="%.1f" r="4" fill="%s" stroke="%s" stroke-width="1.5"/>' % (gx0 + 188, gy0 + 11, t['emerald'], t['surface']))
-            b.append(mono_text(gx0 + 20, gy0 + 16, 'LOSS ↘ · FIT', 9.5, t['accent'], extra=' style="letter-spacing:0.6px"'))
-
-        elif i == 2:
-            # Stage 03: Clean Software Application Frame & Progressive Layout Build
-            b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" fill="%s" stroke="%s"/>' % (gx0 + 6, gy0 + 4, gw - 12, gh - 8, t['bg'], t['line']))
-            b.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s"/>' % (gx0 + 6, gx0 + gw - 6, gy0 + 18, gy0 + 18, t['hairline']))
-            for d_i in range(3):
-                b.append('<circle cx="%.1f" cy="%.1f" r="2" fill="%s"/>' % (gx0 + 16 + d_i * 7, gy0 + 11, t['muted']))
-            b.append(mono_text(gx0 + gw - 14, gy0 + 13.5, 'APP.TSX', 8.5, t['muted'], 'end'))
-            # UI layout blocks inside app window
-            b.append('<rect class="ui-b1" x="%.1f" y="%.1f" width="74" height="6" rx="2" fill="%s"/>' % (gx0 + 16, gy0 + 27, t['accent']))
-            b.append('<rect class="ui-b2" x="%.1f" y="%.1f" width="118" height="5" rx="2" fill="%s" fill-opacity="0.55"/>' % (gx0 + 16, gy0 + 38, t['ink2']))
-            b.append('<rect class="ui-card" x="%.1f" y="%.1f" width="52" height="10" rx="2.5" fill="%s" fill-opacity="0.22" stroke="%s" stroke-width="0.7"/>' % (gx0 + 16, gy0 + 48, t['accent'], t['accent']))
-            b.append('<rect class="ui-card" x="%.1f" y="%.1f" width="52" height="10" rx="2.5" fill="%s" fill-opacity="0.16" stroke="%s" stroke-width="0.7"/>' % (gx0 + 74, gy0 + 48, t['emerald'], t['emerald']))
-            b.append('<rect class="ui-card" x="%.1f" y="%.1f" width="52" height="10" rx="2.5" fill="%s" fill-opacity="0.14" stroke="%s" stroke-width="0.7"/>' % (gx0 + 132, gy0 + 48, t['ink2'], t['line']))
-
-        else:
-            # Stage 04: Sequential Automated Workflow (Trigger -> Validate -> Deployed)
-            steps = [('01', 'CRON / TRIGGER', 'auto1', t['accent']),
-                     ('02', 'QA & VALIDATE', 'auto2', t['accent']),
-                     ('03', 'PROD · 200 OK', 'auto3', t['emerald'])]
-            for s_i, (sk, sl, scls, scol) in enumerate(steps):
-                sy_step = gy0 + 8 + s_i * 18
-                b.append('<g class="%s">' % scls)
-                b.append('<rect x="%.1f" y="%.1f" width="%.1f" height="14" rx="3.5" fill="%s" fill-opacity="0.1" stroke="%s" stroke-opacity="0.35" stroke-width="0.8"/>' % (gx0 + 4, sy_step, gw - 8, scol, scol))
-                b.append('<circle cx="%.1f" cy="%.1f" r="2.5" fill="%s"/>' % (gx0 + 14, sy_step + 7, scol))
-                b.append(mono_text(gx0 + 24, sy_step + 10, sl, 9.5, t['ink2'], extra=' style="letter-spacing:0.5px"'))
-                b.append('<path d="M%.1f %.1f l2.2 2.2 l4.3 -4.6" fill="none" stroke="%s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' % (gx0 + gw - 18, sy_step + 7.2, scol))
-                b.append('</g>')
-
-        b.append(text(nx + 20, ny + 132, title, 16.5, t['ink'], 600, extra=' letter-spacing="-0.2"'))
-        b.append(text(nx + 20, ny + 153, sub, 12.5, t['muted'], 400))
-        b.append(mono_text(nx + 20, ny + 180, tag, 10, t['accent'], extra=' style="letter-spacing:0.6px;opacity:0.9"'))
-
-    sy = 330
-    b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, sy, sy, t['hairline']))
-    pcol = W / 3.0
-    for i, (k_lbl, v_lbl) in enumerate(PRINCIPLES):
-        px_col = i * pcol + (0 if i == 0 else 28)
-        if i:
-            b.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s"/>' % (i * pcol, i * pcol, sy + 14, sy + 52, t['hairline']))
-        b.append(mono_text(px_col, sy + 28, k_lbl, 10.5, t['accent'], extra=' style="letter-spacing:0.9px"'))
-        b.append(text(px_col, sy + 50, v_lbl, 14, t['ink2'], 500))
+    b.append('<line x1="0" x2="%d" y1="280" y2="280" stroke="%s"/>' % (W, t['hairline']))
+    for lx, ltxt in labels:
+        b.append('<circle cx="%d" cy="280" r="2.5" fill="%s"/>' % (lx, t['accent']))
+        b.append(mono_text(lx, 304, ltxt, 11, t['ink2'], 'middle', extra=' style="letter-spacing:1.1px"'))
     b.append('<line x1="0" x2="%d" y1="%d" y2="%d" stroke="%s"/>' % (W, H - 1, H - 1, t['line']))
 
-    label = '01 Engineering Workflow and Delivery: Data Framing, Applied ML Modeling, Local-First Software, Automation and Cloud Delivery.'
-    return svg(H, label, ''.join(b), ''.join(css_parts), defs, gap=0)
+    label = '01 Engineering Architecture: Minecraft voxel animation illustrating Data, Pipeline, AI Models, Software, Automation and Cloud.'
+    return svg(H, label, ''.join(b), css, defs, gap=0)
 
 
 def stack(t):
