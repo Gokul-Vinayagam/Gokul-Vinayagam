@@ -28,8 +28,8 @@ def _build_dir_css():
     return ''.join(rules)
 
 
-def render_portrait(root, t, mode, px, py, fs=5.85):
-    """Render theme-matched portrait SVG micro-clusters + 360-degree flight + scan beam."""
+def render_portrait(root, t, mode, px, py, fs=6.05, line_h=5.36):
+    """Render theme-matched portrait SVG micro-clusters with geometricPrecision & 360-degree flight."""
     portrait_path = os.path.join(root, 'scripts', 'data', 'portrait_dual.json')
     with open(portrait_path, 'r', encoding='utf-8') as fh:
         p = json.load(fh)
@@ -38,9 +38,9 @@ def render_portrait(root, t, mode, px, py, fs=5.85):
     rows = p['rows']
     grid = p[mode]
 
-    cw = fs * 0.6
+    cw = fs * 0.6002
     pw = cols * cw
-    ph = rows * fs
+    ph = rows * line_h
     levels = t['portrait_opacity']
     cx_mid = cols * 0.52
     cy_mid = rows * 0.48
@@ -49,13 +49,12 @@ def render_portrait(root, t, mode, px, py, fs=5.85):
     max_chunk = 8  # compact ~8-char micro-clusters so fragments stream individually from all directions
 
     for r, line in enumerate(grid):
-        y = py + (r + 0.82) * fs
+        y = py + (r + 0.80) * line_h
         c = 0
         while c < cols:
             if line[c][0] == ' ':
                 c += 1
                 continue
-            # Gather a micro-cluster up to max_chunk chars, allowing tiny 1-space gap inside or stopping at space
             chunk_start = c
             spans = []
             while c < cols and (c - chunk_start) < max_chunk:
@@ -69,7 +68,6 @@ def render_portrait(root, t, mode, px, py, fs=5.85):
                     c += 1
                 spans.append((s0, lv, ''.join(chars)))
 
-            # Compute outward radial direction + slight deterministic swirl for this micro-cluster
             mc = chunk_start + 0.5 * (c - chunk_start)
             dx = mc - cx_mid
             dy = (r - cy_mid) * 1.5
@@ -78,7 +76,6 @@ def render_portrait(root, t, mode, px, py, fs=5.85):
             ang = (base_ang + swirl) % (2.0 * math.pi)
             dir_idx = int(round((ang / (2.0 * math.pi)) * _N_DIRS)) % _N_DIRS
 
-            # Outer silhouette arrives earlier, central eyes/nose/lips lock cleanly into place last
             dist_norm = min(1.0, math.hypot(dx / (cols * 0.5), (r - cy_mid) / (rows * 0.5)))
             jitter_ms = ((r * 53 + chunk_start * 29) % 180)
             delay_ms = int(90 + (1.0 - dist_norm) * 760 + r * 4 + jitter_ms)
@@ -87,22 +84,22 @@ def render_portrait(root, t, mode, px, py, fs=5.85):
             if len(spans) == 1:
                 _, lv, txt = spans[0]
                 elems.append(
-                    '<text x="%.1f" y="%.1f" class="l%d d%d" style="animation-delay:%dms">%s</text>'
+                    '<text x="%.2f" y="%.2f" class="l%d d%d" style="animation-delay:%dms">%s</text>'
                     % (x_anchor, y, lv, dir_idx, delay_ms, esc(txt))
                 )
             else:
                 ts = ''.join(
-                    '<tspan x="%.1f" class="l%d">%s</tspan>' % (px + s0 * cw, lv, esc(txt))
+                    '<tspan x="%.2f" class="l%d">%s</tspan>' % (px + s0 * cw, lv, esc(txt))
                     for s0, lv, txt in spans
                 )
                 elems.append(
-                    '<text y="%.1f" class="d%d" style="animation-delay:%dms">%s</text>'
+                    '<text y="%.2f" class="d%d" style="animation-delay:%dms">%s</text>'
                     % (y, dir_idx, delay_ms, ts)
                 )
 
     css = (
         '.p text{font-family:\'PlexMono\',\'IBM Plex Mono\',Menlo,Consolas,monospace;'
-        'font-size:%spx;font-weight:500;fill:%s;white-space:pre}' % (fs, t['ink'])
+        'font-size:%spx;font-weight:500;fill:%s;white-space:pre;text-rendering:geometricPrecision}' % (fs, t['ink'])
         + ''.join('.l%d{fill-opacity:%s}' % (i, v) for i, v in enumerate(levels))
         + _build_dir_css()
     )

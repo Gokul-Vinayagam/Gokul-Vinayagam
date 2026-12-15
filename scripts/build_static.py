@@ -45,11 +45,12 @@ BUTTONS = [
 
 def hero(t, mode):
     H = 604
-    fs = 5.85
-    cw = fs * 0.6
-    px = W - (132 * cw) - 22
-    py = 26
-    portrait_rows, portrait_css, pw, ph = render_portrait(ROOT, t, mode, px, py, fs=fs)
+    fs = 6.05
+    line_h = 5.36
+    cw = fs * 0.6002
+    px = W - (132 * cw) - 24
+    py = 42
+    portrait_rows, portrait_css, pw, ph = render_portrait(ROOT, t, mode, px, py, fs=fs, line_h=line_h)
 
     clip_x = 585
     defs = '<clipPath id="pc"><rect x="%d" y="16" width="%d" height="%d"/></clipPath>' % (clip_x, W - clip_x, H - 18)
