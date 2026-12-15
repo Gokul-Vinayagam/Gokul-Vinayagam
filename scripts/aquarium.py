@@ -1,10 +1,14 @@
-"""Dual-theme 10x next-gen architectural aquarium integrated natively into the profile grid.
+"""Dual-theme organic bioluminescent neural aquarium integrated under Section 04.
 
-Features Section 04 luxury header matching 01/02/03, seamless panoramic obsidian/crystal
-glass biosphere enclosure, levitating open-frame sci-fi stations (Ingest Holo-Pod ->
-3D Dual-Gyroscope Quantum RAG/LLM Reactor -> Floating VEC/LLM/API Hologram Blades),
-and two sculpted fast-moving cyber-silk koi (8.4s synchronized cycle) physically carrying
-folded glowing documents in their mouths across dynamic underwater currents.
+Replaces mechanical/industrial stations with three natural crystalline coral architectures:
+- Stage 01 (VECTOR CORPUS): Sapphire crystal quartz geode emitting raw source files.
+  Koi 1 physically swims right up nose-first, bites the file off the crystal tip directly
+  into its jaws (zero remote floating pickup), pivots, and sprints across the tank.
+- Stage 02 (NEURAL SYNTHESIS): Sculpted underwater coral-fan sanctuary cradling a
+  suspended faceted Prism & Aurora lotus rings + living neural canopy overhead.
+- Stage 03 (CLASSIFIED OUTPUT): Terraced pearl-coral sanctuary with three translucent
+  floating crystalline plaques (VEC / LLM / API). Koi 2 swoops in mouth-first to grab
+  the newly synthesized file straight from the right bloom and delivers it fast.
 """
 import math
 from common import W, corner_ticks, font_css, mono_text, section_header, svg
@@ -42,8 +46,54 @@ def _kelp_ribbon(x_base, y_base, h, lean, w_base, col, vein_col, cls, delay_s, d
     )
 
 
+def _coral_branch(cx, cy, flip_x, col_stem, col_tip, cls, delay_s):
+    """Graceful sinuous deep-sea bioluminescent coral fan cradling the center prism."""
+    sx = -1 if flip_x else 1
+    arms = [
+        'M0 0 C%d -24 %d -54 %d -84' % (18 * sx, 22 * sx, 4 * sx),
+        'M%d -30 C%d -46 %d -60 %d -76' % (16 * sx, 30 * sx, 34 * sx, 22 * sx),
+        'M%d -48 C%d -66 %d -82 %d -96' % (14 * sx, 10 * sx, 0, -10 * sx),
+        'M0 0 C%d -18 %d -34 %d -50' % (-10 * sx, -18 * sx, -12 * sx),
+    ]
+    tips = (
+        (4 * sx, -84), (22 * sx, -76), (-10 * sx, -96), (-12 * sx, -50)
+    )
+    paths = ''.join(
+        '<path d="%s" fill="none" stroke="%s" stroke-width="2.1" stroke-linecap="round"/>' % (a, col_stem)
+        for a in arms
+    )
+    bulbs = ''.join(
+        '<circle cx="%.1f" cy="%.1f" r="3.4" fill="%s" fill-opacity="0.30"/>'
+        '<circle cx="%.1f" cy="%.1f" r="1.8" fill="%s"/>'
+        % (tx, ty, col_tip, tx, ty, col_tip)
+        for tx, ty in tips
+    )
+    return (
+        '<g transform="translate(%.1f %.1f)">'
+        '<g class="%s" style="animation-delay:%.2fs">%s%s</g>'
+        '</g>'
+        % (cx, cy, cls, delay_s, paths, bulbs)
+    )
+
+
+def _crystal_cluster(cx, cy, spires, col_lit, col_shade, stroke_col):
+    """Faceted crystalline quartz mineral spires rising naturally from seabed stones."""
+    out = []
+    for dx, h, w in spires:
+        x0 = cx + dx
+        pts = '%.1f,%.1f %.1f,%.1f %.1f,%.1f %.1f,%.1f' % (
+            x0 - w * 0.5, cy, x0, cy - h, x0 + w * 0.5, cy, x0, cy + 4
+        )
+        facet = '%.1f,%.1f %.1f,%.1f %.1f,%.1f' % (
+            x0, cy - h, x0 + w * 0.5, cy, x0, cy + 4
+        )
+        out.append('<polygon points="%s" fill="%s" fill-opacity="0.88" stroke="%s" stroke-width="0.85" stroke-linejoin="round"/>' % (pts, col_lit, stroke_col))
+        out.append('<polygon points="%s" fill="%s" fill-opacity="0.72"/>' % (facet, col_shade))
+    return ''.join(out)
+
+
 def _file_card(stroke_col, paper_fill, halo_col, accent2=None, classified=False, scale=1.0):
-    """Sleek holographic folded file document carried visibly in fish jaws and reactors."""
+    """Crisp folded document card held directly in koi jaws and crystalline chalices."""
     c2 = accent2 or stroke_col
     badge = ''
     if classified:
@@ -54,7 +104,7 @@ def _file_card(stroke_col, paper_fill, halo_col, accent2=None, classified=False,
         )
     return (
         '<g transform="scale(%.2f)">'
-        '<circle cx="0" cy="0" r="14" fill="%s" fill-opacity="0.24"/>'
+        '<circle cx="0" cy="0" r="13.5" fill="%s" fill-opacity="0.26"/>'
         '<path d="M-6.5 -9 L2.2 -9 L7 -4.2 L7 9 L-6.5 9 Z" '
         'fill="%s" fill-opacity="0.96" stroke="%s" stroke-width="1.35" stroke-linejoin="round"/>'
         '<path d="M2.2 -9 L2.2 -4.2 L7 -4.2" fill="none" stroke="%s" stroke-width="1.1" stroke-linejoin="round"/>'
@@ -68,7 +118,7 @@ def _file_card(stroke_col, paper_fill, halo_col, accent2=None, classified=False,
 
 
 def _shard(fill_col, halo_col, size=4.6, shape='diamond'):
-    """Geometric output pulse shard (Vector / LLM / API classification shapes)."""
+    """Faceted vector gem shard (VEC / LLM / API)."""
     if shape == 'tri':
         pts = '0,-%.1f %.1f,%.1f -%.1f,%.1f' % (size * 1.15, size * 1.1, size * 0.9, size * 1.1, size * 0.9)
         inner = '0,-%.1f %.1f,%.1f -%.1f,%.1f' % (size * 0.52, size * 0.5, size * 0.42, size * 0.5, size * 0.42)
@@ -127,16 +177,14 @@ def _cyber_koi(
         pec_d = 'M12 5.2 C4 18.5 -11 20.5 -21 15.2 C-12 10.2 -2 7 12 5.2 Z'
         pec_rays = 'M8 6.8 L-13 13.5 M5 7.6 L-7 14'
         vent_d = 'M-6 10.2 C-12 17.5 -20 17 -24 8.8 Z'
-        # Flowing twin ribbon veil tail
         tail_upper = 'M-33 -1.6 C-46 -15 -62 -20 -72 -12 C-62 -5 -55 -2 -49 0 Z'
         tail_lower = 'M-33 2.0 C-46 15 -62 20 -72 12 C-62 5 -55 2 -49 0 Z'
         tail_mid = 'M-34 -1.4 C-46 -6 -57 -4 -61 0 C-57 4 -46 6 -34 1.4 Z'
         tail_rays = 'M-35 -1 L-66 -11.5 M-35 0 L-58 0 M-35 1 L-66 11.5'
-        mouth_x, mouth_y = 48.0, 0.5
+        mouth_x, mouth_y = 48.0, 0.4
         interior = (
             '<path d="M25 -8.5 C13 -11 4 -6 6 1.5 C8 6.5 18 6.8 25 1.8 C29 -2.2 28 -7.8 25 -8.5 Z" fill="%s" fill-opacity="0.28"/>'
             '<path d="M-4 -9.5 C-14 -8.5 -19 -3 -15 2.5 C-11 5.5 -2 3.8 0 -1.5 C1 -5.8 -1 -9 -4 -9.5 Z" fill="%s" fill-opacity="0.22"/>'
-            # Sculpted cybernetic optical ribs + glowing dorsal vein
             '<path d="M24 -0.4 L-28 -0.4" fill="none" stroke="%s" stroke-opacity="0.72" stroke-width="1.15" stroke-dasharray="4 2"/>'
             '<path d="M16 -7.2 C11 -2.5 11 2.5 16 7 M8 -8.2 C3 -2.5 3 2.5 8 7.8 M0 -7.8 C-4.5 -2.5 -4.5 2.5 0 7.2 M-8 -6.8 C-12 -2 -12 2 -8 6" '
             'fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="0.9" stroke-linecap="round"/>'
@@ -177,7 +225,7 @@ def _cyber_koi(
         tail_lower = 'M-29 1.6 C-40 13 -54 17 -62 10 C-53 4 -47 1.5 -42 0 Z'
         tail_mid = 'M-30 -1.2 C-40 -5 -49 -3 -53 0 C-49 3 -40 5 -30 1.2 Z'
         tail_rays = 'M-31 -0.8 L-57 -9.5 M-31 0 L-50 0 M-31 0.8 L-57 9.5'
-        mouth_x, mouth_y = 41.0, 0.5
+        mouth_x, mouth_y = 41.0, 0.4
         interior = (
             '<path d="M27 -2 L-20 -2 C-21.5 -0.8 -21.5 0.8 -20 2 L27 2 C30 0.8 30 -0.8 27 -2 Z" fill="%s" fill-opacity="0.34"/>'
             '<path d="M18 -0.2 L-20 -0.2" fill="none" stroke="%s" stroke-opacity="0.72" stroke-width="1.05" stroke-dasharray="3 2"/>'
@@ -254,9 +302,9 @@ def _cyber_koi(
 
 
 def aquarium(t, mode):
-    """Build Section 04: Merged-theme next-gen holographic biosphere & cyber-koi ML pipeline."""
+    """Build Section 04 organic coral-prism aquarium with physical mouth pickup & zero machines."""
     H = 382
-    tx, ty, tw, th = 1, 66, W - 2, H - 78  # 1198 x 304 enclosure directly below Section 04 header
+    tx, ty, tw, th = 1, 66, W - 2, H - 78  # 1198 x 304 seamless enclosure
 
     if mode == 'dark':
         water_top = '#0B1626'
@@ -273,10 +321,15 @@ def aquarium(t, mode):
         paper_out = '#0F1E18'
         ridge_far = '#0E1929'
         ridge_mid = '#111C2D'
-        floor_fill = '#131B26'
-        pod_bg = '#161B22'
-        pod_glass = '#0C1624'
-        pod_stroke = '#38465A'
+        floor_fill = '#121A26'
+        stone_col = '#1C2636'
+        stone_hi = '#2E3D52'
+        stone_stroke = '#334257'
+        crystal_a1, crystal_a2 = '#79C0FF', '#1F6FEB'
+        crystal_g1, crystal_g2 = '#56D364', '#1A7F37'
+        gem_glass = '#0C1624'
+        coral_stem = '#23664A'
+        coral_tip = '#56D364'
         kelp_a, kelp_b, kelp_c = '#196127', '#2EA043', '#1F6FEB'
         f1_body = ('#F0F6FC', '#79C0FF', '#1F6FEB')
         f1_fin = ('#BAE6FD', '#388BFD')
@@ -301,9 +354,14 @@ def aquarium(t, mode):
         ridge_far = '#D1E0F0'
         ridge_mid = '#C8D8EA'
         floor_fill = '#BDCEE2'
-        pod_bg = '#F6F8FA'
-        pod_glass = '#E2EDF9'
-        pod_stroke = '#8FA4BC'
+        stone_col = '#9DB0C7'
+        stone_hi = '#DFE9F5'
+        stone_stroke = '#8FA4BC'
+        crystal_a1, crystal_a2 = '#54AEFF', '#0969DA'
+        crystal_g1, crystal_g2 = '#4AC26B', '#1A7F37'
+        gem_glass = '#EAF3FD'
+        coral_stem = '#1A7F37'
+        coral_tip = '#2DA44E'
         kelp_a, kelp_b, kelp_c = '#1A7F37', '#2DA44E', '#0969DA'
         f1_body = ('#54AEFF', '#0969DA', '#0550AE')
         f1_fin = ('#93C5FD', '#0969DA')
@@ -325,17 +383,17 @@ def aquarium(t, mode):
         '<stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset="0.18" stop-color="%s" stop-opacity="0.12"/>'
         '<stop offset="0.72" stop-color="%s" stop-opacity="0.03"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</linearGradient>'
-        '<linearGradient id="holoCone" x1="0" x2="0" y1="1" y2="0">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.46"/><stop offset="0.55" stop-color="%s" stop-opacity="0.16"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
+        '<linearGradient id="bloomBeam" x1="0" x2="0" y1="1" y2="0">'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.50"/><stop offset="0.55" stop-color="%s" stop-opacity="0.18"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</linearGradient>'
         '<radialGradient id="auraBlue" cx="0.5" cy="0.5" r="0.5">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.46"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.48"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</radialGradient>'
         '<radialGradient id="auraGreen" cx="0.5" cy="0.5" r="0.5">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.50"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.54"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</radialGradient>'
         '<radialGradient id="auraGold" cx="0.5" cy="0.5" r="0.5">'
-        '<stop offset="0" stop-color="%s" stop-opacity="0.42"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
+        '<stop offset="0" stop-color="%s" stop-opacity="0.44"/><stop offset="1" stop-color="%s" stop-opacity="0"/>'
         '</radialGradient>'
         '<linearGradient id="glassSheen" x1="0" x2="1" y1="0" y2="1">'
         '<stop offset="0" stop-color="#FFFFFF" stop-opacity="%s"/><stop offset="0.32" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="%s" stop-opacity="0.05"/>'
@@ -390,7 +448,7 @@ def aquarium(t, mode):
             pts.append(('M' if x == 0 else 'L') + '%.1f %.1f' % (x, y))
         return ' '.join(pts)
 
-    # 8.4-second high-velocity GPU-only choreography (zero CPU filter lag)
+    # 8.4s synchronized organic choreography: BOTH fish physically reach the crystal/bloom mouth-first!
     css_blocks = [
         font_css((400, 500, 600), mono=True),
         '.live-dot{transform-box:fill-box;transform-origin:center;animation:ld 2.4s ease-out infinite}'
@@ -401,78 +459,81 @@ def aquarium(t, mode):
         '.cur2{animation:cur2 14s linear infinite}@keyframes cur2{0%{transform:translateX(-360px)}100%{transform:translateX(0)}}',
         '.ray{animation:ray 5.2s ease-in-out infinite}@keyframes ray{0%,100%{opacity:.36;transform:skewX(-12deg) translateX(0)}50%{opacity:.82;transform:skewX(-8deg) translateX(18px)}}',
         '.kelp{transform-box:fill-box;transform-origin:bottom center;animation:kelp 3.6s ease-in-out infinite}@keyframes kelp{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(5.5deg)}}',
-        '.float-pod{animation:fpod 3.2s ease-in-out infinite}@keyframes fpod{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}',
-        # Holographic Attention Lattice & Quantum Gyroscope Reactor (8.4s cycle)
+        # Neural canopy & aurora lotus prism
         '.att1{stroke-dasharray:16 164;animation:att1 2.8s linear infinite}@keyframes att1{from{stroke-dashoffset:180}to{stroke-dashoffset:0}}',
         '.att2{stroke-dasharray:14 146;animation:att2 2.1s linear infinite}@keyframes att2{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}',
         '.n-in{animation:nin 8.4s ease-in-out infinite}@keyframes nin{0%,100%{opacity:.32}8%,26%{opacity:1}}',
-        '.n-mid{animation:nmid 8.4s ease-in-out infinite}@keyframes nmid{0%,39%{opacity:.28}46%,58%{opacity:1}66%,100%{opacity:.28}}',
+        '.n-mid{animation:nmid 8.4s ease-in-out infinite}@keyframes nmid{0%,39%{opacity:.28}45%,58%{opacity:1}66%,100%{opacity:.28}}',
         '.n-out{animation:nout 8.4s ease-in-out infinite}@keyframes nout{0%,72%{opacity:.30}80%,94%{opacity:1}98%,100%{opacity:.30}}',
-        '.gyro1{transform-box:fill-box;transform-origin:center;animation:g1 2.4s linear infinite}@keyframes g1{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
-        '.gyro2{transform-box:fill-box;transform-origin:center;animation:g2 3.2s linear infinite}@keyframes g2{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}',
-        '.gyro-tilt{transform-box:fill-box;transform-origin:center;animation:gtilt 4.2s ease-in-out infinite}@keyframes gtilt{0%,100%{transform:rotate(-24deg) scaleY(.92)}50%{transform:rotate(24deg) scaleY(1.02)}}',
-        '.core-glow{animation:cglow 8.4s ease-in-out infinite}@keyframes cglow{0%,38%{opacity:.22}46%,57%{opacity:1}65%,100%{opacity:.22}}',
-        '.holo-beam{animation:hbeam 8.4s ease-out infinite}@keyframes hbeam{0%,42%{opacity:0;transform:scaleY(.25)}48%{opacity:.95;transform:scaleY(1.0)}60%,100%{opacity:0;transform:scaleY(1.06)}}',
-        '.sonar-ring{transform-box:fill-box;transform-origin:center;animation:sring 8.4s cubic-bezier(.16,1,.3,1) infinite}@keyframes sring{0%,43%{transform:scale(.22);opacity:0}47%{opacity:.92}64%{transform:scale(1.52);opacity:0}100%{opacity:0}}',
-        '.eq1{transform-box:fill-box;transform-origin:bottom center;animation:eq1 8.4s ease-in-out infinite}@keyframes eq1{0%,40%,62%,100%{transform:scaleY(.32)}46%{transform:scaleY(1.0)}51%{transform:scaleY(.54)}56%{transform:scaleY(.92)}}',
-        '.eq2{transform-box:fill-box;transform-origin:bottom center;animation:eq2 8.4s ease-in-out infinite}@keyframes eq2{0%,41%,62%,100%{transform:scaleY(.42)}47%{transform:scaleY(.68)}52%{transform:scaleY(1.0)}57%{transform:scaleY(.60)}}',
-        # Station LEDs & Levitating Hologram Blades (VEC / LLM / API)
-        '.led1{animation:l1 8.4s ease-in-out infinite}@keyframes l1{0%,14%{opacity:1}24%,100%{opacity:.34}}',
-        '.led2{animation:l2 8.4s ease-in-out infinite}@keyframes l2{0%,39%{opacity:.34}45%,58%{opacity:1}66%,100%{opacity:.34}}',
-        '.led3{animation:l3 8.4s ease-in-out infinite}@keyframes l3{0%,80%{opacity:.34}85%,96%{opacity:1}100%{opacity:.34}}',
-        '.blade1{animation:b1 8.4s ease-in-out infinite}@keyframes b1{0%,80%{opacity:.52}85%,95%{opacity:1}99%,100%{opacity:.52}}',
-        '.blade2{animation:b2 8.4s ease-in-out infinite}@keyframes b2{0%,82%{opacity:.52}87%,96%{opacity:1}99%,100%{opacity:.52}}',
-        '.blade3{animation:b3 8.4s ease-in-out infinite}@keyframes b3{0%,84%{opacity:.52}89%,97%{opacity:1}99%,100%{opacity:.52}}',
-        # Seabed Optical Conduit Lasers (8.4s)
+        '.aurora1{transform-box:fill-box;transform-origin:center;animation:aur1 9s linear infinite}@keyframes aur1{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}',
+        '.aurora2{transform-box:fill-box;transform-origin:center;animation:aur2 12s linear infinite}@keyframes aur2{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}',
+        '.prism-float{animation:pfloat 3.2s ease-in-out infinite}@keyframes pfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}',
+        '.prism-bloom{animation:pbloom 8.4s ease-in-out infinite}@keyframes pbloom{0%,38%{opacity:.24}45%,56%{opacity:1}64%,100%{opacity:.24}}',
+        '.bloom-beam{animation:bbeam 8.4s ease-out infinite}@keyframes bbeam{0%,41%{opacity:0;transform:scaleY(.25)}47%{opacity:.95;transform:scaleY(1.0)}59%,100%{opacity:0;transform:scaleY(1.06)}}',
+        '.sonar1{transform-box:fill-box;transform-origin:center;animation:son1 8.4s cubic-bezier(.16,1,.3,1) infinite}@keyframes son1{0%,42%{transform:scale(.20);opacity:0}46%{opacity:.90}63%{transform:scale(1.55);opacity:0}100%{opacity:0}}',
+        '.sonar2{transform-box:fill-box;transform-origin:center;animation:son2 8.4s cubic-bezier(.16,1,.3,1) infinite}@keyframes son2{0%,45%{transform:scale(.20);opacity:0}49%{opacity:.75}67%{transform:scale(1.85);opacity:0}100%{opacity:0}}',
+        # Seabed stage LEDs & floating crystalline VEC / LLM / API plaques
+        '.led1{animation:l1 8.4s ease-in-out infinite}@keyframes l1{0%,12%{opacity:1}22%,100%{opacity:.34}}',
+        '.led2{animation:l2 8.4s ease-in-out infinite}@keyframes l2{0%,38%{opacity:.34}45%,58%{opacity:1}66%,100%{opacity:.34}}',
+        '.led3{animation:l3 8.4s ease-in-out infinite}@keyframes l3{0%,79%{opacity:.34}84%,96%{opacity:1}100%{opacity:.34}}',
+        '.blade1{animation:b1 8.4s ease-in-out infinite}@keyframes b1{0%,79%{opacity:.54}84%,95%{opacity:1}99%,100%{opacity:.54}}',
+        '.blade2{animation:b2 8.4s ease-in-out infinite}@keyframes b2{0%,81%{opacity:.54}86%,96%{opacity:1}99%,100%{opacity:.54}}',
+        '.blade3{animation:b3 8.4s ease-in-out infinite}@keyframes b3{0%,83%{opacity:.54}88%,97%{opacity:1}99%,100%{opacity:.54}}',
+        # Biotic seabed current filaments (8.4s)
         '.fiber-a{stroke-dasharray:26 280;animation:fiba 8.4s linear infinite}@keyframes fiba{0%,9%{stroke-dashoffset:306;opacity:0}13%{opacity:1}40%{stroke-dashoffset:-306;opacity:1}44%,100%{stroke-dashoffset:-306;opacity:0}}',
-        '.fiber-b{stroke-dasharray:26 280;animation:fibb 8.4s linear infinite}@keyframes fibb{0%,56%{stroke-dashoffset:306;opacity:0}60%{opacity:1}84%{stroke-dashoffset:-306;opacity:1}88%,100%{stroke-dashoffset:-306;opacity:0}}',
-        # Rapid Cyber-Silk Koi Tail/Fin Propulsion
+        '.fiber-b{stroke-dasharray:26 280;animation:fibb 8.4s linear infinite}@keyframes fibb{0%,55%{stroke-dashoffset:306;opacity:0}59%{opacity:1}84%{stroke-dashoffset:-306;opacity:1}88%,100%{stroke-dashoffset:-306;opacity:0}}',
+        # Brisk natural cyber-koi strokes
         '.tail1{animation:tail1 .34s ease-in-out infinite}@keyframes tail1{0%,100%{transform:scaleX(1) skewY(-5deg)}50%{transform:scaleX(.66) skewY(6deg)}}',
         '.tail2{animation:tail2 .29s ease-in-out infinite}@keyframes tail2{0%,100%{transform:scaleX(1) skewY(5deg)}50%{transform:scaleX(.64) skewY(-6deg)}}',
         '.pec1{animation:pec1 .50s ease-in-out infinite}@keyframes pec1{0%,100%{transform:rotate(0deg)}50%{transform:rotate(17deg)}}',
         '.dor1{animation:dor1 .68s ease-in-out infinite}@keyframes dor1{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.80)}}',
-        # Mouth Files (locked crisp to jaws during carry sprints) & Speed Slipstreams
-        '.f1-mouth{transform-box:fill-box;transform-origin:center;animation:f1m 8.4s linear infinite}@keyframes f1m{0%,7%{transform:scale(.4);opacity:0}9%,39%{transform:scale(1);opacity:1}41%,100%{transform:scale(.4);opacity:0}}',
-        '.f2-mouth{transform-box:fill-box;transform-origin:center;animation:f2m 8.4s linear infinite}@keyframes f2m{0%,54%{transform:scale(.4);opacity:0}56%,84%{transform:scale(1);opacity:1}86%,100%{transform:scale(.4);opacity:0}}',
-        '.f1-core{animation:f1c 8.4s ease-in-out infinite}@keyframes f1c{0%,5%{opacity:.18}10%,41%{opacity:1}45%,100%{opacity:.18}}',
-        '.f1-wake{animation:f1w 8.4s ease-in-out infinite}@keyframes f1w{0%,9%{opacity:0}13%,39%{opacity:.95}43%,100%{opacity:0}}',
-        '.f2-core{animation:f2c 8.4s ease-in-out infinite}@keyframes f2c{0%,52%{opacity:.18}57%,85%{opacity:1}89%,100%{opacity:.18}}',
-        '.f2-wake{animation:f2w 8.4s ease-in-out infinite}@keyframes f2w{0%,57%{opacity:0}61%,84%{opacity:.95}88%,100%{opacity:0}}',
-        # CYBER KOI 1 (scale=1.18, mouth @ +56.6px):
-        # Docks right at Floating Cryo-Pod (238,200 -> mouth @ 295), sprints swooping up->down into Left Reactor Iris (476,246 -> mouth @ 532)
+        # MOUTH FILES — strictly ON inside jaws right as fish physically bites the file!
+        # Koi 1 physically swims nose-left up to crystal queued file (172,226) [mouth @ 171.4,226], grabs it @ 3.5%, turns right @ 5-7%, drops into Prism @ 40%!
+        '.q-file{transform-box:fill-box;transform-origin:center;animation:qfile 8.4s ease-in-out infinite}'
+        '@keyframes qfile{0%,3.2%{transform:translate(172px,226px) scale(.92);opacity:1}4.5%,22%{transform:translate(172px,226px) scale(.25);opacity:0}36%,92%{transform:translate(172px,226px) scale(.92);opacity:1}100%{transform:translate(172px,226px) scale(.92);opacity:1}}',
+        '.f1-mouth{transform-box:fill-box;transform-origin:center;animation:f1m 8.4s linear infinite}'
+        '@keyframes f1m{0%,2.5%{transform:scale(.4);opacity:0}3.8%,39.5%{transform:scale(1);opacity:1}41.5%,100%{transform:scale(.4);opacity:0}}',
+        '.f2-mouth{transform-box:fill-box;transform-origin:center;animation:f2m 8.4s linear infinite}'
+        '@keyframes f2m{0%,53.5%{transform:scale(.4);opacity:0}54.8%,83.5%{transform:scale(1);opacity:1}85.5%,100%{transform:scale(.4);opacity:0}}',
+        '.f1-core{animation:f1c 8.4s ease-in-out infinite}@keyframes f1c{0%,2%{opacity:.18}5%,40%{opacity:1}45%,100%{opacity:.18}}',
+        '.f1-wake{animation:f1w 8.4s ease-in-out infinite}@keyframes f1w{0%,8%{opacity:0}12%,38%{opacity:.95}42%,100%{opacity:0}}',
+        '.f2-core{animation:f2c 8.4s ease-in-out infinite}@keyframes f2c{0%,52%{opacity:.18}56%,84%{opacity:1}89%,100%{opacity:.18}}',
+        '.f2-wake{animation:f2w 8.4s ease-in-out infinite}@keyframes f2w{0%,58%{opacity:0}62%,82%{opacity:.95}86%,100%{opacity:0}}',
+        # CYBER KOI 1 (scale=1.18, mouth @ ±56.6px):
+        # 0%-4%: Mouth LEFT touches Crystal Queued File (f1x=228 -> mouth=171.4, y=226)! Bites it cleanly!
+        # 5%-7.5%: Fast crisp pivot RIGHT (scaleX(-1) -> scaleX(1)) keeping file locked in mouth, lifts gently to (228,214)!
+        # 9%-39%: Fast dynamic carry sprint across curved water -> docks nose-right inside Prism Aura (f1x=518 -> mouth=574.6, y=226)!
+        # 40%-44%: Releases file cleanly into Prism center (575 -> 600)!
+        # 46%-48%: Snappy turn LEFT -> glides swiftly along upper arc back down to Crystal (228,226) mouth-first!
         '.f1x{animation:f1x 8.4s cubic-bezier(.38,0,.62,1) infinite}',
-        '@keyframes f1x{0%,9%{transform:translateX(238px)}24%{transform:translateX(356px)}38%,44%{transform:translateX(476px)}49%{transform:translateX(440px)}72%{transform:translateX(312px)}94%,100%{transform:translateX(238px)}}',
+        '@keyframes f1x{0%,6%{transform:translateX(228px)}23%{transform:translateX(368px)}39%,44%{transform:translateX(518px)}48%{transform:translateX(478px)}72%{transform:translateX(332px)}96%,100%{transform:translateX(228px)}}',
         '.f1y{animation:f1y 8.4s ease-in-out infinite}',
-        '@keyframes f1y{0%,9%{transform:translateY(210px)}24%{transform:translateY(172px)}38%,44%{transform:translateY(246px)}49%{transform:translateY(174px)}72%{transform:translateY(148px)}94%,100%{transform:translateY(210px)}}',
+        '@keyframes f1y{0%,4%{transform:translateY(226px)}7%{transform:translateY(210px)}23%{transform:translateY(166px)}39%,44%{transform:translateY(226px)}49%{transform:translateY(168px)}72%{transform:translateY(148px)}96%,100%{transform:translateY(226px)}}',
         '.f1rot{animation:f1r 8.4s ease-in-out infinite}',
-        '@keyframes f1r{0%,9%{transform:rotate(0deg)}21%{transform:rotate(-8deg)}31%{transform:rotate(10deg)}38%,44%{transform:rotate(0deg)}49%{transform:rotate(-6deg)}72%{transform:rotate(5deg)}94%,100%{transform:rotate(0deg)}}',
+        '@keyframes f1r{0%,4%{transform:rotate(0deg)}7%{transform:rotate(-4deg)}20%{transform:rotate(-8deg)}31%{transform:rotate(9deg)}39%,44%{transform:rotate(0deg)}49%{transform:rotate(-7deg)}72%{transform:rotate(8deg)}96%,100%{transform:rotate(0deg)}}',
         '.f1flip{animation:f1fl 8.4s ease-in-out infinite}',
-        '@keyframes f1fl{0%,45.0%{transform:scaleX(1)}46.0%{transform:scaleX(0.42)}46.8%{transform:scaleX(-0.42)}47.8%,94.5%{transform:scaleX(-1)}95.5%{transform:scaleX(-0.42)}96.3%{transform:scaleX(0.42)}97.5%,100%{transform:scaleX(1)}}',
-        # CYBER KOI 2 (scale=1.10, mouth @ ±45px):
-        # Docks LEFT outside Right Reactor Ejection Iris (714,246 -> mouth @ 669), grabs classified file -> snappy 0.16s flip right ->
-        # swoops fast over arc -> docks RIGHT at Stage 03 Holo Dish (956,246 -> mouth @ 1001)!
+        '@keyframes f1fl{0%,4.8%{transform:scaleX(-1)}5.6%{transform:scaleX(-0.42)}6.4%{transform:scaleX(0.42)}7.2%,45.5%{transform:scaleX(1)}46.4%{transform:scaleX(0.42)}47.2%{transform:scaleX(-0.42)}48.0%,100%{transform:scaleX(-1)}}',
+        # CYBER KOI 2 (scale=1.10, mouth @ ±45.1px):
+        # 0%-52%: Returns gracefully along upper water right->left, diving nose-first straight to Prism Right Bloom (f2x=672 -> mouth=626.9, y=226)!
+        # 52%-56%: Waits nose-first on right bloom as newly processed Classified File blooms directly @ (626,226) -> bites it directly into mouth @ 55%!
+        # 56.5%-58.5%: Snappy crisp flip RIGHT (scaleX(-1) -> scaleX(1)) lifting gently to (680,214)!
+        # 59%-83%: Sprints rapidly rightward over arc -> docks nose-right right inside Pearl Sanctuary chalice (f2x=956 -> mouth=1001, y=228)!
+        # 84%-89%: Feeds classified file cleanly into Pearl Sanctuary -> brisk flip left @ 90-92% -> glides back!
         '.f2x{animation:f2x 8.4s cubic-bezier(.38,0,.62,1) infinite}',
-        '@keyframes f2x{0%{transform:translateX(954px)}24%{transform:translateX(838px)}50%,57%{transform:translateX(714px)}60%{transform:translateX(732px)}83%,89%{transform:translateX(956px)}100%{transform:translateX(954px)}}',
+        '@keyframes f2x{0%{transform:translateX(940px)}26%{transform:translateX(810px)}50%,56.5%{transform:translateX(672px)}59%{transform:translateX(684px)}83%,89%{transform:translateX(956px)}100%{transform:translateX(940px)}}',
         '.f2y{animation:f2y 8.4s ease-in-out infinite}',
-        '@keyframes f2y{0%{transform:translateY(162px)}24%{transform:translateY(144px)}50%,57%{transform:translateY(246px)}60%{transform:translateY(230px)}71%{transform:translateY(176px)}83%,89%{transform:translateY(246px)}100%{transform:translateY(162px)}}',
+        '@keyframes f2y{0%{transform:translateY(166px)}26%{transform:translateY(144px)}50%,56.5%{transform:translateY(226px)}59%{transform:translateY(212px)}71%{transform:translateY(170px)}83%,89%{transform:translateY(228px)}100%{transform:translateY(166px)}}',
         '.f2rot{animation:f2r 8.4s ease-in-out infinite}',
-        '@keyframes f2r{0%{transform:rotate(5deg)}24%{transform:rotate(-5deg)}50%,57%{transform:rotate(0deg)}60%{transform:rotate(-8deg)}77%{transform:rotate(9deg)}83%,89%{transform:rotate(0deg)}100%{transform:rotate(5deg)}}',
+        '@keyframes f2r{0%{transform:rotate(6deg)}26%{transform:rotate(-5deg)}50%,56.5%{transform:rotate(0deg)}59%{transform:rotate(-8deg)}75%{transform:rotate(9deg)}83%,89%{transform:rotate(0deg)}100%{transform:rotate(6deg)}}',
         '.f2flip{animation:f2fl 8.4s ease-in-out infinite}',
-        '@keyframes f2fl{0%,56.8%{transform:scaleX(-1)}57.6%{transform:scaleX(-0.42)}58.4%{transform:scaleX(0.42)}59.2%,89.5%{transform:scaleX(1)}90.4%{transform:scaleX(0.42)}91.2%{transform:scaleX(-0.42)}92.2%,100%{transform:scaleX(-1)}}',
-        # Stage 01 Holo-Pod -> Koi 1 Mouth (184,218) -> (295,210)
-        '.pk-load{animation:plf 8.4s ease-out infinite}@keyframes plf{0%,1%{transform:translate(184px,218px) scale(.55);opacity:0}3%{opacity:1}8%{transform:translate(295px,210px) scale(.92);opacity:1}10%,100%{transform:translate(298px,210px) scale(.3);opacity:0}}',
-        # Koi 1 Mouth (532,246) -> inside Quantum Gyro Core (566 -> 600)
-        '.pk-drop{animation:pdf 8.4s ease-in infinite}@keyframes pdf{0%,38%{transform:translate(532px,246px) scale(.92);opacity:0}40%{opacity:1}44.5%{transform:translate(568px,246px) scale(.86);opacity:1}46%,100%{transform:translate(578px,246px) scale(.3);opacity:0}}',
-        # Inside Reactor Core Transformation (568 -> 600 -> 642) [43%-53%]
-        '.pk-core-in{animation:pci 8.4s linear infinite}@keyframes pci{0%,43%{transform:translate(566px,246px) scale(.5);opacity:0}45%{transform:translate(584px,246px) scale(.95);opacity:1}48%{transform:translate(600px,246px) scale(1.08);opacity:1}49.5%,100%{transform:translate(600px,246px) scale(.2);opacity:0}}',
-        '.pk-core-out{animation:pco 8.4s linear infinite}@keyframes pco{0%,47.5%{transform:translate(600px,246px) scale(.4);opacity:0}49%{transform:translate(602px,246px) scale(1.08);opacity:1}52.5%{transform:translate(642px,246px) scale(.94);opacity:1}54%,100%{transform:translate(652px,246px) scale(.2);opacity:0}}',
-        # Right Portal -> Koi 2 Mouth (644 -> 669,246) [51%-57%]
-        '.pk-disp{animation:pds 8.4s ease-out infinite}@keyframes pds{0%,51%{transform:translate(644px,246px) scale(.6);opacity:0}52.5%{opacity:1}56%{transform:translate(669px,246px) scale(.90);opacity:1}57.5%,100%{transform:translate(673px,246px) scale(.3);opacity:0}}',
-        # Koi 2 Mouth (1001,246) -> Floating VEC/LLM/API Hologram Blades (1016, 208/240/272)
-        '.pk-out-v{animation:pov 8.4s ease-out infinite}@keyframes pov{0%,82.5%{transform:translate(1001px,246px) scale(.5);opacity:0}84%{opacity:1}89%{transform:translate(1018px,208px) scale(.96);opacity:1}91.5%,100%{transform:translate(1022px,208px) scale(.2);opacity:0}}',
-        '.pk-out-l{animation:pol 8.4s ease-out infinite}@keyframes pol{0%,83.5%{transform:translate(1001px,246px) scale(.5);opacity:0}85%{opacity:1}90%{transform:translate(1018px,240px) scale(.96);opacity:1}92.5%,100%{transform:translate(1022px,240px) scale(.2);opacity:0}}',
-        '.pk-out-a{animation:poa 8.4s ease-out infinite}@keyframes poa{0%,84.5%{transform:translate(1001px,246px) scale(.5);opacity:0}86%{opacity:1}91%{transform:translate(1018px,272px) scale(.96);opacity:1}93.5%,100%{transform:translate(1022px,272px) scale(.2);opacity:0}}',
-        # Fast nano-plankton & bubbles
+        '@keyframes f2fl{0%,56.5%{transform:scaleX(-1)}57.3%{transform:scaleX(-0.42)}58.1%{transform:scaleX(0.42)}59.0%,89.5%{transform:scaleX(1)}90.4%{transform:scaleX(0.42)}91.2%{transform:scaleX(-0.42)}92.2%,100%{transform:scaleX(-1)}}',
+        # Inside Center Coral Prism Transformation ONLY (short clean motion from Koi 1 mouth 575 -> Center 600 -> Koi 2 waiting mouth 626!)
+        '.pk-core-in{animation:pci 8.4s ease-in infinite}@keyframes pci{0%,39%{transform:translate(575px,226px) scale(.85);opacity:0}40.5%{opacity:1}45.5%{transform:translate(600px,226px) scale(1.05);opacity:1}47.5%,100%{transform:translate(600px,226px) scale(.2);opacity:0}}',
+        '.pk-core-out{animation:pco 8.4s ease-out infinite}@keyframes pco{0%,46%{transform:translate(600px,226px) scale(.3);opacity:0}48.5%{transform:translate(602px,226px) scale(1.08);opacity:1}54.5%{transform:translate(626px,226px) scale(.92);opacity:1}56.5%,100%{transform:translate(626px,226px) scale(.25);opacity:0}}',
+        # Stage 03 Pearl Delivery -> 3 Floating Gem Blades (1001,228 -> 1022, 198/232/266)
+        '.pk-out-v{animation:pov 8.4s ease-out infinite}@keyframes pov{0%,82.5%{transform:translate(1001px,228px) scale(.5);opacity:0}84%{opacity:1}89%{transform:translate(1024px,198px) scale(.96);opacity:1}91.5%,100%{transform:translate(1028px,198px) scale(.2);opacity:0}}',
+        '.pk-out-l{animation:pol 8.4s ease-out infinite}@keyframes pol{0%,83.5%{transform:translate(1001px,228px) scale(.5);opacity:0}85%{opacity:1}90%{transform:translate(1024px,232px) scale(.96);opacity:1}92.5%,100%{transform:translate(1028px,232px) scale(.2);opacity:0}}',
+        '.pk-out-a{animation:poa 8.4s ease-out infinite}@keyframes poa{0%,84.5%{transform:translate(1001px,228px) scale(.5);opacity:0}86%{opacity:1}91%{transform:translate(1024px,266px) scale(.96);opacity:1}93.5%,100%{transform:translate(1028px,266px) scale(.2);opacity:0}}',
         '.bub{animation:bub 3.2s ease-in infinite}@keyframes bub{0%{transform:translate(0,0) scale(.65);opacity:0}12%{opacity:.75}50%{transform:translate(-5px,-90px) scale(.95)}95%{transform:translate(3px,-215px) scale(1.15);opacity:.15}100%{transform:translate(0,-232px) scale(1.2);opacity:0}}',
         '.wbub{animation:wb 1.8s ease-out infinite}@keyframes wb{0%{transform:translate(0,0) scale(.7);opacity:.62}100%{transform:translate(-14px,-34px) scale(1.15);opacity:0}}',
         '.mote{animation:mote 6.5s ease-in-out infinite}@keyframes mote{0%,100%{transform:translate(0,0);opacity:.18}50%{transform:translate(16px,-12px);opacity:.50}}',
@@ -480,26 +541,17 @@ def aquarium(t, mode):
     ]
     css = ''.join(css_blocks)
 
-    # Start with native Section 04 Architectural Header (100% matched to 01, 02, 03!)
     b = [section_header(t, '04', 'Autonomous ML Pipeline', 'LIVE DATA BIOSPHERE')]
     b.append('<circle cx="%d" cy="29" r="3.5" fill="%s" class="live-dot"/>' % (W - 182, t['emerald']))
     b.append('<circle cx="%d" cy="29" r="3.5" fill="%s"/>' % (W - 182, t['emerald']))
 
-    # Outer architectural corner brackets around panoramic aquarium frame
     b.append(corner_ticks(tx, ty - 4, tw, th + 8, frame_stroke, size=10, sw=1.1, opacity=0.55))
 
     b.append('<g clip-path="url(#aqClip)">')
     b.append('<rect x="%d" y="%d" width="%d" height="%d" fill="url(#waterG)"/>' % (tx, ty, tw, th))
     b.append('<rect x="%d" y="%d" width="%d" height="68" fill="url(#topWash)"/>' % (tx, ty, tw))
 
-    # Subtle curved glass lab dome ribs across rear water wall (architectural lab biosphere!)
-    for rx_arc in (240, 600, 960):
-        b.append(
-            '<path d="M%d %d Q%d %d %d %d" fill="none" stroke="%s" stroke-opacity="0.06" stroke-width="1.2"/>'
-            % (rx_arc - 150, ty + th, rx_arc, ty + 14, rx_arc + 150, ty + th, accent_blue)
-        )
-
-    # Parallax abyssal terrain ridges & ambient water current ribbons
+    # Parallax abyssal trenches & gentle ocean current curves
     b.append('<path d="M0 294 Q220 264 460 286 T920 274 Q1080 264 1200 288 L1200 %d L0 %d Z" fill="%s" fill-opacity="0.72"/>' % (H, H, ridge_far))
     b.append('<path d="M0 318 Q280 296 600 310 T1200 314 L1200 %d L0 %d Z" fill="%s"/>' % (H, H, ridge_mid))
     b.append('<g opacity="0.12">')
@@ -507,10 +559,10 @@ def aquarium(t, mode):
     b.append('<path class="cur2" d="%s" fill="none" stroke="%s" stroke-width="0.85"/>' % (smooth_ribbon(178, 12, 2 * math.pi / 360.0, 1.5), accent_green))
     b.append('</g>')
 
-    # Overhead Holographic Transformer Attention Graph (x=350..850, y=104..192)
-    in_n = [(368, 122), (354, 152), (372, 180)]
-    mid_n = [(530, 110), (600, 102), (670, 110), (552, 162), (648, 162)]
-    out_n = [(828, 122), (846, 152), (826, 180)]
+    # Overhead Living Neural Attention Canopy (bioluminescent synaptic lattice above Stage 02 Coral Sanctuary)
+    in_n = [(368, 120), (354, 150), (372, 178)]
+    mid_n = [(530, 108), (600, 100), (670, 108), (552, 160), (648, 160)]
+    out_n = [(828, 120), (846, 150), (826, 178)]
     b.append('<g opacity="%s">' % ('0.34' if mode == 'dark' else '0.40'))
     for ix, iy in in_n:
         for mx, my in mid_n[:3]:
@@ -535,11 +587,12 @@ def aquarium(t, mode):
         b.append('<circle class="n-out" cx="%d" cy="%d" r="3.2" fill="%s" stroke="#FFFFFF" stroke-width="0.7" style="animation-delay:%.2fs"/>' % (nx_c, ny_c, accent_gold, k * 0.12))
     b.append('</g>')
 
-    # Quantum Reactor Upward Holographic Projection Beam + Expanding Sonar Ring
-    b.append('<rect class="holo-beam" x="580" y="102" width="40" height="106" rx="20" fill="url(#holoCone)" style="transform-origin:600px 206px"/>')
-    b.append('<circle class="sonar-ring" cx="600" cy="246" r="56" fill="none" stroke="%s" stroke-width="1.5"/>' % accent_green)
+    # Neural Coral Prism Upward Aurora Bloom Beam & Dual Concentric Water Ripples
+    b.append('<rect class="bloom-beam" x="580" y="100" width="40" height="126" rx="20" fill="url(#bloomBeam)" style="transform-origin:600px 226px"/>')
+    b.append('<circle class="sonar1" cx="600" cy="226" r="56" fill="none" stroke="%s" stroke-width="1.5"/>' % accent_cyan)
+    b.append('<circle class="sonar2" cx="600" cy="226" r="64" fill="none" stroke="%s" stroke-width="1.35"/>' % accent_green)
 
-    # Volumetric rays + dual surface meniscus wave
+    # Volumetric rays & surface waves
     for rx, rw, r_del, r_dur in ((145, 76, 0.0, 5.2), (415, 98, -1.7, 6.0), (725, 66, -3.0, 5.0), (965, 86, -1.1, 5.7)):
         b.append(
             '<polygon class="ray" points="%d,%d %d,%d %d,%d %d,%d" fill="url(#rayG)" style="animation-delay:%.1fs;animation-duration:%.1fs"/>'
@@ -550,116 +603,94 @@ def aquarium(t, mode):
     wave_line = wave_path(ty + 27, 4.3).split(' L1680')[0]
     b.append('<path class="wv1" d="%s" fill="none" stroke="%s" stroke-opacity="0.38" stroke-width="1.4"/>' % (wave_line, accent_blue))
 
-    # Flanking bio-kelp ribbons & motes
+    # Flanking kelp ribbons & ambient motes
     for kx, ky, kh, kl, kw, kc, kdel, kdur in (
-        (46, 328, 146, 14, 13, kelp_a, -0.3, 4.4),
-        (70, 330, 174, -12, 15, kelp_b, -1.4, 3.9),
-        (1130, 330, 168, -14, 15, kelp_b, -2.0, 4.6),
-        (1152, 332, 132, 10, 13, kelp_c, -0.5, 3.7),
+        (42, 328, 150, 14, 13, kelp_a, -0.3, 4.4),
+        (64, 330, 176, -12, 15, kelp_b, -1.4, 3.9),
+        (1134, 330, 172, -14, 15, kelp_b, -2.0, 4.6),
+        (1156, 332, 136, 10, 13, kelp_c, -0.5, 3.7),
     ):
         b.append(_kelp_ribbon(kx, ky, kh, kl, kw, kc + '44', t['ink'], 'kelp', kdel, kdur))
     for mx_c, my_c, mr_c, mdel in ((265, 136, 1.5, 0.0), (495, 166, 1.7, -2.1), (705, 126, 1.4, -4.3), (875, 178, 1.6, -1.5)):
         b.append('<circle class="mote" cx="%d" cy="%d" r="%.1f" fill="%s" style="animation-delay:%.1fs"/>' % (mx_c, my_c, mr_c, accent_cyan, mdel))
 
-    # Seabed Fiber-Optic Conduit Trunk across all 3 stations
-    tr_l = 'M198 312 Q370 302 544 312'
-    tr_r = 'M656 312 Q832 302 1002 312'
-    b.append('<path d="%s" fill="none" stroke="%s" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>' % (tr_l, accent_blue))
-    b.append('<path d="%s" fill="none" stroke="%s" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>' % (tr_r, accent_green))
-    b.append('<path class="fiber-a" d="%s" fill="none" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % (tr_l, accent_cyan))
-    b.append('<path class="fiber-b" d="%s" fill="none" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % (tr_r, accent_green))
+    # Organic Luminous Seabed Current Conduits linking all 3 reef formations
+    tr_l = 'M172 312 Q365 302 558 312'
+    tr_r = 'M642 312 Q825 302 1004 312'
+    b.append('<path d="%s" fill="none" stroke="%s" stroke-opacity="0.26" stroke-width="1.8" stroke-linecap="round"/>' % (tr_l, accent_blue))
+    b.append('<path d="%s" fill="none" stroke="%s" stroke-opacity="0.26" stroke-width="1.8" stroke-linecap="round"/>' % (tr_r, accent_green))
+    b.append('<path class="fiber-a" d="%s" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round"/>' % (tr_l, accent_cyan))
+    b.append('<path class="fiber-b" d="%s" fill="none" stroke="%s" stroke-width="2.5" stroke-linecap="round"/>' % (tr_r, accent_green))
 
     # =========================================================================
-    # STATION 01 (LEFT, cx=152): LEVITATING CRYO-GLASS VECTOR CAPSULE
+    # FORMATION 01 (LEFT, cx=136): SAPPHIRE VECTOR CRYSTAL REEF (ZERO MACHINES!)
     # =========================================================================
-    b.append('<ellipse cx="152" cy="312" rx="44" ry="8" fill="%s" stroke="%s" stroke-width="1"/>' % (pod_bg, pod_stroke))
-    b.append('<ellipse cx="152" cy="312" rx="30" ry="4.5" fill="%s" fill-opacity="0.24"/>' % accent_blue)
-    b.append('<circle class="led1" cx="152" cy="242" r="46" fill="url(#auraBlue)"/>')
-    # Magnetic anti-gravity levitation field cleanly connecting capsule floor (y=282) to ring pedestal (y=312)
-    b.append('<polygon points="124,280 180,280 192,312 112,312" fill="url(#holoCone)" fill-opacity="0.48"/>')
-    b.append('<g class="float-pod">')
-    b.append('<rect x="122" y="196" width="60" height="86" rx="14" fill="%s" fill-opacity="0.56" stroke="%s" stroke-width="1.1"/>' % (pod_glass, accent_blue))
-    # Cap rings top & bottom cleanly enclosing RAW · QUEUE badge
-    b.append('<ellipse cx="152" cy="196" rx="30" ry="8.5" fill="%s" stroke="%s" stroke-width="1"/>' % (pod_bg, pod_stroke))
-    b.append('<ellipse cx="152" cy="280" rx="28" ry="6" fill="%s" stroke="%s" stroke-width="1"/>' % (pod_bg, pod_stroke))
-    b.append(mono_text(152, 198.5, 'RAW · QUEUE', 6.6, accent_cyan, 'middle'))
-    # Floating queued file crystals cleanly spaced inside capsule
-    for qx, qy in ((140, 224), (164, 232), (150, 258)):
-        b.append('<g transform="translate(%d %d)">%s</g>' % (qx, qy, _file_card(accent_blue, paper_in, accent_blue, scale=0.64)))
-    # Magnetic launch iris on right side of capsule (182, 218)
-    b.append('<circle cx="183" cy="218" r="10" fill="%s" fill-opacity="0.72" stroke="%s" stroke-width="1.4"/>' % (pod_bg, accent_blue))
-    b.append('<circle cx="183" cy="218" r="4.2" fill="%s"/>' % accent_cyan)
+    b.append('<circle class="led1" cx="152" cy="240" r="52" fill="url(#auraBlue)"/>')
+    # Sculpted basalt reef stones
+    b.append('<polygon points="82,318 112,286 154,294 176,318" fill="%s" stroke="%s" stroke-width="0.9"/>' % (stone_col, stone_stroke))
+    b.append('<polygon points="112,286 134,296 154,294" fill="%s" fill-opacity="0.45"/>' % stone_hi)
+    # Towering glowing sapphire quartz crystals
+    b.append(_crystal_cluster(132, 300, [(-18, 42, 16), (-2, 68, 20), (14, 54, 17), (28, 38, 14)], crystal_a1, crystal_a2, stone_stroke))
+    # Subtle crystal sea-fan frond behind crystal
+    b.append(_coral_branch(114, 298, True, accent_blue, accent_cyan, 'kelp', -1.1))
+    # Queued Source File levitating peacefully right at (172, 226) -> Blue Fish swims right up to bite it with its mouth!
+    b.append('<g class="q-file">%s</g>' % _file_card(accent_blue, paper_in, accent_blue, scale=0.88))
+
+    # =========================================================================
+    # FORMATION 02 (CENTER, cx=600): BIOLUMINESCENT NEURAL CORAL SANCTUARY & PRISM
+    # =========================================================================
+    b.append('<circle class="prism-bloom" cx="600" cy="226" r="68" fill="url(#auraGreen)"/>')
+    # Smooth obsidian terraced river reef stone bed
+    b.append('<polygon points="530,320 554,296 646,296 670,320" fill="%s" stroke="%s" stroke-width="0.95"/>' % (stone_col, stone_stroke))
+    b.append('<polygon points="554,296 588,302 646,296 620,288 580,288" fill="%s" fill-opacity="0.45"/>' % stone_hi)
+    # Graceful symmetrical sea-fan coral framing the floating Neural Prism (pure nature, ZERO machinery!)
+    b.append(_coral_branch(564, 298, True, coral_stem, accent_cyan, 'kelp', -0.4))
+    b.append(_coral_branch(636, 298, False, coral_stem, coral_tip, 'kelp', -1.7))
+    # Subtle bioluminescent glowing coral polyps along base crest
+    for px_c, py_c, pr_c, pcol_c in ((574, 294, 2.2, accent_blue), (588, 291, 2.5, accent_cyan), (600, 290, 2.8, accent_green), (612, 291, 2.5, accent_gold), (626, 294, 2.2, accent_green)):
+        b.append('<circle cx="%d" cy="%d" r="%.1f" fill="%s"/>' % (px_c, py_c, pr_c, pcol_c))
+
+    # Floating Aurora Light Ripples & Levitating Faceted Neural Prism (cx=600, cy=226)
+    b.append('<circle class="aurora1" cx="600" cy="226" r="40" fill="none" stroke="%s" stroke-width="1.25" stroke-dasharray="28 16 10 16" stroke-opacity="0.68"/>' % accent_blue)
+    b.append('<circle class="aurora2" cx="600" cy="226" r="30" fill="none" stroke="%s" stroke-width="1.2" stroke-dasharray="20 12" stroke-opacity="0.72"/>' % accent_green)
+    b.append('<g class="prism-float">')
+    b.append('<polygon points="600,204 618,226 600,248 582,226" fill="%s" fill-opacity="0.42" stroke="%s" stroke-width="1.2"/>' % (gem_glass, accent_cyan))
+    b.append('<polygon points="600,204 618,226 600,248" fill="%s" fill-opacity="0.34"/>' % crystal_g1)
+    b.append('<polygon points="600,213 610,226 600,239 590,226" fill="%s" fill-opacity="0.42" stroke="#FFFFFF" stroke-width="0.9"/>' % accent_green)
     b.append('</g>')
 
     # =========================================================================
-    # STATION 02 (CENTER, cx=600): HOLOGRAPHIC 3D DUAL-GYROSCOPE RAG/LLM CORE
+    # FORMATION 03 (RIGHT, cx=1048): PEARL-CORAL SANCTUARY & FLOATING VEC/LLM/API GEMS
     # =========================================================================
-    b.append('<ellipse cx="600" cy="312" rx="68" ry="10" fill="%s" stroke="%s" stroke-width="1.1"/>' % (pod_bg, pod_stroke))
-    b.append('<ellipse cx="600" cy="312" rx="48" ry="5.5" fill="%s" fill-opacity="0.22"/>' % accent_green)
-    b.append('<circle class="core-glow" cx="600" cy="246" r="64" fill="url(#auraGreen)"/>')
-    # Slim outer structural magnetic cradle arms (open center so water & core glow shine through!)
-    b.append('<path d="M542 310 C530 278 530 220 554 196" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % pod_stroke)
-    b.append('<path d="M658 310 C670 278 670 220 646 196" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % pod_stroke)
-    # 5 Micro Classifier Bars seated neatly in the pedestal front console (570..630, y=300)
-    for bx_e, bcls_e, bcol_e in (
-        (574, 'eq1', accent_blue),
-        (586, 'eq2', accent_cyan),
-        (598, 'eq1', accent_green),
-        (610, 'eq2', accent_gold),
-        (622, 'eq1', accent_green),
-    ):
-        b.append('<rect class="%s" x="%d" y="294" width="5" height="12" rx="1.5" fill="%s"/>' % (bcls_e, bx_e, bcol_e))
+    b.append('<circle class="led3" cx="1044" cy="236" r="54" fill="url(#auraGold)"/>')
+    # Right reef basalt terrace & jade crystal spire cluster
+    b.append('<polygon points="994,318 1022,288 1078,292 1106,318" fill="%s" stroke="%s" stroke-width="0.9"/>' % (stone_col, stone_stroke))
+    b.append(_crystal_cluster(1062, 300, [(-14, 34, 12), (4, 52, 16), (20, 40, 14)], crystal_g1, crystal_g2, stone_stroke))
+    b.append(_coral_branch(1082, 298, False, coral_stem, accent_gold, 'kelp', -1.3))
+    # Subtle glowing Pearl Chalice reception halo on left edge where Koi 2 delivers @ (1001, 228)
+    b.append('<ellipse cx="1001" cy="228" rx="9" ry="15" fill="%s" fill-opacity="0.16" stroke="%s" stroke-width="1.15" stroke-opacity="0.72"/>' % (accent_green, accent_green))
 
-    # Spinning Multi-Axis 3D Gyroscope Rings centered at (600, 246)
-    b.append('<circle cx="600" cy="246" r="42" fill="%s" fill-opacity="0.34" stroke="%s" stroke-width="1" stroke-opacity="0.55"/>' % (pod_glass, accent_blue))
-    b.append('<circle class="gyro1" cx="600" cy="246" r="37" fill="none" stroke="%s" stroke-width="2.0" stroke-dasharray="18 8 6 8" stroke-opacity="0.86"/>' % accent_blue)
-    b.append('<circle class="gyro2" cx="600" cy="246" r="28" fill="none" stroke="%s" stroke-width="1.6" stroke-dasharray="14 6 4 6" stroke-opacity="0.90"/>' % accent_green)
-    b.append('<g class="gyro-tilt"><ellipse cx="600" cy="246" rx="46" ry="13" fill="none" stroke="%s" stroke-width="1.2" stroke-opacity="0.62"/></g>' % accent_gold)
-    # Floating inner neural diamond crystal core
-    b.append('<polygon points="600,231 613,246 600,261 587,246" fill="%s" fill-opacity="0.30" stroke="#FFFFFF" stroke-width="1.0"/>' % accent_green)
-
-    # Left Intake Portal Ring (534, 246) & Right Synthesis Ejection Portal Ring (666, 246)
-    b.append('<ellipse cx="534" cy="246" rx="7" ry="16" fill="%s" stroke="%s" stroke-width="1.6"/>' % (pod_glass, accent_blue))
-    b.append('<ellipse cx="534" cy="246" rx="3" ry="9" fill="%s" fill-opacity="0.72"/>' % accent_cyan)
-    b.append(mono_text(534, 224, 'IN', 7.2, accent_cyan, 'middle'))
-    b.append('<ellipse cx="666" cy="246" rx="7" ry="16" fill="%s" stroke="%s" stroke-width="1.6"/>' % (pod_glass, accent_green))
-    b.append('<ellipse cx="666" cy="246" rx="3" ry="9" fill="%s" fill-opacity="0.72"/>' % accent_green)
-    b.append(mono_text(666, 224, 'OUT', 7.2, accent_green, 'middle'))
-
-    # =========================================================================
-    # STATION 03 (RIGHT, cx=1048): FLOATING HOLOGRAPHIC CLASSIFICATION BLADES
-    # =========================================================================
-    b.append('<ellipse cx="1048" cy="312" rx="46" ry="8" fill="%s" stroke="%s" stroke-width="1"/>' % (pod_bg, pod_stroke))
-    b.append('<circle class="led3" cx="1048" cy="242" r="48" fill="url(#auraGold)"/>')
-    # Slim minimalist titanium backbone strut on far right + open-air holographic dock ring on left (1002, 246)
-    b.append('<line x1="1084" x2="1084" y1="196" y2="310" stroke="%s" stroke-width="2.2" stroke-linecap="round"/>' % pod_stroke)
-    b.append('<ellipse cx="1002" cy="246" rx="6" ry="15" fill="%s" stroke="%s" stroke-width="1.5"/>' % (pod_glass, accent_green))
-    b.append('<ellipse cx="1002" cy="246" rx="2.6" ry="8" fill="%s" fill-opacity="0.72"/>' % accent_green)
-
-    # 3 Distinct Floating Translucent Glass Output Blades (VEC / LLM / API)
+    # 3 Translucent Floating Pearl-Glass Gem Plaques rising above the right crystal sanctuary (zero steel/box look!)
     for by_b, bcol_b, blab_b, bcls_b in (
-        (196, accent_green, 'VEC', 'blade1'),
-        (228, accent_gold, 'LLM', 'blade2'),
-        (260, accent_blue, 'API', 'blade3'),
+        (186, accent_green, 'VEC', 'blade1'),
+        (220, accent_gold, 'LLM', 'blade2'),
+        (254, accent_blue, 'API', 'blade3'),
     ):
         b.append('<g class="%s">' % bcls_b)
-        b.append('<line x1="1076" x2="1084" y1="%d" y2="%d" stroke="%s" stroke-width="1.2"/>' % (by_b + 12, by_b + 12, bcol_b))
-        b.append('<rect x="1014" y="%d" width="62" height="24" rx="7" fill="%s" fill-opacity="0.78" stroke="%s" stroke-width="1.05"/>' % (by_b, pod_glass, bcol_b))
-        b.append('<circle cx="1024" cy="%d" r="2.6" fill="%s"/>' % (by_b + 10, bcol_b))
-        b.append(mono_text(1048, by_b + 12.8, blab_b, 8.0, bcol_b, 'middle'))
-        b.append('<rect x="1021" y="%d" width="48" height="2.4" rx="1.2" fill="%s" fill-opacity="0.22"/>' % (by_b + 17.5, bcol_b))
-        b.append('<rect x="1021" y="%d" width="34" height="2.4" rx="1.2" fill="%s"/>' % (by_b + 17.5, bcol_b))
+        b.append('<rect x="1018" y="%d" width="58" height="24" rx="12" fill="%s" fill-opacity="0.72" stroke="%s" stroke-width="1.05"/>' % (by_b, gem_glass, bcol_b))
+        b.append('<circle cx="1028" cy="%d" r="2.8" fill="%s"/>' % (by_b + 12, bcol_b))
+        b.append(mono_text(1051, by_b + 15.2, blab_b, 8.2, bcol_b, 'middle'))
         b.append('</g>')
 
-    # Core internal file metamorphosis (Cyan Raw File -> Gold/Emerald Classified Output File)
-    b.append('<g class="pk-core-in">%s</g>' % _file_card(accent_blue, paper_in, accent_blue, scale=0.84))
-    b.append('<g class="pk-core-out">%s</g>' % _file_card(accent_green, paper_out, accent_green, accent2=accent_gold, classified=True, scale=0.88))
+    # Center Neural Prism Transformation (Koi 1 mouth 575 -> Center 600 -> Koi 2 waiting mouth 626!)
+    b.append('<g class="pk-core-in">%s</g>' % _file_card(accent_blue, paper_in, accent_blue, scale=0.86))
+    b.append('<g class="pk-core-out">%s</g>' % _file_card(accent_green, paper_out, accent_green, accent2=accent_gold, classified=True, scale=0.90))
 
-    # Sculpted File Cards carried cleanly in Koi 1 & Koi 2 mouths
-    f1_mouth = _file_card(accent_blue, paper_in, accent_blue, scale=0.82)
-    f2_mouth = _file_card(accent_green, paper_out, accent_green, accent2=accent_gold, classified=True, scale=0.86)
+    # Mouth-held files locked straight onto Fish 1 & Fish 2 jaws
+    f1_mouth = _file_card(accent_blue, paper_in, accent_blue, scale=0.84)
+    f2_mouth = _file_card(accent_green, paper_out, accent_green, accent2=accent_gold, classified=True, scale=0.88)
 
-    # CYBER KOI 2 (Output Synthesizer Koi — fast sprint across right lane carrying classified output file in mouth)
+    # CYBER KOI 2 (Emerald Output Koi: dives mouth-first into (626,226) -> grabs classified file -> sprints right -> deposits @ (1001,228))
     f2_markup = _cyber_koi(
         'f2B', 'f2F', t['surface'], '#0D1117', f2_crest, f2_circ,
         (accent_gold, accent_green, accent_gold, accent_blue), f2_mouth,
@@ -671,7 +702,7 @@ def aquarium(t, mode):
     b.append('<circle class="wbub" cx="0" cy="-6" r="1.7" fill="none" stroke="%s" stroke-opacity="0.6" stroke-width="0.8"/>' % bubble_stroke)
     b.append('</g></g>')
 
-    # CYBER KOI 1 (Ingest Retriever Koi — fast swoop across left lane carrying raw file card in mouth)
+    # CYBER KOI 1 (Sapphire Ingest Koi: swims nose-left to (171,226) -> bites raw file straight off crystal tip -> sprints right -> feeds Prism @ (575,226))
     f1_markup = _cyber_koi(
         'f1B', 'f1F', '#FFFFFF', '#0D1117', f1_crest, f1_circ,
         (accent_blue, accent_blue, accent_cyan, accent_blue), f1_mouth,
@@ -683,32 +714,29 @@ def aquarium(t, mode):
     b.append('<circle class="wbub" cx="0" cy="-8" r="2.0" fill="none" stroke="%s" stroke-opacity="0.65" stroke-width="0.9" style="animation-delay:-0.7s"/>' % bubble_stroke)
     b.append('</g></g>')
 
-    # Foreground synchronized file transfer handoffs & classified burst outputs
-    b.append('<g class="pk-load">%s</g>' % _file_card(accent_blue, paper_in, accent_blue, scale=0.86))
-    b.append('<g class="pk-drop">%s</g>' % _file_card(accent_blue, paper_in, accent_blue, scale=0.88))
-    b.append('<g class="pk-disp">%s</g>' % _file_card(accent_green, paper_out, accent_green, accent2=accent_gold, classified=True, scale=0.88))
+    # Output Delivery Gems cascading cleanly from Koi 2 mouth (1001,228) -> VEC / LLM / API pearl plaques
     b.append('<g class="pk-out-v">%s</g>' % _shard(accent_green, accent_green, 4.3, 'diamond'))
     b.append('<g class="pk-out-l">%s</g>' % _shard(accent_gold, accent_gold, 4.1, 'tri'))
     b.append('<g class="pk-out-a">%s</g>' % _shard(accent_blue, accent_blue, 3.9, 'hex'))
 
-    # Recessed Clean Architectural Floor Sill & Classification Rail (y=328..370)
+    # Recessed Floor Contour & Minimal Architectural Classifications
     b.append('<path d="M0 326 Q280 318 600 322 T1200 326 L1200 %d L0 %d Z" fill="%s"/>' % (H, H, floor_fill))
-    b.append('<line x1="252" x2="480" y1="346" y2="346" stroke="%s" stroke-opacity="0.30" stroke-width="0.95" stroke-dasharray="3 3"/>' % accent_blue)
-    b.append('<line x1="720" x2="934" y1="346" y2="346" stroke="%s" stroke-opacity="0.30" stroke-width="0.95" stroke-dasharray="3 3"/>' % accent_green)
+    b.append('<line x1="242" x2="486" y1="346" y2="346" stroke="%s" stroke-opacity="0.30" stroke-width="0.95" stroke-dasharray="3 3"/>' % accent_blue)
+    b.append('<line x1="714" x2="936" y1="346" y2="346" stroke="%s" stroke-opacity="0.30" stroke-width="0.95" stroke-dasharray="3 3"/>' % accent_green)
 
     for sx_c, dx_led, slabel, scol, scls in (
-        (160, 82, '01 · RAW VECTOR DATA', accent_blue, 'led1'),
-        (604, 514, '02 · RAG / LLM REACTOR', accent_green, 'led2'),
+        (152, 82, '01 · VECTOR CORPUS', accent_blue, 'led1'),
+        (604, 514, '02 · NEURAL SYNTHESIS', accent_green, 'led2'),
         (1048, 956, '03 · CLASSIFIED OUTPUT', accent_gold, 'led3'),
     ):
         b.append('<circle class="%s" cx="%d" cy="345.5" r="2.7" fill="%s"/>' % (scls, dx_led, scol))
         b.append(mono_text(sx_c, 349, slabel, 8.8, t['ink2'], 'middle', extra=' style="letter-spacing:1.05px"'))
 
-    # Subtle aerator bubbles rising above hardware cores
+    # Natural rising reef oxygen bubbles
     for bx, by, br, bdel, bdur in (
-        (140, 194, 2.0, 0.0, 3.0), (168, 194, 2.6, -1.1, 3.4),
-        (584, 196, 1.9, -0.4, 3.1), (616, 196, 2.5, -1.7, 3.5),
-        (1030, 192, 2.0, -0.8, 3.2), (1062, 192, 2.7, -2.2, 3.6),
+        (124, 240, 2.0, 0.0, 3.0), (144, 232, 2.7, -1.1, 3.4),
+        (580, 238, 1.9, -0.4, 3.1), (620, 238, 2.5, -1.7, 3.5),
+        (1054, 248, 2.0, -0.8, 3.2), (1076, 252, 2.6, -2.2, 3.6),
     ):
         b.append(
             '<circle class="bub" cx="%d" cy="%d" r="%.1f" fill="%s" fill-opacity="0.14" '
@@ -716,15 +744,13 @@ def aquarium(t, mode):
             % (bx, by, br, bubble_stroke, bubble_stroke, bdel, bdur)
         )
 
-    # Optical depth ticks on left glass margin + glass glare sheen
     for dy_t in (122, 174, 226, 278):
         b.append('<line x1="8" x2="15" y1="%d" y2="%d" stroke="%s" stroke-opacity="0.28" stroke-width="1"/>' % (dy_t, dy_t, t['muted']))
     b.append('<rect x="%d" y="%d" width="%d" height="%d" fill="url(#glassSheen)"/>' % (tx, ty, tw, th))
     b.append('</g>')
 
-    # Merged-theme thin beveled enclosure frame + bottom hairline
     b.append('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="14" fill="none" stroke="%s" stroke-width="1.15"/>'
              % (tx + 0.5, ty + 0.5, tw - 1, th - 1, frame_stroke))
     b.append('<rect x="32" y="%d" width="%d" height="3" rx="1.5" fill="%s" stroke="%s" stroke-width="0.7"/>' % (ty + th + 2, W - 64, plinth_bg, frame_stroke))
 
-    return svg(H, '04 Autonomous ML Pipeline holographic aquarium showing cyber-koi feeding files into a 3D RAG/LLM reactor.', ''.join(b), css, defs, gap=0)
+    return svg(H, '04 Autonomous ML Pipeline organic coral biosphere aquarium showing cyber-koi physically retrieving and transferring files through a living neural prism.', ''.join(b), css, defs, gap=0)
